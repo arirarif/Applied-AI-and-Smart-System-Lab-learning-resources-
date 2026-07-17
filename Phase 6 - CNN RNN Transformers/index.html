@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🖼️ Phase 6 — CNN · RNN · Transformers</title>
+<style>
+  :root{--bg:#0d0f1a;--card:#161a2e;--card2:#1c2138;--text:#eef1ff;--muted:#98a2c8;--gold:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(1300px 800px at 50% -15%,#22305c 0%,var(--bg) 60%);padding-bottom:70px}
+  header{text-align:center;padding:34px 6vw 6px}
+  header h1{font-size:clamp(24px,4vw,38px)}
+  header .bn{color:#4dd6a9;font-size:14.5px;margin-top:8px}
+  .crumb{max-width:1000px;margin:14px auto 0;padding:0 5vw;font-size:13px;color:var(--muted)}
+  .crumb a{color:var(--muted)}
+  main{max-width:1050px;margin:14px auto;padding:0 4vw}
+  .progress-note{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.4);border-radius:14px;
+    padding:14px 20px;margin:18px 0;text-align:center;font-size:14.5px;line-height:1.7}
+  .progress-note b{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:10px}
+  a.card{display:block;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #273159;
+    border-left:6px solid var(--ac);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--text);transition:.15s}
+  a.card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .num{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#111;
+    font-weight:900;font-size:13px;text-align:center;line-height:26px;margin-right:8px}
+  .card .t{font-weight:700;font-size:15.5px;line-height:1.4;display:flex;align-items:center}
+  .card .d{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .card .notes{font-size:11.5px;color:var(--ac);margin-top:8px}
+  .proj{border-left-color:var(--gold) !important}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;padding:0 5vw}
+</style>
+</head>
+<body>
+<header>
+  <h1>🖼️ Phase 6 — CNN · RNN · Transformers</h1>
+  <div class="bn">🇧🇩 এই ফেজের পুরো পাঠও Deep Learning ফোল্ডারে — এখান থেকে এক ক্লিকে যান</div>
+  <div style="color:#4dd6a9;font-size:14px;margin-top:6px">🇧🇩 এই ফেজে শিখবে CNN, RNN, Transformer আর fine-tuning — প্রতিটা লেসনের ভেতরে সহজ বাংলায় ব্যাখ্যার বাক্স আছে।</div>
+</header>
+<div class="crumb"><a href="../index.html">🐍 AI/ML Deep Learning</a> › Phase 6 — CNN · RNN · Transformers · <a href="../HUB - All Content.html">🧭 Hub (all content)</a></div>
+<main>
+
+<div class="progress-note">Target: <b>Apr–May 2027</b> · Lessons live in <b>Deep Learning (Self-Study)</b> — built from this exact outline, deliberately NOT duplicated. The cards jump straight to them; the fine-tuning project brief is this folder's own.</div>
+
+<div class="grid">
+  <a class="card" style="--ac:#4dd6a9" href="../Deep Learning (Self-Study)/05 - Lesson - Phase 3 Activations and CNNs.html">
+    <div class="t"><span class="num">1</span>Activations, Tuning &amp; CNNs ↗</div>
+    <div class="d">Sigmoid→SELU table, hyperparameter tuning, convolution &amp; pooling worked by hand, augmentation, transfer learning</div>
+    <div class="notes">📖 Opens in the Deep Learning folder</div>
+  </a>
+  <a class="card" style="--ac:#ffa94d" href="../Deep Learning (Self-Study)/06 - Lesson - Phase 4 RNN LSTM and GRU.html">
+    <div class="t"><span class="num">2</span>RNN, LSTM &amp; GRU ↗</div>
+    <div class="d">RNN types, bidirectional, worked hidden-state accumulation, LSTM gates/conveyor belt, GRU</div>
+    <div class="notes">📖 Opens in the Deep Learning folder</div>
+  </a>
+  <a class="card" style="--ac:#b388ff" href="../Deep Learning (Self-Study)/07 - Lesson - Phase 5 Transformers and Attention.html">
+    <div class="t"><span class="num">3</span>Transformers &amp; Attention ↗</div>
+    <div class="d">Self-attention worked on a toy example, scaled dot-product, multi-head, encoder/decoder, inference</div>
+    <div class="notes">📖 Opens in the Deep Learning folder</div>
+  </a>
+  <a class="card" style="--ac:#6ee7f0" href="02 - Lesson - PyTorch Data Handling.html">
+    <div class="t"><span class="num">4</span>PyTorch Data Handling (gap-filler)</div>
+    <div class="d">Dataset / DataLoader / transforms — how data actually flows into a training loop; the outline item covered nowhere else</div>
+    <div class="notes">📖 Slides · 📄 <a href="02 - Lesson - PyTorch Data Handling.md" style="color:inherit">notes.md</a> · this folder's own</div>
+  </a>
+  <a class="card proj" href="01 - Project - Vision and NLP Fine-Tuning.md">
+    <div class="t"><span class="num" style="background:var(--gold)">🏗️</span>Projects: One Vision + One NLP Fine-Tune</div>
+    <div class="d">Skin Lesion (ResNet18 + HAM10000) and Hate Speech with Bangla BERT 🇧🇩 recommended · Tweet Sentiment as fallback · Text Generation as stretch</div>
+    <div class="notes">📄 Project brief (this folder)</div>
+  </a>
+</div>
+
+</main>
+<footer>🖼️ Phase 6 of the AI/ML Deep Learning self-study pipeline · lessons live in <a href="../Deep Learning (Self-Study)/index.html" style="color:#98a2c8">Deep Learning (Self-Study)</a> · progress on the <a href="../index.html" style="color:#98a2c8">main board</a></footer>
+</body>
+</html>

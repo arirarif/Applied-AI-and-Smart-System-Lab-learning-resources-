@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔍 Lesson — EDA, Correlation &amp; Feature Engineering</title>
+<style>
+  :root{--bg:#0a141f;--card:#11223a;--card2:#162c48;--text:#e8f1ff;--muted:#8fa8c9;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#59c2ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#1a3c5c 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#59c2ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a5c;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .warn{background:rgba(255,107,107,.1);border-left:4px solid #ff6b6b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .code{background:#0c1420;border:1px solid #1e3a5c;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(89,194,255,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #1e3a5c;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,20,32,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e3a5c;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🔍 Phase 3 · EDA &amp; Correlation</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 3 · ML for Beginners · Lesson 2</div>
+  <h1>🔍 EDA, Correlation &amp; Feature Engineering</h1>
+  <p class="sub big">Understanding data before modeling, measuring relationships between variables, and building better inputs.<br><span class="bn">মডেল বানানোর আগে ডেটা বোঝা, সম্পর্ক মাপা, ভালো ইনপুট বানানো।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই লেসনে তিনটা জিনিস — ডেটার সাথে পরিচিত হওয়া (EDA), দুই variable-এর সম্পর্ক সংখ্যায় মাপা (correlation), আর কাঁচা column থেকে মডেলের কাজের ইনপুট বানানো (feature engineering)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Always comes first</div>
+  <h2>🕵️ EDA — the Workflow</h2>
+  <div class="code">df.shape                    <span class="c"># how big?</span>
+df.info()                   <span class="c"># types, missing counts</span>
+df.describe()                <span class="c"># mean/std/min/max/quartiles — auto</span>
+df.isna().sum()              <span class="c"># missing per column (Phase 2)</span>
+df.duplicated().sum()        <span class="c"># duplicate rows (Phase 2)</span>
+df.hist(figsize=(10,8))      <span class="c"># every column's distribution at once</span></div>
+  <div class="key">Skipping EDA is the #1 cause of building a model on broken data without knowing why results look wrong. Every project starts here.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ধরো বাজারে মাছ কেনার আগে যেমন কানকো দেখে, গন্ধ শুঁকে নাও — ডেটাও তেমনি আগে check করো। এই ৬টা লাইন প্রতিটা প্রজেক্টের শুরুতে চালাবে: সাইজ, type, missing value, duplicate, distribution — সব এক নজরে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Direction of a relationship</div>
+  <h2>↗️ Covariance</h2>
+  <div class="code">df[["study_hours","exam_score"]].cov()
+<span class="c">#               study_hours  exam_score
+# study_hours       5.2          38.4
+# exam_score       38.4         245.0</span></div>
+  <p class="big">Positive covariance (38.4) → as study hours go up, scores tend to go up too. But the SIZE alone doesn't tell you if it's STRONG — for that, you need correlation.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Covariance শুধু দিক বলে — positive মানে পড়ার সময় বাড়লে মার্কও বাড়ে। কিন্তু সম্পর্কটা কতটা শক্তিশালী, তা এই সংখ্যা দিয়ে বোঝা যায় না — unit বদলালে সংখ্যাও বদলে যায়। তাই দরকার correlation।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>📐 Correlation (Pearson's r)</h2>
+  <div class="code">df[["study_hours","exam_score"]].corr()
+<span class="c">#               study_hours  exam_score
+# study_hours       1.00         0.93
+# exam_score        0.93         1.00</span></div>
+  <table>
+    <tr><th>r value</th><th>Meaning</th></tr>
+    <tr><td>+1.0</td><td>Perfect positive relationship</td></tr>
+    <tr><td>~0.7-0.9</td><td>Strong positive</td></tr>
+    <tr><td>~0.3-0.5</td><td>Moderate positive</td></tr>
+    <tr><td>~0</td><td>No linear relationship</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Correlation হলো covariance-এর মাপা-জোকা version — সবসময় −1 থেকে +1 এর মধ্যে, তাই যেকোনো দুই variable-এর তুলনা করা যায়। 0.93 মানে খুবই শক্ত positive সম্পর্ক, 0 মানে linear সম্পর্ক নেই।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">⚠️ The classic trap</div>
+  <h2>🚫 Correlation ≠ Causation</h2>
+  <div class="warn">A strong correlation doesn't prove one variable CAUSES the other — both could be driven by a third factor.</div>
+  <p class="big">This is the exact caveat GCIRAI <b>Class 02</b> (gap-finding) and <b>Class 04</b> (variable relationships) already taught: correlation is a NECESSARY but not SUFFICIENT signal for a causal claim.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> আইসক্রিম বিক্রি আর পানিতে ডোবা একসাথে বাড়ে — একটা আরেকটার কারণ না, দুটোরই কারণ গরমকাল (তৃতীয় factor)। তাই মনে রাখো: correlation পাওয়া মানেই causation প্রমাণ হওয়া না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Building better inputs</div>
+  <h2>🛠️ Feature Engineering</h2>
+  <div class="code"><span class="c"># Extract from a date</span>
+df["days_since_signup"] = (pd.Timestamp.now() - df["signup_date"]).dt.days
+
+<span class="c"># Bin a continuous variable</span>
+df["age_group"] = pd.cut(df["age"], bins=[0,20,30,40,100],
+                          labels=["<20","20s","30s","40+"])</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Feature engineering মানে কাঁচা column থেকে আরও কাজের column বানানো — যেমন date থেকে "কত দিন আগে join করেছে", বা বয়সকে group-এ ভাগ করা (binning)। ভালো feature মানেই ভালো মডেল।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>🔢 One-Hot Encoding</h2>
+  <div class="code">pd.get_dummies(df["institution_type"])
+<span class="c">#    Public  Private  Other
+# 0     1        0       0
+# 1     0        1       0</span></div>
+  <div class="key">Most ML algorithms only understand NUMBERS, not text categories. One-hot encoding converts a category into separate 0/1 columns — one per value — so the model doesn't assume a fake numeric order ("Private" isn't mathematically "more" than "Public").</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মডেল শুধু সংখ্যা বোঝে — "Public"/"Private" লেখা বোঝে না। তাই প্রতিটা category-র জন্য আলাদা 0/1 column বানাও — এতে মডেল ভুল করে ভাববে না যে Private মানে Public-এর চেয়ে "বেশি" কিছু।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 3</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>EDA (shape, info, describe, missing/duplicates, histograms) always comes BEFORE modeling</li>
+    <li>Covariance shows direction; correlation (r, −1 to +1) standardizes it for comparison</li>
+    <li>Correlation ≠ causation — necessary but not sufficient for a causal claim</li>
+    <li>Feature engineering (date extraction, binning, one-hot encoding) makes raw columns model-ready</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Compute correlation between two numeric columns in any dataset</li>
+    <li>One-hot encode one categorical column</li>
+    <li>Move to <b>03 - Lesson - Regression</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সারমর্ম — আগে ডেটা চেনো (EDA), তারপর সম্পর্ক মাপো (correlation), মনে রাখো correlation ≠ causation, আর feature engineering দিয়ে ডেটাকে মডেল-উপযোগী বানাও। নিজে `.corr()` আর `pd.get_dummies()` চালিয়ে দেখো — হাতে করলেই শেখা পাকা হবে।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

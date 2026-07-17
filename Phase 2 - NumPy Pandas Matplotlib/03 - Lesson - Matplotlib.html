@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 Lesson — Matplotlib</title>
+<style>
+  :root{--bg:#1a1408;--card:#282010;--card2:#332814;--text:#fbf6e6;--muted:#c9b88f;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ffa94d;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a3414 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ffa94d,#59c2ff,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a3d24;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 CONNECTS TO";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .warn{background:rgba(255,107,107,.1);border-left:4px solid #ff6b6b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .code{background:#120e0a;border:1px solid #4a3d24;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(255,169,77,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #4a3d24;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,20,8,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a3d24;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">📊 Phase 2 · Matplotlib</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 2 · Lesson 3</div>
+  <h1>📊 Matplotlib</h1>
+  <p class="sub big">Turning tables into pictures — what's hard to see in a table is obvious in a chart.<br><span class="bn">সংখ্যার টেবিলকে ছবিতে রূপান্তর — টেবিলে যা কঠিন, গ্রাফে সহজ।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Matplotlib দিয়ে সংখ্যার টেবিলকে ছবিতে বদলাও — টেবিলে যে প্যাটার্ন চোখে পড়ে না, গ্রাফে এক নজরেই ধরা পড়ে। এই লেসনে ৫ রকম chart আর কোনটা কখন লাগে, সেটাই শিখবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Every chart follows this pattern</div>
+  <h2>🖼️ The Basic Anatomy</h2>
+  <div class="code">import matplotlib.pyplot as plt
+
+plt.plot([1,2,3], [10,20,15])   <span class="c"># x-values, y-values</span>
+plt.title("My First Plot")
+plt.xlabel("X axis")
+plt.ylabel("Y axis")
+plt.show()                       <span class="c"># renders the plot</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> রেসিপি একটাই: plot function → title/label → plt.show()। এটা শিখে ফেললে বাকি সব chart শুধু function-এর নাম বদলানোর ব্যাপার।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Trends over time</div>
+  <h2>📈 Line Chart</h2>
+  <div class="code">weeks = [1,2,3,4,5]
+survey_responses = [12,19,25,31,40]
+
+plt.plot(weeks, survey_responses, marker="o")
+plt.title("Survey Responses Over Time")
+plt.show()</div>
+  <p><b>Use when:</b> showing change over a continuous sequence — data collection progress, or a training loss curve (you'll use this constantly in the Deep Learning folder).</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সময়ের সাথে বদল দেখাতে line chart — ক্রিকেটের run rate গ্রাফের মতো! পরে Deep Learning-এ loss কমছে কি না দেখতেও এটাই আঁকবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>⚫ Scatter Plot — Two Variables</h2>
+  <div class="code">study_hours = [2,4,5,7,8,3]
+exam_scores = [55,68,70,85,90,60]
+
+plt.scatter(study_hours, exam_scores)
+plt.xlabel("Study Hours (IV)")
+plt.ylabel("Exam Score (DV)")
+plt.show()</div>
+  <div class="key">GCIRAI <b>Class 04</b>: a scatter plot is the visual version of IV/DV relationships — each dot is one data point; the overall slope is what correlation and regression (Phase 3) measure numerically.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> প্রতিটা dot একজন মানুষ/একটা ডেটা পয়েন্ট — dot-গুলো উপরের দিকে উঠলে বোঝো পড়ার ঘণ্টা বাড়লে নম্বরও বাড়ে (positive সম্পর্ক)। দুই variable-এর সম্পর্ক চোখে দেখার সবচেয়ে সহজ উপায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The shape of one variable</div>
+  <h2>📶 Histogram</h2>
+  <div class="code">ages = [22,23,23,24,24,24,25,25,26,30]
+
+plt.hist(ages, bins=5)
+plt.title("Age Distribution")
+plt.show()</div>
+  <div class="key">The <b>Probability lesson (Phase 0)</b>: a histogram is how you SEE whether real data looks like a normal distribution — the first check before any statistical test that assumes normality.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> histogram দেখায় সংখ্যার ভিড় কোথায় জমেছে — বেশিরভাগের বয়স কি ২৩-২৫-এ? মাঝখানে উঁচু, দুই পাশে ঢালু (bell curve) হলে ডেটা normal distribution-এর কাছাকাছি।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Comparing categories</div>
+  <h2>📊 Bar Chart</h2>
+  <div class="code">categories = ["Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"]
+counts = [2,5,10,25,18]
+
+plt.bar(categories, counts)
+plt.xticks(rotation=30)   <span class="c"># tilt labels so they don't overlap</span>
+plt.show()</div>
+  <p><b>Use when:</b> comparing counts/values across categories — the standard chart for Likert-scale survey data.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ক্যাটাগরি তুলনায় bar chart — কতজন Agree, কতজন Disagree, লাঠির উচ্চতায় পাশাপাশি। লেবেল লেগে গেলে rotation দিয়ে কাত করে দাও।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Use sparingly</div>
+  <h2>🥧 Pie Chart</h2>
+  <div class="code">labels = ["Public University","Private University","Other"]
+sizes = [45,40,15]
+
+plt.pie(sizes, labels=labels, autopct="%1.1f%%")
+plt.show()</div>
+  <div class="warn"><b>⚠️ Known weakness:</b> humans are worse at comparing angles/areas than bar heights — pie charts with more than 3-4 slices become hard to read. Reach for a bar chart unless you specifically need "these parts make up ONE whole."</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> pie শুধু তখনই, যখন বলতে চাও "টুকরোগুলো মিলে এক পূর্ণ জিনিস।" টুকরো ৩-৪টার বেশি হলে চোখে গুলিয়ে যায় — সন্দেহ হলে bar-ই নিরাপদ।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Quick reference</div>
+  <h2>🧭 Which Chart When</h2>
+  <table>
+    <tr><th>You want to show...</th><th>Use</th></tr>
+    <tr><td>A trend over time/sequence</td><td><b>Line chart</b></td></tr>
+    <tr><td>Relationship between two numeric variables (IV vs DV)</td><td><b>Scatter plot</b></td></tr>
+    <tr><td>Distribution/shape of one numeric variable</td><td><b>Histogram</b></td></tr>
+    <tr><td>Comparing values across categories</td><td><b>Bar chart</b></td></tr>
+    <tr><td>Proportions of a whole (3-4 slices max)</td><td><b>Pie chart</b>, sparingly</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সহজ সূত্র: বদল = line, সম্পর্ক = scatter, ছড়াছড়ি = histogram, তুলনা = bar। আঁকার আগে এক সেকেন্ড ভাবো — "আমি আসলে কী দেখাতে চাই?"</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before the Titanic project</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Every plot: plotting function → labels/title → plt.show()</li>
+    <li>Line = trends; Scatter = IV/DV relationships; Histogram = distribution shape</li>
+    <li>Bar = category comparison; Pie = whole proportions, sparingly</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Plot a histogram of one numeric column and a bar chart of one categorical column</li>
+    <li>🏗️ Move to <b>04 - Project - Kaggle Titanic</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> রেসিপি এক, chart বাছাইটাই আসল স্কিল। ছোট ডেটায় একটা histogram + একটা bar এঁকে ফেলো — দুটোই Titanic প্রজেক্টে সরাসরি লাগবে!</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

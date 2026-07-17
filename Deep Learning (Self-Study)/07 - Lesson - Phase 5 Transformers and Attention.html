@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ DL Lesson — Phase 5: Transformers &amp; Attention</title>
+<style>
+  :root{--bg:#150f1e;--card:#221a30;--card2:#2b2139;--text:#f1ecfc;--muted:#b3a3cc;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#b388ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#3a2360 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#b388ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #3d2e54;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .me{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .me::before{content:"💡 INTUITION";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .me b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:#ece3fb}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(179,136,255,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #3d2e54;vertical-align:top}
+  .big{font-size:19px;line-height:1.65}
+  .mini{background:rgba(255,255,255,.04);border:1px solid #3d2e54;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .mini h4{color:var(--accent);margin-bottom:6px;font-size:16px}
+  .quote{background:rgba(255,255,255,.05);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;font-style:italic}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .legend span{border:1px solid #3d2e54;border-radius:14px;padding:4px 12px;color:var(--muted)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(21,15,30,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #3d2e54;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">✨ Deep Learning · Phase 5</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Deep Learning Self-Study · Phase 5</div>
+  <h1>✨ Transformers &amp; Attention</h1>
+  <p class="sub big">The architecture behind every current LLM — GPT, BERT, Gemini. One mechanism, worked by hand, powers all of them.<br><span class="bn">প্রতিটা আধুনিক LLM-এর ভিত্তি — একটাই মেকানিজম, হাতে-কলমে দেখানো হলো।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> GPT, BERT, Gemini — সবার ভেতরের ইঞ্জিন এই transformer; পুরো deck ঘুরছে একটাই হিসাব ঘিরে: self-attention।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The bottleneck this solves</div>
+  <h2>🐌 RNNs Process One Step at a Time</h2>
+  <p class="big">Step 50 must wait for step 49 to finish. That means:</p>
+  <ol class="big">
+    <li>Training can't be parallelized across the sequence</li>
+    <li>Even with gates (LSTM/GRU), very long-range connections are still a stretch</li>
+  </ol>
+  <div class="me"><b>Attention</b> solves both: let the model look directly at ANY other position in the sequence, all at once, weighted by relevance — regardless of distance.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> RNN লাইন ধরে এক এক করে পড়ে — ৫০ নম্বর ধাপ ৪৯-এর জন্য বসে থাকে; attention পুরো বাক্য একসাথে দেখে, দূরত্ব যা-ই হোক।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Self-attention, mechanically</div>
+  <h2>🔑 Query, Key, Value</h2>
+  <p class="big">Every word becomes THREE vectors (via learned weight matrices):</p>
+  <table>
+    <tr><th>Vector</th><th>Question it answers</th></tr>
+    <tr><td><b>Query (Q)</b></td><td>"What am I looking for?"</td></tr>
+    <tr><td><b>Key (K)</b></td><td>"What do I contain, that others might want?"</td></tr>
+    <tr><td><b>Value (V)</b></td><td>"The actual information I'll hand over if picked"</td></tr>
+  </table>
+  <div class="me">Score = dot product of Query with Key, scaled by √d_k, turned into weights via <b>softmax</b>. Output = weighted sum of ALL words' Value vectors.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> লাইব্রেরির মতো — Query তোমার প্রশ্ন, Key বইয়ের লেবেল, Value বইয়ের ভেতরের কথা; প্রশ্ন-লেবেল মিলে score, softmax-এ weight, শেষে সব Value-র weighted মিশ্রণ।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — setup</div>
+  <h2>✏️ A 2-Word Sentence, 2D Vectors</h2>
+  <div class="calc">Word 1 ("cat"): Q1=[1,0]  K1=[1,0]  V1=[1,2]
+Word 2 ("sat"): Q2=[0,1]  K2=[0,1]  V2=[3,1]
+
+Question: how much should "cat" attend to itself vs. "sat"?</div>
+  <p class="sub">Real models use hundreds of dimensions — the mechanism is identical, just bigger.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মাত্র ২ শব্দ, ২ dimension-এর খেলনা উদাহরণ — আসল model-এ শত শত dimension, কিন্তু হিসাবটা হুবহু এক।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — the computation</div>
+  <h2>✏️ Computing "cat"'s Attention Output</h2>
+  <div class="calc">score(1→1) = Q1·K1 = (1×1)+(0×0) = 1
+score(1→2) = Q1·K2 = (1×0)+(0×1) = 0
+
+scale by √2 ≈ 1.414:   [0.707, 0]
+softmax([0.707, 0]):   e^0.707≈2.028, e^0=1, sum=3.028
+                       weights ≈ [<b>0.670</b>, <b>0.330</b>]
+
+output = 0.670×V1 + 0.330×V2
+       = 0.670×[1,2] + 0.330×[3,1]
+       = [0.670,1.339] + [0.990,0.330]
+       ≈ <b>[1.66, 1.67]</b></div>
+  <div class="me">"Cat" ends up attending mostly to itself (67%) and partly to "sat" (33%) — its final representation is a BLEND of both words' Value vectors, weighted by relevance. Everything else in a Transformer is scaffolding around this ONE operation.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> দেখো — "cat" নিজেকে দিল 67%, "sat"-কে 33%; তার নতুন রূপ হলো দুই শব্দের Value-র মিশ্রণ। transformer-এর বাকি সব এই এক হিসাবেরই সাজসজ্জা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Running attention in parallel</div>
+  <h2>🎭 Multi-Head Attention</h2>
+  <p class="big">Instead of computing self-attention once, run it several times IN PARALLEL, each with its own learned Q/K/V projections ("heads"), then concatenate the results and project back down.</p>
+  <div class="bnbox">🇧🇩 প্রতিটা "হেড" ভিন্ন জিনিস খেয়াল করে — একটা হয়তো ব্যাকরণ ট্র্যাক করে, আরেকটা কোন সর্বনাম কোন বিশেষ্যকে বোঝাচ্ছে সেটা ধরে — একসাথে অনেক "দৃষ্টিকোণ"।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Giving attention a sense of order</div>
+  <h2>📍 Positional Encoding</h2>
+  <p class="big">Attention has NO built-in sense of word order — swap two words and the attention math gives identical scores.</p>
+  <div class="me">A <b>positional encoding</b> (built from sine/cosine waves at different frequencies) is added directly to each word's embedding before attention runs, injecting "this is word #3" information mathematically.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> attention শব্দের ক্রম জানে না — তাই sine/cosine দিয়ে বানানো positional encoding যোগ করে প্রতিটা শব্দের গায়ে roll number সেঁটে দেওয়া হয়: "আমি ৩ নম্বর শব্দ"।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Putting it together</div>
+  <h2>🏗️ Encoder-Decoder Architecture</h2>
+  <div class="mini"><h4>Encoder</h4><p>A stack of self-attention layers turning the input into rich contextual representations (used alone in BERT — great for understanding tasks).</p></div>
+  <div class="mini"><h4>Decoder</h4><p>Generates output one token at a time, using <b>masked self-attention</b> (only looks at earlier generated tokens — this is what makes GPT-style generation possible) plus <b>cross-attention</b> (attends to the encoder's output).</p></div>
+  <p><b>Transformer inference:</b> feed the input through the encoder once, then generate output tokens one at a time through the decoder, each attending back to everything generated so far.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> encoder পড়ে বোঝে (BERT), decoder এক token করে লেখে — masked attention-এ শুধু নিজের আগের লেখা দেখে (GPT-র কায়দা), আর cross-attention দিয়ে encoder-এর বোঝা কাজে লাগায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Why this took over</div>
+  <h2>🚀 Three Reasons Transformers Won</h2>
+  <ol class="big">
+    <li><b>Fully parallelizable</b> — every position's attention computed simultaneously, unlike RNN's step-by-step dependency</li>
+    <li><b>Direct long-range connections</b> — word 1 and word 500 connect in ONE attention step, no vanishing-gradient chain</li>
+    <li><b>Scales beautifully</b> — performance keeps improving with more data and compute, exactly why bigger Transformers became bigger LLMs</li>
+  </ol>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> তিন কারণে জয় — সব হিসাব একসাথে চলে (train দ্রুত), দূরের শব্দ এক লাফে যুক্ত (vanishing gradient নেই), আর ডেটা-compute বাড়ালে ফলও বাড়ে — সেখান থেকেই আজকের LLM।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before the capstone</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Self-attention: Query, Key, Value → scaled dot-product → softmax → weighted sum of Values</li>
+    <li>Multi-head attention runs several attention computations in parallel, each catching different relationships</li>
+    <li>BERT = encoder-only (understanding); GPT = decoder-only (generation)</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Explain self-attention in one sentence, in Bangla</li>
+    <li>🏗️ Project: Hate Speech Detection / Sentiment Analysis / Text Generation using a pre-trained transformer (Hugging Face)</li>
+    <li>Move to <b>Phase 6</b> — pick your capstone project</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নিজের ভাষায় এক লাইনে self-attention বলতে পারা + BERT (বোঝে) বনাম GPT (লেখে) পার্থক্য জানা — এই দুটোই এই phase-এর পাস মার্ক।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

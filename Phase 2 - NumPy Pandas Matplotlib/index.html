@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 Phase 2 — NumPy · Pandas · Matplotlib</title>
+<style>
+  :root{--bg:#0d0f1a;--card:#161a2e;--card2:#1c2138;--text:#eef1ff;--muted:#98a2c8;--gold:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(1300px 800px at 50% -15%,#22305c 0%,var(--bg) 60%);padding-bottom:70px}
+  header{text-align:center;padding:34px 6vw 6px}
+  header h1{font-size:clamp(24px,4vw,38px)}
+  header .bn{color:#4dd6a9;font-size:14.5px;margin-top:8px}
+  .crumb{max-width:1000px;margin:14px auto 0;padding:0 5vw;font-size:13px;color:var(--muted)}
+  .crumb a{color:var(--muted)}
+  main{max-width:1050px;margin:14px auto;padding:0 4vw}
+  .progress-note{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.4);border-radius:14px;
+    padding:14px 20px;margin:18px 0;text-align:center;font-size:14.5px;line-height:1.7}
+  .progress-note b{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:10px}
+  a.card{display:block;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #273159;
+    border-left:6px solid var(--ac);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--text);transition:.15s}
+  a.card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .num{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#111;
+    font-weight:900;font-size:13px;text-align:center;line-height:26px;margin-right:8px}
+  .card .t{font-weight:700;font-size:15.5px;line-height:1.4;display:flex;align-items:center}
+  .card .d{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .card .notes{font-size:11.5px;color:var(--ac);margin-top:8px}
+  .proj{border-left-color:var(--gold) !important}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;padding:0 5vw}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 Phase 2 — NumPy · Pandas · Matplotlib</h1>
+  <div class="bn">🇧🇩 ≈ Month 1b · "ML Tool Box" · CESHK ডেটা ক্লিনিং (Skills T4)-এও লাগবে</div>
+  <div style="color:#4dd6a9;font-size:14px;margin-top:6px">🇧🇩 এই ফেজে শিখবে ডেটার তিন হাতিয়ার — NumPy (array), Pandas (টেবিল), Matplotlib (গ্রাফ); প্রতিটা লেসনের ভেতরে ধাপে ধাপে "সহজ বাংলায়" ব্যাখ্যার বাক্স আছে, তাই ইংরেজি কঠিন লাগলেও ভয় নেই।</div>
+</header>
+<div class="crumb"><a href="../index.html">🐍 AI/ML Deep Learning</a> › Phase 2 — NumPy · Pandas · Matplotlib · <a href="../HUB - All Content.html">🧭 Hub (all content)</a></div>
+<main>
+
+<div class="progress-note">Target: <b>Sep 2026</b> · doubles as research Skills T4 (CESHK data cleaning!) · workspace notes/progress log: <a href="00 - Phase 2 Notes & Progress.md" style="color:var(--gold)">00 - Phase 2 Notes &amp; Progress.md</a></div>
+
+<div class="grid">
+  <a class="card" style="--ac:#6ee7f0" href="01 - Lesson - NumPy Fundamentals.html">
+    <div class="t"><span class="num">1</span>NumPy Fundamentals</div>
+    <div class="d">ndarray, creation, indexing/slicing, reshaping, broadcasting, stats, linear algebra basics (Phase 0, now runnable)</div>
+    <div class="notes">📖 Slides · 📄 <a href="01 - Lesson - NumPy Fundamentals.md" style="color:inherit">notes.md</a></div>
+  </a>
+  <a class="card" style="--ac:#4dd6a9" href="02 - Lesson - Pandas Fundamentals.html">
+    <div class="t"><span class="num">2</span>Pandas Fundamentals</div>
+    <div class="d">Series/DataFrame, CSV/Excel, loc/iloc, filtering, add/drop, duplicates, missing data, DateTime, GroupBy</div>
+    <div class="notes">📖 Slides · 📄 <a href="02 - Lesson - Pandas Fundamentals.md" style="color:inherit">notes.md</a></div>
+  </a>
+  <a class="card" style="--ac:#ffa94d" href="03 - Lesson - Matplotlib.html">
+    <div class="t"><span class="num">3</span>Matplotlib</div>
+    <div class="d">Line, scatter, histogram, bar, pie — plus a decision guide for which chart to use when</div>
+    <div class="notes">📖 Slides · 📄 <a href="03 - Lesson - Matplotlib.md" style="color:inherit">notes.md</a></div>
+  </a>
+  <a class="card proj" href="04 - Project - Kaggle Titanic.md">
+    <div class="t"><span class="num" style="background:var(--gold)">🏗️</span>Project: Kaggle Titanic + CESHK Cleaning</div>
+    <div class="d">Titanic: load → clean → visualize → predict → submit. Plus a dummy CESHK survey CSV cleaned by your own script (completes roadmap task T4).</div>
+    <div class="notes">📄 Project brief</div>
+  </a>
+</div>
+
+</main>
+<footer>📊 Phase 2 of the AI/ML Deep Learning self-study pipeline · progress tracked on the <a href="../index.html" style="color:#98a2c8">main board</a></footer>
+</body>
+</html>

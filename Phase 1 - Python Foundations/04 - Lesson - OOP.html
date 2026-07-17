@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 Python Lesson — OOP</title>
+<style>
+  :root{--bg:#150f1e;--card:#221a30;--card2:#2b2139;--text:#f1ecfc;--muted:#b3a3cc;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#b388ff;--me:#ffd43b}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#3a2360 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#b388ff,#ffd43b,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #3d2e54;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,212,59,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 KEY IDEA";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#120e1a;border:1px solid #3d2e54;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(21,15,30,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #3d2e54;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🐍 Phase 1 · OOP</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 1 · Python Foundations · Lesson 4</div>
+  <h1>🏛️ OOP — Classes to Abstraction</h1>
+  <p class="sub big">Modeling real things in code — a "blueprint" (class) that builds many "things" (objects).<br><span class="bn">বাস্তব জিনিসকে কোডে মডেল করা — একটা ব্লুপ্রিন্ট থেকে অনেক জিনিস বানানো।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> OOP মানে বাস্তব জিনিসকে কোডে মডেল করা — একটা নকশা (class) থেকে অনেক জিনিস (object) বানানো। এই lesson-এর পাঁচটা ধারণাই সামনের Movie Script Generator project-এ সরাসরি লাগবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The blueprint and the thing built from it</div>
+  <h2>🧱 Classes &amp; Objects</h2>
+  <div class="code">class Student:
+    def __init__(self, name, age):   <span class="c"># runs automatically on creation</span>
+        self.name = name              <span class="c"># self = "this object" (like JS `this`)</span>
+        self.age = age
+
+    def introduce(self):
+        return f"I'm {self.name}, {self.age} years old."
+
+s1 = Student("Ariful", 28)    <span class="c"># creating an object</span>
+s1.introduce()                 <span class="c"># "I'm Ariful, 28 years old."</span></div>
+  <div class="key"><code>self</code> must be the first parameter of every method — Python passes the object itself in automatically.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Class হলো বিল্ডিংয়ের নকশা, object হলো বানানো ফ্ল্যাট — এক নকশা থেকে অনেক ফ্ল্যাট। <code>__init__</code> চলে object জন্মের মুহূর্তে, আর <code>self</code> মানে "এই নির্দিষ্ট object-টা" — JS-এর <code>this</code>-এর মতো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Two kinds of attributes</div>
+  <h2>📦 Class vs Instance Attributes</h2>
+  <div class="code">class Student:
+    lab = "GCIRAI"              <span class="c"># CLASS attr — shared by ALL instances</span>
+
+    def __init__(self, name):
+        self.name = name         <span class="c"># INSTANCE attr — unique per object</span>
+
+s1 = Student("Ariful")
+s2 = Student("Fatima")
+s1.lab   <span class="c"># "GCIRAI" — same for both</span>
+s1.name  <span class="c"># "Ariful" — different per object</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Class attribute সবার জন্য এক — একই স্কুলের সবার স্কুলের নাম যেমন একটাই। Instance attribute প্রত্যেকের নিজের — যেমন যার যার রোল নম্বর আলাদা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Building on an existing class</div>
+  <h2>🧬 Inheritance</h2>
+  <div class="code">class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "..."
+
+class Dog(Animal):              <span class="c"># Dog INHERITS from Animal</span>
+    def speak(self):             <span class="c"># OVERRIDES the parent's method</span>
+        return f"{self.name} says Woof!"
+
+Dog("Rex").speak()    <span class="c"># "Rex says Woof!"</span></div>
+  <div class="key">Use <code>super()</code> to call the PARENT's version from inside a child class: <code>class Puppy(Dog): def speak(self): return super().speak() + " (smaller)"</code></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Inheritance মানে উত্তরাধিকার — <code>Dog(Animal)</code> লিখলেই Animal-এর সবকিছু Dog এমনিতেই পেয়ে যায়। Child চাইলে method নতুন করে লিখতে পারে (override), আর <code>super()</code> দিয়ে parent-এর version-টাও ডাকা যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>🎭 Polymorphism — Same Name, Different Behavior</h2>
+  <div class="code">animals = [Dog("Rex"), Cat("Momo")]
+for a in animals:
+    print(a.speak())   <span class="c"># each calls ITS OWN version — no if/else needed</span></div>
+  <div class="key">The direct payoff of overriding: ONE loop, and each object behaves correctly for its own type, without checking "is this a Dog or a Cat?" anywhere.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এক নাম, ভিন্ন কাজ — সবাইকে "ডাক দাও" বললে কুকুর করে ঘেউ, বিড়াল করে মিয়াঁও। একটাই loop লেখো, প্রতিটা object নিজেই জানে তার <code>speak()</code> কেমন — কোনো if/else লাগে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Controlling access to data</div>
+  <h2>🔒 Encapsulation</h2>
+  <div class="code">class BankAccount:
+    def __init__(self, balance):
+        self._balance = balance     <span class="c"># _ = "protected" (convention)</span>
+        self.__pin = "1234"          <span class="c"># __ = "private" (name-mangled)</span>
+
+    def get_balance(self):
+        return self._balance
+
+    def deposit(self, amount):
+        if amount > 0:                <span class="c"># controls HOW data can change</span>
+            self._balance += amount</div>
+  <div class="key">Python doesn't enforce strict private/public like Java — naming CONVENTIONS signal intent. <code>deposit()</code> can validate before changing the balance; direct access couldn't.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> bKash-এ যেমন balance সরাসরি বদলানো যায় না — শুধু cash in/cash out-এর মতো নির্দিষ্ট রাস্তা (method) দিয়ে যেতে হয়। <code>_</code> মানে "ভেতরের জিনিস, ধরো না", আর <code>__</code> দিলে Python নামটাই বদলে লুকিয়ে ফেলে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Hiding complexity behind a simple interface</div>
+  <h2>🎨 Abstraction</h2>
+  <div class="code">from abc import ABC, abstractmethod
+
+class Shape(ABC):                    <span class="c"># cannot be instantiated directly</span>
+    @abstractmethod
+    def area(self):                   <span class="c"># subclasses FORCED to implement this</span>
+        pass
+
+class Circle(Shape):
+    def __init__(self, r): self.r = r
+    def area(self): return 3.14159 * self.r ** 2
+
+Circle(5).area()  <span class="c"># 78.54 — works, Circle implemented area()</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Abstraction মানে মোবাইলের call বোতামের মতো — চাপলেই কাজ হয়, ভেতরে network কীভাবে চলে জানা লাগে না। <code>@abstractmethod</code> হলো নিয়ম: "আমার child class হতে চাইলে এই method বানাতেই হবে" — না বানালে object-ই তৈরি হবে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before the project</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Class = blueprint, object = one instance; self = "this specific object"</li>
+    <li>Inheritance reuses/overrides parent behavior; super() calls the parent's version</li>
+    <li>Polymorphism = same method name, different behavior — one loop, many correct behaviors</li>
+    <li>Encapsulation controls access via naming conventions + getter/setter-style methods</li>
+    <li>Abstraction hides implementation; abstract base classes FORCE required methods</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Build a tiny 2-class hierarchy (e.g. Vehicle → Car, Motorcycle) with one overridden method</li>
+    <li>Call it polymorphically in a loop</li>
+    <li>🏗️ Move to <b>05 - Project - Movie Script Generator</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> OOP-এর পাঁচ স্তম্ভ — class ছাঁচ, inheritance উত্তরাধিকার, polymorphism এক নামে ভিন্ন কাজ, encapsulation data-র পাহারা, abstraction জটিলতা লুকানো। এখন Vehicle → Car-এর ছোট hierarchy-টা নিজ হাতে বানিয়ে project-এ নামো।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

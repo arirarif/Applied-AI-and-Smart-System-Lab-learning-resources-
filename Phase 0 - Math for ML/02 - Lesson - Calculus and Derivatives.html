@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📈 Math Lesson — Calculus &amp; Derivatives</title>
+<style>
+  :root{--bg:#0a141f;--card:#11213a;--card2:#162a48;--text:#e8f1ff;--muted:#8fa8c9;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#59c2ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#1a3c5c 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#59c2ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a5c;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS FOR ML";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:14px;line-height:1.75;white-space:pre-wrap;color:#dcecff}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(89,194,255,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #1e3a5c;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,20,31,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e3a5c;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">📈 Math for ML · Calculus</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 0 · Math for ML</div>
+  <h1>📈 Calculus &amp; Derivatives</h1>
+  <p class="sub big">One question, over and over: "if I change this input a tiny bit, how much does the output change?" That question, applied to weights, IS backpropagation.<br><span class="bn">ইনপুট একটু বদলালে আউটপুট কতটা বদলায় — এই প্রশ্নই backpropagation।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Calculus-এর একটাই প্রশ্ন — ইনপুট একটু নাড়ালে আউটপুট কতটা নড়ে? এই deck-এ সেটাই শিখব, একদম শূন্য থেকে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The core idea</div>
+  <h2>⛰️ Derivative = Slope</h2>
+  <p class="big">The derivative of a function at a point is its <b>slope</b> at that exact point — how steeply it's rising or falling.</p>
+  <p class="big">Steep hill → big derivative. Flat ground → derivative = 0. Downhill → negative derivative.</p>
+  <p><b>Notation:</b> for y = f(x), the derivative is written <code>dy/dx</code> or <code>f'(x)</code>.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Derivative মানে ঢাল — রিকশা ভাড়া প্রতি কিমিতে ২০ টাকা বাড়লে ঢালটা ২০। খাড়া পাহাড় = বড় derivative, সমতল = ০, নামা = negative।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Derivative of a Straight Line</h2>
+  <p class="big">A straight line <code>y = mx + b</code> has the SAME slope everywhere — that slope IS <code>m</code>.</p>
+  <div class="calc">y = 3x + 5     →     dy/dx = 3      (constant — never bends)
+y = -2x + 1    →     dy/dx = -2     (downhill, steeper the more negative)</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সরলরেখার ঢাল সব জায়গায় সমান — তাই y = mx + b দেখলেই উত্তর m, কোনো হিসাবই লাগে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 For curves</div>
+  <h2>📐 The Power Rule</h2>
+  <div class="calc">d/dx (xⁿ) = n · x^(n-1)</div>
+  <div class="calc">f(x) = x²      →  f'(x) = 2x       (at x=3: slope = 6)
+f(x) = x³      →  f'(x) = 3x²      (at x=2: slope = 12)
+f(x) = 5x²     →  f'(x) = 10x      (constant multiplier carries through)
+f(x) = 4       →  f'(x) = 0        (a constant never changes)</div>
+  <div class="key">The loss function <code>L = ½(ŷ−y)²</code> everywhere in ML is exactly this <code>x²</code> shape — its derivative <code>(ŷ−y)</code> is the FIRST term of every backprop calculation.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সূত্রটা মুখে বলো — power-টা সামনে নামাও, power থেকে ১ কমাও: x² → 2x, x³ → 3x²। ML-এর loss function ঠিক এই x² আকৃতির।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The single most important rule for DL</div>
+  <h2>⛓️ The Chain Rule</h2>
+  <p class="big">A neural network is functions nested inside functions. To differentiate <code>f(g(x))</code>, multiply the outer derivative by the inner derivative:</p>
+  <div class="calc">d/dx [f(g(x))] = f'(g(x)) × g'(x)</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ফাংশনের ভেতরে ফাংশন? পেঁয়াজের খোসার মতো স্তরে স্তরে ছাড়াও — বাইরেরটার derivative × ভেতরেরটার derivative।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Chain Rule Example</h2>
+  <p class="big">Let <code>y = (3x + 1)²</code>. Outer function = "squaring", inner function = <code>g(x) = 3x+1</code>.</p>
+  <div class="calc">Outer derivative: 2 × g(x) = 2(3x+1)
+Inner derivative: g'(x) = 3
+
+Chain rule: dy/dx = 2(3x+1) × 3 = <b>18x + 6</b>
+
+Check by expanding directly:
+y = (3x+1)² = 9x² + 6x + 1  →  dy/dx = 18x + 6   ✓ matches</div>
+  <div class="key">A 3-layer network is literally <code>f3(f2(f1(x)))</code>. Backpropagation is the chain rule applied repeatedly, once per layer, working from the output back to the first layer.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> খেয়াল করো — দুই পথেই উত্তর 18x + 6 মিলে গেছে। মানে chain rule কোনো shortcut-জাদু না, একদম সঠিক গণিত।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Reference table</div>
+  <h2>📋 Common Derivatives in ML</h2>
+  <table>
+    <tr><th>Function</th><th>Derivative</th><th>Where it shows up</th></tr>
+    <tr><td><code>c</code> (constant)</td><td>0</td><td>Bias terms</td></tr>
+    <tr><td><code>xⁿ</code></td><td>n·x^(n-1)</td><td>MSE loss (x² shape)</td></tr>
+    <tr><td><code>sigmoid(x)</code></td><td>sigmoid(x)·(1−sigmoid(x))</td><td>Every sigmoid neuron's backward pass</td></tr>
+    <tr><td><code>tanh(x)</code></td><td>1 − tanh(x)²</td><td>RNN hidden states</td></tr>
+    <tr><td><code>eˣ</code></td><td>eˣ (unchanged!)</td><td>Softmax, exponential terms</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> টেবিলটা মুখস্থ করতে হবে না — reference হিসেবে রাখো। শুধু মজাটা দেখো: eˣ-এর derivative সে নিজেই!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Many weights at once</div>
+  <h2>🧭 Partial Derivatives &amp; the Gradient</h2>
+  <p class="big">A <b>partial derivative</b> (∂L/∂w1) asks: "holding every OTHER weight fixed, how does the loss change if I nudge JUST w1?" — computed the same way as above, treating other variables as constants.</p>
+  <div class="calc">∇L = [∂L/∂w1, ∂L/∂w2, ∂L/∂w3, ...]   ← the gradient: one vector of ALL partials</div>
+  <div class="key">This vector points toward STEEPEST INCREASE of the loss — exactly why gradient descent (next lesson) moves in the OPPOSITE direction.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> লাখো weight-এর মধ্যে শুধু একটা নাড়ালে loss কতটা বদলায় — সেটাই partial derivative; সবগুলোর লিস্ট এক vector-এ = gradient।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Gradient Descent</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Derivative = slope = how much output changes per tiny change in input</li>
+    <li>Power rule handles xⁿ; chain rule handles nested functions</li>
+    <li>A neural network IS nested functions — backprop is the chain rule, layer by layer</li>
+    <li>The gradient = a vector of partial derivatives, pointing toward steepest increase in loss</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Differentiate y=(2x-1)² using the chain rule, by hand</li>
+    <li>Explain in one sentence what a partial derivative is</li>
+    <li>Move to <b>03 - Lesson - Gradient Descent</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Derivative = ঢাল, chain rule = স্তরে স্তরে ঢাল বের করা, gradient = সব weight-এর ঢালের লিস্ট। y=(2x−1)² নিজে করে তারপর Gradient Descent-এ যাও।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

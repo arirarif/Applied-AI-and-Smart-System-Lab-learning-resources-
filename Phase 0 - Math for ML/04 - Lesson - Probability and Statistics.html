@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎲 Math Lesson — Probability &amp; Statistics</title>
+<style>
+  :root{--bg:#1a0f16;--card:#281821;--card2:#331e29;--text:#f7ebee;--muted:#c299a8;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ff8fab;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a1e35 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff8fab,#59c2ff,#ffd166);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a2f3d;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS FOR ML";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:#f3e3e8}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(255,143,171,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #4a2f3d;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,15,22,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a2f3d;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🎲 Math for ML · Probability &amp; Statistics</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 0 · Math for ML</div>
+  <h1>🎲 Probability &amp; Statistics</h1>
+  <p class="sub big">How ML models express UNCERTAINTY. "80% confident this is a cat" is a probability — this lesson builds the concept from scratch, ending at the normal distribution.<br><span class="bn">"কতটা নিশ্চিত" বলার ভাষা — একদম শুরু থেকে normal distribution পর্যন্ত।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই deck-এ শিখব মডেল কীভাবে "কতটা নিশ্চিত" বলে — probability-র একদম গোড়া থেকে normal distribution পর্যন্ত।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The basics</div>
+  <h2>🎯 Probability Fundamentals</h2>
+  <div class="calc">P(event) = (favorable outcomes) / (total possible outcomes)</div>
+  <p class="big">Rolling a fair 6-sided die, probability of an even number (2, 4, or 6):</p>
+  <div class="calc">P(even) = 3/6 = <b>0.5 = 50%</b></div>
+  <p><b>Two rules:</b> event + its opposite sum to 1 (P(even)+P(odd)=1). Independent events multiply: P(2 heads in a row) = 0.5×0.5 = <b>0.25</b>.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Probability = ০ থেকে ১-এর সংখ্যা — ছক্কায় জোড় পাওয়ার সম্ভাবনা 3/6 = ০.৫। আর independent ঘটনা একসাথে ঘটলে probability গুণ হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Variables that come from randomness</div>
+  <h2>🎰 Random Variables</h2>
+  <p class="big">A <b>random variable</b> is the outcome of a random process — e.g. "number of heads in 3 flips" = 0, 1, 2, or 3.</p>
+  <table>
+    <tr><th>Discrete</th><th>Continuous</th></tr>
+    <tr><td>Countable set of values (dice roll, number of customers)</td><td>ANY value in a range (height, temperature, a model's probability score)</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Discrete = গোনা যায় এমন মান (এক ওভারে ছক্কার সংখ্যা); continuous = range-এর যেকোনো মান (তাপমাত্রা ৩১.৪৭২° — দশমিকের পর যত খুশি ঘর)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Binomial Distribution — 3 Coin Flips</h2>
+  <div class="calc">P(exactly 2 heads in 3 flips) = C(3,2) × 0.5² × 0.5¹
+                                = 3 × 0.25 × 0.5
+                                = <b>0.375</b>  (37.5%)
+
+C(3,2)=3 because 3 ways to get 2 heads: HHT, HTH, THH</div>
+  <table>
+    <tr><th>Heads (k)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+    <tr><th>Probability</th><td>0.125</td><td>0.375</td><td>0.375</td><td>0.125</td></tr>
+  </table>
+  <p class="sub">All four sum to 1 — every possible outcome accounted for.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ৩ টসে ঠিক ২ head পাওয়ার ৩টা রাস্তা (HHT, HTH, THH) — তাই C(3,2)=3। আর সব probability যোগ করলে ঠিক ১ — কোনো না কোনো ফলাফল ঘটবেই।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 When outcomes aren't countable</div>
+  <h2>📊 Continuous Distributions — Probability as AREA</h2>
+  <p class="big">"Probability of EXACTLY 25.0000... degrees" is meaningless — infinitely many decimal values. Instead, continuous distributions use a <b>density curve</b>, where probability = the AREA under the curve between two values.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> "ঠিক ২৫.০০০০°" হওয়ার সম্ভাবনা শূন্যের কাছে — তাই প্রশ্ন করি range নিয়ে ("২০ থেকে ২৫-এর মধ্যে?"), আর উত্তরটা হলো curve-এর নিচের AREA।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The most important curve in statistics</div>
+  <h2>🔔 The Normal Distribution</h2>
+  <p class="big">Symmetric bell curve, centered on the <b>mean (μ)</b>, spread controlled by the <b>standard deviation (σ)</b>.</p>
+  <div class="calc">68% of values fall within  1σ of the mean   (μ ± 1σ)
+95% of values fall within  2σ of the mean   (μ ± 2σ)
+99.7% of values fall within 3σ of the mean  (μ ± 3σ)</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ঘণ্টা-আকৃতির curve — SSC রেজাল্টের মতো: গড়ের (μ) কাছে ভিড়, দুই প্রান্তে অল্প কজন। ৬৮-৯৫-৯৯.৭ নিয়মটা মুখস্থ রাখো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Z-Scores</h2>
+  <p class="big">Exam scores: mean μ=100, standard deviation σ=15. A student scores x=130.</p>
+  <div class="calc">z-score = (x − μ) / σ = (130 − 100) / 15 = 30/15 = <b>2.0</b></div>
+  <div class="key">A z-score of 2.0 = exactly 2 standard deviations above the mean. 95% of scores fall within ±2σ, so 5% fall outside — split evenly, 2.5% above +2σ. <b>This student scored better than roughly 97.5% of test-takers.</b></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Z-score বলে তুমি গড় থেকে কত σ দূরে — z = 2 মানে প্রায় ৯৭.৫% মানুষের চেয়ে এগিয়ে। সংখ্যা দেখে "কতটা অস্বাভাবিক" বলার কৌশল এটাই।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Where this shows up in ML</div>
+  <h2>🔑 Three Direct Connections</h2>
+  <ul class="big">
+    <li><b>Weight initialization</b> — network weights are typically sampled from a normal distribution (small random values, not zero)</li>
+    <li><b>Softmax output</b> — a classifier's final layer outputs a probability DISTRIBUTION over classes, summing to 1 — the discrete distribution idea, learned instead of hand-computed</li>
+    <li><b>Hypothesis testing / z-scores</b> — the exact same z-score calculation is how your GCIRAI research stats work (Class 07's hypothesis testing) — one concept, two uses</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> একই probability তিন জায়গায় কাজে লাগে — weight-এর শুরুর মান, softmax-এর আউটপুট, আর research-এর hypothesis test। এক গণিত, অনেক ব্যবহার।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Math for ML — complete</div>
+  <h2>🎓 All Four Pillars, Recap</h2>
+  <ol class="big">
+    <li><b>Linear Algebra</b> — how data and weights are represented</li>
+    <li><b>Calculus</b> — how a network learns via derivatives</li>
+    <li><b>Gradient Descent</b> — the actual learning algorithm</li>
+    <li><b>Probability &amp; Statistics</b> — how models express and are judged on uncertainty</li>
+  </ol>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Compute a z-score for any (x, μ, σ) and estimate its percentile using 68-95-99.7</li>
+    <li>Return to this folder any time a formula in the Deep Learning lessons feels unfamiliar</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> চার স্তম্ভই শেষ — অভিনন্দন! সামনে কোনো formula অচেনা লাগলে এই Phase 0 ফোল্ডারেই ফিরে এসো — এটা তোমার রেফারেন্স বই।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

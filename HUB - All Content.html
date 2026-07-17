@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧭 AI/ML Deep Learning — Central Hub (Learning Path)</title>
+<base target="_blank"><!-- every link opens in a NEW tab — the Hub always stays open as home base -->
+<style>
+  :root{--bg:#0b0e1a;--card:#141a2e;--card2:#1a2138;--text:#eef1ff;--muted:#98a2c8;--bn:#4ade80;--gold:#ffd166;--ok:#4dd6a9}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(1300px 800px at 50% -15%,#22305c 0%,var(--bg) 60%);padding-bottom:70px}
+  header{text-align:center;padding:34px 6vw 6px}
+  header h1{font-size:clamp(24px,4vw,38px)}
+  header .bn{color:var(--bn);font-size:14.5px;margin-top:8px}
+  /* resume banner + progress */
+  #resume{max-width:760px;margin:18px auto 0;padding:0 5vw}
+  #resume .box{background:rgba(255,209,102,.1);border:1.5px solid var(--gold);border-radius:16px;padding:14px 20px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+  #resume .box a{background:var(--gold);color:#111;font-weight:800;text-decoration:none;border-radius:20px;padding:8px 20px;font-size:14.5px}
+  #resume .box span{font-size:14px}
+  #pbarwrap{max-width:760px;margin:12px auto 0;padding:0 5vw}
+  #pbar{height:12px;background:#0c1225;border-radius:8px;overflow:hidden;border:1px solid #2c3763}
+  #pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .4s;border-radius:8px}
+  #plabel{text-align:center;color:var(--muted);font-size:12.5px;margin-top:6px}
+  #search{display:block;margin:16px auto 6px;width:min(560px,90%);background:var(--card2);border:1.5px solid #2c3763;
+    color:var(--text);border-radius:24px;padding:12px 22px;font-size:15px;outline:none}
+  #search:focus{border-color:var(--gold)}
+  .topnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto 0;padding:0 5vw}
+  .topnav a{color:var(--text);text-decoration:none;font-size:13px;border:1px solid #333a5e;border-radius:16px;padding:5px 13px}
+  .topnav a:hover{border-color:var(--gold)}
+  main{max-width:1150px;margin:14px auto;padding:0 4vw}
+  .sec{margin:26px 0}
+  .sec h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--sc);margin-bottom:4px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--sc),transparent)}
+  .sec h2 a.hub{font-size:11px;letter-spacing:1px;border:1px solid var(--sc);color:var(--sc);border-radius:12px;
+    padding:2px 10px;text-decoration:none;text-transform:none}
+  .sec h2 a.hub:hover{background:rgba(255,255,255,.06)}
+  .sec .when{font-size:12px;color:var(--muted);margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+  a.card{display:block;position:relative;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #273159;
+    border-left:5px solid var(--sc);border-radius:14px;padding:13px 16px;text-decoration:none;color:var(--text);transition:.15s}
+  a.card:hover{transform:translateY(-3px);border-color:var(--sc);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  a.card .t{font-weight:700;font-size:14px;line-height:1.4;padding-right:26px}
+  a.card .d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  a.card .md{font-size:10.5px;color:var(--sc);margin-top:5px}
+  .proj{border-left-color:var(--gold) !important}
+  /* ----- learning-path states ----- */
+  a.card.locked{opacity:.38;pointer-events:none;filter:grayscale(.5)}
+  a.card.locked::after{content:"🔒";position:absolute;top:10px;right:12px;font-size:15px}
+  a.card.done{border-color:var(--ok);border-left-color:var(--ok) !important}
+  a.card.done::after{content:"✅";position:absolute;top:10px;right:12px;font-size:15px}
+  a.card.current{outline:2.5px solid var(--gold);outline-offset:2px;animation:pulse 2.2s infinite}
+  a.card.current::after{content:"👉 YOU ARE HERE";position:absolute;top:-11px;right:10px;background:var(--gold);
+    color:#111;font-size:10px;font-weight:900;letter-spacing:.5px;border-radius:10px;padding:2px 9px}
+  @keyframes pulse{0%,100%{outline-color:var(--gold)}50%{outline-color:rgba(255,209,102,.35)}}
+  .mark{margin-top:9px;display:inline-block;background:rgba(77,214,169,.15);border:1.5px solid var(--ok);color:var(--ok);
+    font-size:11.5px;font-weight:800;border-radius:14px;padding:4px 13px;cursor:pointer}
+  .mark:hover{background:rgba(77,214,169,.3)}
+  .unmark{margin-top:9px;display:inline-block;background:none;border:1px solid #3a4470;color:var(--muted);
+    font-size:10.5px;border-radius:14px;padding:3px 11px;cursor:pointer}
+  .unmark:hover{border-color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;padding:0 5vw;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧭 AI/ML Deep Learning — Learning Path</h1>
+  <div class="bn">🇧🇩 এক এক করে খুলবে — একটা শেষ করে ✓ দিন, পরেরটা আনলক হবে। প্রগ্রেস ব্রাউজারে সেভ থাকে, যেকোনো দিন ফিরে এসে ঠিক যেখানে ছিলেন সেখান থেকেই শুরু।</div>
+  <div style="color:#4dd6a9;font-size:14px;margin-top:6px">🇧🇩 এই পুরো course-এর প্রতিটা lesson-এর ভেতরে "সহজ বাংলায়" explanation box আছে — একদম zero থেকে শেখার জন্য, ভয়ের কিছু নেই!</div>
+  <div id="resume"></div>
+  <div id="pbarwrap"><div id="pbar"><i></i></div><div id="plabel"></div></div>
+  <input id="search" placeholder="🔍 type to filter… (e.g. backprop, pandas, RAG)">
+  <nav class="topnav">
+    <a href="index.html">📋 Topic Board (detailed checklists)</a>
+    <a href="00 - AI-ML Course Outline (image to text).md">📄 Course Outline</a>
+    <a href="01 - Self-Study Roadmap (free resources).md">📄 Roadmap &amp; Free Resources</a>
+    <a href="Deep Learning (Self-Study)/02 - Curated Resources (Pinned Links, No Searching).md">📄 DL Curated Resources</a>
+  </nav>
+</header>
+<main>
+
+<div class="sec" style="--sc:#ffd166">
+  <h2>🎁 Phase 0 — Math for ML <a class="hub" href="Phase 0 - Math for ML/index.html">phase hub →</a></h2>
+  <div class="when">the foundation — everything starts here</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 সব কিছুর ভিত্তি — math এখানে গল্পের মতো সহজ</div>
+  <div class="grid">
+    <a class="card" data-lid="p0-1" href="Phase 0 - Math for ML/01 - Lesson - Linear Algebra.html"><div class="t">📐 Linear Algebra</div><div class="d">Vectors, dot product, matrix multiplication — fully worked</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p0-2" href="Phase 0 - Math for ML/02 - Lesson - Calculus and Derivatives.html"><div class="t">📈 Calculus &amp; Derivatives</div><div class="d">Power rule, chain rule, the gradient</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p0-3" href="Phase 0 - Math for ML/03 - Lesson - Gradient Descent.html"><div class="t">⛰️ Gradient Descent</div><div class="d">5-iteration worked convergence + learning-rate pitfalls</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p0-4" href="Phase 0 - Math for ML/04 - Lesson - Probability and Statistics.html"><div class="t">🎲 Probability &amp; Statistics</div><div class="d">Distributions, normal curve, z-scores worked</div><div class="md">📽 slides</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#ffd43b">
+  <h2>🐍 Phase 1 — Python Foundations <a class="hub" href="Phase 1 - Python Foundations/index.html">phase hub →</a></h2>
+  <div class="when">written for a web developer's background</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 Python — AI/ML-এর মাতৃভাষা, শুরু এখান থেকেই</div>
+  <div class="grid">
+    <a class="card" data-lid="p1-1" href="Phase 1 - Python Foundations/01 - Lesson - Python Basics.html"><div class="t">🐍 Python Basics</div><div class="d">Indentation, slicing, tuples/sets/dicts, comprehensions</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p1-2" href="Phase 1 - Python Foundations/02 - Lesson - Functions Lambda Iterators and Generators.html"><div class="t">🔧 Functions, Lambda &amp; Generators</div><div class="d">*args/**kwargs, map/filter/reduce, yield</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p1-3" href="Phase 1 - Python Foundations/03 - Lesson - File Handling and Exceptions.html"><div class="t">📁 Files &amp; Exceptions</div><div class="d">with/open, try/except/else/finally</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p1-4" href="Phase 1 - Python Foundations/04 - Lesson - OOP.html"><div class="t">🏛️ OOP</div><div class="d">Classes, inheritance, polymorphism, encapsulation, abstraction</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p1-5" href="Phase 1 - Python Foundations/05 - Project - Movie Script Generator.md"><div class="t">🏗️ Project: Movie Script Generator</div><div class="d">Files + OOP + exceptions in one weekend build</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#6ee7f0">
+  <h2>📊 Phase 2 — NumPy · Pandas · Matplotlib <a class="hub" href="Phase 2 - NumPy Pandas Matplotlib/index.html">phase hub →</a></h2>
+  <div class="when">the ML Tool Box</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 data সামলানোর তিন হাতিয়ার — হিসাব, table, ছবি</div>
+  <div class="grid">
+    <a class="card" data-lid="p2-1" href="Phase 2 - NumPy Pandas Matplotlib/01 - Lesson - NumPy Fundamentals.html"><div class="t">🔢 NumPy Fundamentals</div><div class="d">ndarray, broadcasting, @ — Phase 0's math, runnable</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p2-2" href="Phase 2 - NumPy Pandas Matplotlib/02 - Lesson - Pandas Fundamentals.html"><div class="t">🐼 Pandas Fundamentals</div><div class="d">DataFrames, loc/iloc, duplicates/missing data, GroupBy</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p2-3" href="Phase 2 - NumPy Pandas Matplotlib/03 - Lesson - Matplotlib.html"><div class="t">📊 Matplotlib</div><div class="d">Line, scatter, histogram, bar, pie + which-chart-when</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p2-4" href="Phase 2 - NumPy Pandas Matplotlib/04 - Project - Kaggle Titanic.md"><div class="t">🏗️ Project: Kaggle Titanic + survey cleaning</div><div class="d">Load → clean → visualize → predict → submit</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#ff8fab">
+  <h2>📈 Phase 3 — ML for Beginners <a class="hub" href="Phase 3 - ML for Beginners/index.html">phase hub →</a></h2>
+  <div class="when">statistics + first real models</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 প্রথম আসল ML model — predict আর classify শেখা</div>
+  <div class="grid">
+    <a class="card" data-lid="p3-1" href="Phase 3 - ML for Beginners/01 - Lesson - Descriptive Statistics.html"><div class="t">📏 Descriptive Statistics</div><div class="d">Population vs sample, mean/median/SD, boxplots</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p3-2" href="Phase 3 - ML for Beginners/02 - Lesson - EDA Correlation and Feature Engineering.html"><div class="t">🔍 EDA, Correlation &amp; Features</div><div class="d">The EDA workflow, correlation ≠ causation, one-hot encoding</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p3-3" href="Phase 3 - ML for Beginners/03 - Lesson - Regression.html"><div class="t">📈 Regression</div><div class="d">Linear (worked), multiple, polynomial + MAE/MSE/R²</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p3-4" href="Phase 3 - ML for Beginners/04 - Lesson - Classification.html"><div class="t">🎯 Classification</div><div class="d">Logistic regression, KNN (worked), Naive Bayes (worked)</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p3-5" href="Phase 3 - ML for Beginners/05 - Project - Model Comparison.md"><div class="t">🏗️ Project: Model Comparison</div><div class="d">One dataset, all algorithms, one honest table</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#4dd6a9">
+  <h2>🌲 Phase 4 — Advanced ML <a class="hub" href="Phase 4 - Advanced ML/index.html">phase hub →</a></h2>
+  <div class="when">trees, forests, SVM, clustering</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 আরও শক্তিশালী model — tree-দের ভোটাভুটি পর্যন্ত</div>
+  <div class="grid">
+    <a class="card" data-lid="p4-1" href="Phase 4 - Advanced ML/01 - Lesson - Decision Trees and Random Forests.html"><div class="t">🌲 Decision Trees &amp; Random Forests</div><div class="d">Entropy + information gain worked, bagging</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p4-2" href="Phase 4 - Advanced ML/02 - Lesson - SVM.html"><div class="t">🛣️ SVM</div><div class="d">Margin, support vectors, the kernel trick worked</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p4-3" href="Phase 4 - Advanced ML/03 - Lesson - Clustering.html"><div class="t">🔮 Clustering</div><div class="d">K-Means worked, hierarchical, DBSCAN, silhouette</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p4-4" href="Phase 4 - Advanced ML/04 - Project - Three Projects.md"><div class="t">🏗️ 3 Projects: Student · Fraud · Phishing</div><div class="d">Student Performance = the education-research niche</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#59c2ff">
+  <h2>🧠 Phase 5 — Deep Learning (PyTorch) <a class="hub" href="Phase 5 - Deep Learning PyTorch/index.html">phase hub →</a></h2>
+  <div class="when">neurons to trained networks</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 neural network — machine-এর brain বানানো শুরু</div>
+  <div class="grid">
+    <a class="card" data-lid="p5-1" href="Deep Learning (Self-Study)/03 - Lesson - Phase 1 Deep Learning Foundations.html"><div class="t">🧠 DL Foundations</div><div class="d">Perceptron, MLP, forward pass worked by hand</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p5-2" href="Deep Learning (Self-Study)/04 - Lesson - Phase 2 Backpropagation and PyTorch.html"><div class="t">🔄 Backprop &amp; PyTorch</div><div class="d">Full worked gradient calculation + autograd</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p5-3" href="Phase 5 - Deep Learning PyTorch/02 - Lesson - The Training Toolbox.html"><div class="t">🧰 The Training Toolbox</div><div class="d">Optimizer math worked, regularization, batch norm, debugging</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p5-4" href="Phase 5 - Deep Learning PyTorch/01 - Project - MNIST Churn and House Price.md"><div class="t">🏗️ Projects: MNIST · Churn · House Price</div><div class="d">One pipeline, three problems, honest comparisons</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#ffa94d">
+  <h2>🖼️ Phase 6 — CNN · RNN · Transformers <a class="hub" href="Phase 6 - CNN RNN Transformers/index.html">phase hub →</a></h2>
+  <div class="when">vision, sequences, attention</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 ছবি চেনা, ভাষা বোঝা — CNN থেকে Transformer</div>
+  <div class="grid">
+    <a class="card" data-lid="p6-1" href="Deep Learning (Self-Study)/05 - Lesson - Phase 3 Activations and CNNs.html"><div class="t">👁️ Activations &amp; CNNs</div><div class="d">Convolution + pooling worked, transfer learning</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p6-2" href="Deep Learning (Self-Study)/06 - Lesson - Phase 4 RNN LSTM and GRU.html"><div class="t">🔁 RNN, LSTM &amp; GRU</div><div class="d">Worked hidden-state accumulation, gates</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p6-3" href="Deep Learning (Self-Study)/07 - Lesson - Phase 5 Transformers and Attention.html"><div class="t">✨ Transformers &amp; Attention</div><div class="d">Self-attention worked on a toy example</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p6-4" href="Phase 6 - CNN RNN Transformers/02 - Lesson - PyTorch Data Handling.html"><div class="t">📦 PyTorch Data Handling</div><div class="d">Dataset, DataLoader, transforms, augmentation rules</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p6-5" href="Phase 6 - CNN RNN Transformers/01 - Project - Vision and NLP Fine-Tuning.md"><div class="t">🏗️ Projects: Vision + NLP Fine-Tune</div><div class="d">Skin Lesion (ResNet) · Hate Speech with Bangla BERT 🇧🇩</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#f0abfc">
+  <h2>✨ Phase 7 — NLP · LLM · Generative AI <a class="hub" href="Phase 7 - NLP LLM Generative AI/index.html">phase hub →</a></h2>
+  <div class="when">ends at the RAG capstone 🏆</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 ChatGPT-র দুনিয়া — LLM, RAG, নিজের AI app</div>
+  <div class="grid">
+    <a class="card" data-lid="p7-1" href="Phase 7 - NLP LLM Generative AI/01 - Lesson - The NLP Pipeline.html"><div class="t">💬 The NLP Pipeline</div><div class="d">Tokenization → TF-IDF (worked) → Word2Vec</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p7-2" href="Phase 7 - NLP LLM Generative AI/02 - Lesson - From Seq2Seq to LLMs.html"><div class="t">🧩 From Seq2Seq to LLMs</div><div class="d">Attention's origin story → what an LLM actually does</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p7-3" href="Phase 7 - NLP LLM Generative AI/03 - Lesson - Generative AI and RAG.html"><div class="t">✨ Generative AI &amp; RAG</div><div class="d">Prompting, LangChain, embeddings, the full RAG pipeline</div><div class="md">📽 slides</div></a>
+    <a class="card" data-lid="p7-4" href="Phase 7 - NLP LLM Generative AI/04 - Lesson - Local LLMs and Deployment.html"><div class="t">🖥️ Local LLMs &amp; Deployment</div><div class="d">Ollama, Streamlit, deployment hygiene</div><div class="md">📽 slides</div></a>
+    <a class="card proj" data-lid="p7-5" href="Phase 7 - NLP LLM Generative AI/05 - Capstone - Chat with my Research Library.md"><div class="t">🏆 CAPSTONE: Chat with my Research Library</div><div class="d">RAG over research PDFs, 5 stages, deployed</div><div class="md">📄 brief</div></a>
+  </div>
+</div>
+
+<div class="sec" style="--sc:#b388ff">
+  <h2>📚 Reference — always open, never locked <a class="hub" href="Deep Learning (Self-Study)/index.html">DL deep-dive board →</a></h2>
+  <div class="when">background reading — not part of the gated path</div>
+  <div style="color:#4ade80;font-size:12px;margin-bottom:12px">🇧🇩 বাড়তি পড়ার জিনিস — সবসময় খোলা, তালা নেই</div>
+  <div class="grid">
+    <a class="card" href="Deep Learning (Self-Study)/00 - START HERE - Why This Folder.md"><div class="t">📄 DL Deep-Dive: START HERE</div><div class="d">How the deep-dive relates to the pipeline</div><div class="md">📄 md</div></a>
+    <a class="card" href="Deep Learning (Self-Study)/01 - Beginner Study Plan (Phase by Phase).md"><div class="t">📄 DL Deep-Dive: Study Plan</div><div class="d">7 phases with done-when checks</div><div class="md">📄 md</div></a>
+    <a class="card" href="Deep Learning (Self-Study)/02 - Curated Resources (Pinned Links, No Searching).md"><div class="t">📄 Curated External Resources</div><div class="d">Every external link pinned — no searching needed</div><div class="md">📄 md</div></a>
+  </div>
+</div>
+
+<footer>
+  🧭 The Learning Path unlocks one item at a time · progress saved in THIS browser (localStorage) · reset anytime: <button class="unmark" onclick="if(confirm('Reset ALL progress?')){localStorage.removeItem(K);render()}">reset progress</button><br>
+  📋 Detailed per-topic checklists live on the <a href="index.html" style="color:var(--muted)">Topic Board</a>
+</footer>
+</main>
+
+<script>
+/* ───────── Sequential learning path with localStorage resume ─────────
+   Order = document order of [data-lid] cards. States:
+   done (✅, stays clickable) · current (👉 unlocked) · locked (🔒).   */
+const K='aimldl.path.done';
+const cards=[...document.querySelectorAll('a.card[data-lid]')];
+const seq=cards.map(c=>c.dataset.lid);
+const load=()=>{try{return new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){return new Set()}};
+const save=s=>localStorage.setItem(K,JSON.stringify([...s]));
+
+function render(){
+  const done=load();
+  const current=seq.find(id=>!done.has(id));   // first not-done = unlocked
+  cards.forEach(c=>{
+    const id=c.dataset.lid;
+    c.classList.remove('locked','done','current');
+    c.querySelectorAll('.mark,.unmark').forEach(b=>b.remove());
+    if(done.has(id)){
+      c.classList.add('done');
+      const b=document.createElement('button');b.className='unmark';b.textContent='↩ mark as not done';
+      b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=load();s.delete(id);save(s);render();};
+      c.appendChild(b);
+    }else if(id===current){
+      c.classList.add('current');
+      const b=document.createElement('button');b.className='mark';b.textContent='✓ Mark done — unlock next';
+      b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=load();s.add(id);save(s);render();};
+      c.appendChild(b);
+    }else{
+      c.classList.add('locked');
+    }
+  });
+  /* progress bar */
+  const n=done.size, total=seq.length;
+  document.querySelector('#pbar i').style.width=(100*n/total)+'%';
+  document.getElementById('plabel').textContent=n+' / '+total+' completed'+(n===total?' — 🎉 PATH COMPLETE!':'');
+  /* resume banner */
+  const r=document.getElementById('resume');
+  if(n===total){
+    r.innerHTML='<div class="box"><span>🎉 <b>You finished the whole path!</b> Every lesson and project — done.</span></div>';
+  }else{
+    const cur=cards.find(c=>c.dataset.lid===current);
+    const title=cur.querySelector('.t').textContent;
+    r.innerHTML='<div class="box"><span>'+(n===0?'🚀 <b>Start here:</b>':'⏯️ <b>Resume where you left off:</b>')+' '+title+'</span>'+
+      '<a href="'+cur.getAttribute('href').replace(/"/g,'&quot;')+'">Open ▶</a></div>';
+  }
+}
+render();
+
+/* search filter (locked cards stay hidden from clicks but visible in results) */
+const q=document.getElementById('search');
+q.addEventListener('input',()=>{
+  const v=q.value.toLowerCase();
+  document.querySelectorAll('a.card').forEach(c=>{
+    c.style.display=c.textContent.toLowerCase().includes(v)?'':'none';});
+  document.querySelectorAll('.sec').forEach(s=>{
+    s.style.display=[...s.querySelectorAll('a.card')].some(c=>c.style.display!=='none')?'':'none';});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐼 Lesson — Pandas Fundamentals</title>
+<style>
+  :root{--bg:#0d1a10;--card:#15281a;--card2:#1a3320;--text:#ebfbee;--muted:#9ac9a3;
+    --bn:#ffd43b;--bnbg:rgba(255,212,59,.08);--bnborder:rgba(255,212,59,.45);--accent:#4dd6a9;--me:#6ee7f0}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#0e4a2f 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#4dd6a9,#6ee7f0,#ffd43b);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e4a30;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(110,231,240,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#0a140c;border:1px solid #1e4a30;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(13,26,16,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e4a30;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🐼 Phase 2 · Pandas</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 2 · Lesson 2</div>
+  <h1>🐼 Pandas Fundamentals</h1>
+  <p class="sub big">A spreadsheet/SQL table, made programmable. Using a CESHK-style survey dataset throughout — this exact skill set is Skills-ladder T4, due October.<br><span class="bn">প্রোগ্রামযোগ্য spreadsheet — CESHK-এর সার্ভে ডেটা ক্লিনিং-এ এই স্কিলই লাগবে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Pandas মানে কোডে চালানো Excel — টেবিল ডেটা পড়া, সাফ করা, সারাংশ বের করা। সার্ভে ডেটা নিয়ে কাজের মূল হাতিয়ার এটাই।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The two core objects</div>
+  <h2>🗂️ Series &amp; DataFrame</h2>
+  <div class="code">import pandas as pd
+
+ages = pd.Series([23, 25, 21, 24])   <span class="c"># ONE labeled column</span>
+
+df = pd.DataFrame({                   <span class="c"># a full TABLE</span>
+    "name": ["Ariful","Fatima","Rahim"],
+    "age": [28, 24, 26],
+    "response": [5, 4, None]           <span class="c"># None = missing survey answer</span>
+})</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Series = একটা কলাম, DataFrame = পুরো টেবিল — Excel শিটের মতো। আর None মানে খালি ঘর — কেউ ওই প্রশ্নের উত্তর দেয়নি।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 First moves on any dataset</div>
+  <h2>📥 Reading Data</h2>
+  <div class="code">df = pd.read_csv("survey_responses.csv")
+df = pd.read_excel("survey_responses.xlsx")
+df.head()          <span class="c"># first 5 rows — always check this first</span>
+df.shape            <span class="c"># (rows, columns)</span>
+df.info()           <span class="c"># names, types, missing-value counts at a glance</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নতুন ডেটা পেলেই তিনটা কাজ: .head(), .shape, .info() — বাজারে মাছ কেনার আগে উল্টে-পাল্টে দেখার মতো; না দেখে কাজ শুরু কোরো না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The #1 beginner confusion</div>
+  <h2>🎯 loc vs iloc</h2>
+  <div class="code">df.loc[0, "name"]    <span class="c"># LABEL-based: row labeled 0, col "name"</span>
+df.iloc[0, 0]         <span class="c"># POSITION-based: row at pos 0, col at pos 0</span>
+
+df.loc[0:2, "age"]    <span class="c"># rows 0-2 INCLUSIVE</span>
+df.iloc[0:2, 1]        <span class="c"># rows 0,1 EXCLUSIVE end (like Python slicing)</span></div>
+  <div class="key">Use <code>.loc</code> when you know the COLUMN NAME or row LABEL; use <code>.iloc</code> when thinking in plain positions (like a NumPy array).</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> .loc চলে নাম ধরে, .iloc চলে সিরিয়াল নম্বর ধরে। খেয়াল করো — loc-এর slice-এ শেষ সংখ্যাটাও ঢোকে (inclusive), iloc-এ ঢোকে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Pandas' WHERE clause</div>
+  <h2>🔍 Filtering — Boolean Masking</h2>
+  <div class="code">df[df["age"] > 25]
+df[(df["age"] > 20) & (df["response"] >= 4)]  <span class="c"># & not "and"!</span>
+df[df["name"].isin(["Ariful","Rahim"])]</div>
+  <p>Filter first, THEN work with the smaller result — same idea as SQL's <code>WHERE</code>.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> df[শর্ত] পড়ো এভাবে: "শুধু সেই row-গুলো দাও যেখানে শর্ত মেলে।" দুই শর্ত মেলাতে <code>&amp;</code> লাগবে ("and" লিখলে error!), আর প্রতিটা শর্ত বন্ধনীতে রাখো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Shaping the table</div>
+  <h2>➕➖ Add &amp; Drop</h2>
+  <div class="code">df["age_group"] = df["age"].apply(lambda a: "young" if a<25 else "adult")
+df.drop("age_group", axis=1)   <span class="c"># drop a COLUMN</span>
+df.drop(0, axis=0)              <span class="c"># drop a ROW, by label</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নতুন কলাম বানাতে df["new"] = ... লিখলেই হলো; মুছতে .drop() — মনে রাখো: axis=1 মানে কলাম, axis=0 মানে row। NumPy-র axis এখানেও ফিরে এলো!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 The actual "cleaning" part</div>
+  <h2>🧹 Duplicates &amp; Missing Data</h2>
+  <div class="code">df.duplicated()                 <span class="c"># True/False — a repeat of an earlier row?</span>
+df.drop_duplicates(subset=["name"])
+
+df.isna()                        <span class="c"># True/False per cell — missing?</span>
+df["response"].isna().sum()      <span class="c"># HOW MANY missing</span>
+df.dropna()                      <span class="c"># drop rows with missing values (careful!)</span>
+df["response"].fillna(df["response"].mean())</div>
+  <div class="key">A real survey dataset ALWAYS has duplicates and skipped questions. <code>.duplicated()</code> + <code>.isna()</code> are the FIRST two commands on any real dataset, before any analysis.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> আসল সার্ভেতে কেউ ফর্ম দুইবার জমা দেয়, কেউ প্রশ্ন এড়িয়ে যায় — তাই সবার আগে .duplicated() আর .isna() চালাও। আর dropna() সাবধানে — বেশি ডেটা খেয়ে ফেলতে পারে!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Working with dates</div>
+  <h2>📅 DateTime Handling</h2>
+  <div class="code">df["submitted_at"] = pd.to_datetime(df["submitted_at"])
+df["year"] = df["submitted_at"].dt.year
+df["month"] = df["submitted_at"].dt.month
+df[df["submitted_at"] > "2026-08-01"]</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> CSV-র তারিখ আসলে সাধারণ text — pd.to_datetime() সেটাকে আসল datetime বানায়; তারপর বছর/মাস আলাদা করা বা তারিখ দিয়ে filter করা যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The "pivot table" operation</div>
+  <h2>📊 GroupBy</h2>
+  <div class="code">df.groupby("age_group")["response"].mean()
+<span class="c"># age_group
+# adult    4.2
+# young    3.8</span></div>
+  <p>Reads as: <b>"split rows into groups, compute the average WITHIN each group"</b> — Pandas' equivalent of SQL's <code>GROUP BY</code>, used constantly to summarize survey results by category.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> groupby মানে ভাগ করে হিসাব — ক্লাসের রেজাল্টে ছেলে-মেয়েদের আলাদা গড় বের করার মতো: আগে দল ভাগ, পরে প্রতিটা দলের mean()। Excel-এর pivot table-ও এটাই করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 3</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Series = one column; DataFrame = a full table</li>
+    <li>.loc = label-based; .iloc = position-based</li>
+    <li>Boolean masking filters rows; .groupby() summarizes by category</li>
+    <li>.duplicated() and .isna() are the first checks on any real dataset</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Load a CSV, run .info(), check duplicates and missing values</li>
+    <li>Group by one column and compute a mean</li>
+    <li>Move to <b>03 - Lesson - Matplotlib</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সারমর্ম — Pandas = কোডে Excel: পড়ো → দেখো → সাফ করো → groupby দিয়ে সারাংশ। অনুশীলনটা নিজের CSV দিয়ে করেই Matplotlib-এ যাও।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

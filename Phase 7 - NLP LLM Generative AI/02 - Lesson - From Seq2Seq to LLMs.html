@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧩 Lesson — From Seq2Seq to LLMs</title>
+<style>
+  :root{--bg:#150f1e;--card:#221a30;--card2:#2b2139;--text:#f1ecfc;--muted:#b3a3cc;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#b388ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#3a2360 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#b388ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #3d2e54;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#ece3fb}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th{background:rgba(179,136,255,.14);color:#fff;text-align:left}
+  th,td{padding:8px 10px;border:1px solid #3d2e54;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(21,15,30,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #3d2e54;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🧩 Phase 7 · Seq2Seq → LLMs</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 7 · NLP · LLM · GenAI · Lesson 2</div>
+  <h1>🧩 From Seq2Seq to LLMs</h1>
+  <p class="sub big">The story connecting the DL folder's RNN and Transformer lessons to today's LLMs — and what "using an LLM" actually means mechanically.<br><span class="bn">RNN থেকে আজকের LLM পর্যন্ত পুরো গল্প।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই লেসনে RNN থেকে আজকের LLM পর্যন্ত বিবর্তনের গল্প — আর Enter চাপার পর মডেলের ভেতরে আসলে কী ঘটে, সেটাও শিখবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Pre-transformer translation</div>
+  <h2>🔗 Seq2Seq — Encoder-Decoder with RNNs</h2>
+  <p class="big"><b>Encoder RNN</b> reads the input and compresses it into ONE final hidden-state vector. <b>Decoder RNN</b> starts from that vector and generates the output token by token.</p>
+  <div class="key"><b>The bottleneck:</b> the ENTIRE input squeezed through one fixed-size vector — like summarizing a whole book into one sentence, then translating from the summary. Long sentences lost information.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> পুরো বাক্য একটামাত্র vector-এ চেপে ঢোকানো — যেন পুরো বই এক লাইনে summary করে সেখান থেকে অনুবাদ। লম্বা বাক্যে তথ্য হারায় — এটাই bottleneck।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The fix that changed everything</div>
+  <h2>💡 Attention → Transformers</h2>
+  <p class="big"><b>Attention</b> (first added on top of Seq2Seq) let the decoder look back at ALL encoder states at every step — no more bottleneck.</p>
+  <p class="big">The 2017 insight ("Attention Is All You Need"): drop the RNNs ENTIRELY and build the whole model from attention — the Transformer, exactly as in the DL folder's Lesson 07.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Attention decoder-কে প্রতি ধাপে পেছনের সব state দেখতে দেয় — বাধা শেষ। ২০১৭-র চমক: RNN-ই বাদ, শুধু attention দিয়ে পুরো মডেল — সেটাই Transformer।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The modern family tree</div>
+  <h2>🌳 Transformer Language Models</h2>
+  <table>
+    <tr><th>Type</th><th>Architecture</th><th>Trained to...</th><th>Best at</th></tr>
+    <tr><td><b>BERT-style</b></td><td>Encoder-only</td><td>Fill in masked words</td><td>UNDERSTANDING: classification, NER, search</td></tr>
+    <tr><td><b>GPT-style</b></td><td>Decoder-only</td><td>Predict the NEXT token</td><td>GENERATION: writing, chat, code</td></tr>
+    <tr><td><b>T5-style</b></td><td>Encoder-decoder</td><td>Sequence → sequence</td><td>Translation, summarization</td></tr>
+  </table>
+  <div class="key">An LLM is the decoder-only architecture SCALED UP — billions of parameters, enormous corpora, one objective: predict the next token. Everything else emerges from that plus instruction-tuning.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মনে রাখো: BERT বোঝে, GPT লেখে, T5 রূপান্তর করে। LLM = GPT-স্টাইল architecture-ই, শুধু billions of parameters-এ স্কেল করা — এক কাজ শিখেই ("পরের token বলো") বাকি সব ক্ষমতা বেরিয়ে আসে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Under the hood</div>
+  <h2>⚙️ What Happens When You Use an LLM</h2>
+  <div class="calc">Your prompt → tokenized (Lesson 1)
+→ each token embedded (Word2Vec's descendant)
+→ layers of self-attention (DL Lesson 07)
+→ probability distribution over next token
+→ sample one token → append → repeat until done</div>
+  <p class="big">Generation is a LOOP of next-token predictions. "Temperature" just controls how randomly the next token is sampled from the distribution.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> উত্তর আসে এক-token-করে লুপে — ক্রিকেটে বল-by-বল রান ওঠার মতো, একবারে পুরো ইনিংস না। Temperature শুধু ঠিক করে token বাছাইটা কতটা এলোমেলো হবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Practical concepts for the GenAI lesson</div>
+  <h2>🧭 Context Window, Hallucination, Fine-tune vs Prompt</h2>
+  <ul class="big">
+    <li><b>Context window</b> — max tokens the model attends over at once; your prompt + answer must fit. This limit is WHY RAG exists — you can't paste your whole research library into a prompt</li>
+    <li><b>Hallucination</b> — the model outputs the most PLAUSIBLE next token; plausible ≠ true. Grounding in real documents (RAG) is the standard mitigation</li>
+    <li><b>Fine-tuning vs prompting</b> — fine-tuning changes WEIGHTS (Phase 6); prompting/RAG changes only the INPUT. Try prompting/RAG first — cheaper, usually enough</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Context window = মডেলের এক নজরে দেখার সীমা — তাই পুরো লাইব্রেরি পেস্ট করা যায় না, এজন্যই RAG। Hallucination = বিশ্বাসযোগ্য শোনানো token, সত্যি না-ও হতে পারে। আগে prompting/RAG (সস্তা), fine-tuning (দামি) পরে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 3</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Seq2Seq's single-vector bottleneck → attention fixed it → transformers dropped the RNNs</li>
+    <li>BERT = understanding · GPT = generation · encoder-decoder = mapping</li>
+    <li>An LLM = next-token prediction at massive scale; generation = a loop</li>
+    <li>Context limits + hallucination are why RAG exists — the bridge to Lesson 3</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Explain in two sentences what happens between pressing Enter and seeing the first word</li>
+    <li>Move to <b>03 - Lesson - Generative AI and RAG</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> গল্পটা: bottleneck → attention → transformer → স্কেল করে LLM। এবার নিজের ভাষায় দুই লাইনে লিখে ফেলো Enter চাপার পর কী ঘটে — পারলেই লেসন তোমার হয়ে গেছে।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

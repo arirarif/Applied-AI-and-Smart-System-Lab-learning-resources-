@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔢 Lesson — NumPy Fundamentals</title>
+<style>
+  :root{--bg:#0a1a1c;--card:#11282b;--card2:#163338;--text:#e6fbfc;--muted:#8fc4c9;
+    --bn:#ffd43b;--bnbg:rgba(255,212,59,.08);--bnborder:rgba(255,212,59,.45);--accent:#6ee7f0;--me:#ff8fab}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#0e4a52 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#6ee7f0,#ff8fab,#ffd43b);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e4a4f;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,143,171,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS FOR ML";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#0a1618;border:1px solid #1e4a4f;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,26,28,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e4a4f;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🔢 Phase 2 · NumPy</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 2 · Lesson 1</div>
+  <h1>🔢 NumPy Fundamentals</h1>
+  <p class="sub big">Where Linear Algebra (Phase 0) becomes real, runnable code — every hand-worked vector/matrix operation becomes one line.<br><span class="bn">Phase 0-এর Linear Algebra যা হাতে করেছিলেন, NumPy সেটাই কোডে করে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> NumPy হলো Python-এ দ্রুত অঙ্ক করার হাতিয়ার — Phase 0-তে যে vector/matrix হাতে কষেছিলে, এখানে সেটাই এক লাইনের কোড। ভয় নেই, ধাপে ধাপে সব দেখানো আছে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The upgrade over plain lists</div>
+  <h2>⚡ Why NumPy, Not Lists</h2>
+  <div class="code"><span class="c"># Plain Python — need a loop</span>
+a = [1,2,3]; b = [4,5,6]
+result = [a[i]+b[i] for i in range(len(a))]   <span class="c"># [5,7,9]</span>
+
+<span class="c"># NumPy — vectorized, no loop, much faster</span>
+import numpy as np
+a = np.array([1,2,3]); b = np.array([4,5,6])
+result = a + b                                 <span class="c"># array([5,7,9])</span></div>
+  <div class="key">NumPy's <code>ndarray</code> stores fixed-type data in contiguous memory and pushes loops into fast C code. Pandas, PyTorch, scikit-learn are ALL built on this idea.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> list-এ যোগ করতে loop লাগে, NumPy-তে শুধু <code>a + b</code> লিখলেই শেষ — ভেতরের fast C code কাজটা করে দেয়। এক লাখ সংখ্যা হলেও সেই এক লাইনই!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Making arrays</div>
+  <h2>🏗️ Creating Arrays</h2>
+  <div class="code">np.array([1,2,3])          <span class="c"># from a list</span>
+np.zeros((2,3))            <span class="c"># 2x3 of zeros</span>
+np.ones((3,3))             <span class="c"># 3x3 of ones</span>
+np.arange(0,10,2)          <span class="c"># [0,2,4,6,8] — like range()</span>
+np.linspace(0,1,5)         <span class="c"># [0,.25,.5,.75,1] — 5 even points</span>
+np.random.rand(2,2)        <span class="c"># 2x2 random 0-1</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মনে রাখো — zeros/ones দেয় খালি ফ্রেম, arange হলো range()-এর array ভার্সন, আর random.rand দেয় এলোমেলো সংখ্যা; ML model-এর শুরুর weight এভাবেই বানানো হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Extended to multiple dimensions</div>
+  <h2>🎯 Indexing &amp; Slicing</h2>
+  <div class="code">arr = np.array([[1,2,3],[4,5,6]])   <span class="c"># a 2x3 matrix</span>
+arr[0,1]        <span class="c"># 2   — row 0, col 1</span>
+arr[:,1]        <span class="c"># [2,5] — ALL rows, col 1</span>
+arr[1,:]        <span class="c"># [4,5,6] — row 1, all cols</span>
+arr[0:1,1:3]    <span class="c"># [[2,3]] — slice both dims</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নিয়ম: <code>arr[row, col]</code> — আগে row, পরে column; <code>:</code> মানে "সবগুলো"। রেজাল্ট শিট ভাবো — arr[:,1] মানে সব ছাত্রের দ্বিতীয় সাবজেক্টের নম্বর।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Same data, new shape</div>
+  <h2>🔄 Reshaping</h2>
+  <div class="code">a = np.arange(6)           <span class="c"># [0,1,2,3,4,5]</span>
+a.reshape(2,3)              <span class="c"># [[0,1,2],[3,4,5]]</span>
+a.reshape(2,3).flatten()    <span class="c"># back to [0,1,2,3,4,5]</span></div>
+  <div class="key">Used constantly in ML — flattening a 28×28 image into a 784-length vector before an MLP, or reshaping predictions to match an expected output shape.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ধরো ৬টা মার্বেল — ২×৩ ছকে সাজাও বা এক লাইনে রাখো, মার্বেল সেই ৬টাই। reshape-ও তাই: ডেটা এক, শুধু আকার বদলায় — ছবিকে flatten করতে এটাই লাগে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>📡 Broadcasting</h2>
+  <div class="code">arr = np.array([1,2,3])
+arr + 10                   <span class="c"># [11,12,13] — scalar "broadcasts"</span>
+
+matrix = np.array([[1,2,3],[4,5,6]])
+matrix + np.array([10,20,30])   <span class="c"># adds to EVERY row:</span>
+                                  <span class="c"># [[11,22,33],[14,25,36]]</span></div>
+  <div class="key">NumPy compares shapes from the right; a dimension of size 1 auto-stretches to match. This is what lets you add a bias vector to every row of a batch in ONE line — no manual loop.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> broadcasting মানে ছোটটা নিজে নিজে বড়টার সাথে মানিয়ে নেয় — <code>arr + 10</code> যেন সবার মোবাইলে একসাথে ১০ টাকা রিচার্জ, loop ছাড়াই!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Watch the axis parameter</div>
+  <h2>📊 Statistics</h2>
+  <div class="code">a = np.array([[1,2,3],[4,5,6]])
+a.mean()          <span class="c"># 3.5 — average of ALL elements</span>
+a.mean(axis=0)    <span class="c"># [2.5,3.5,4.5] — DOWN each column</span>
+a.mean(axis=1)    <span class="c"># [2.0,5.0]     — ACROSS each row</span></div>
+  <p><code>axis=0</code> = collapse rows · <code>axis=1</code> = collapse columns — trips up almost everyone at first, always test on a small array.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মনে রাখো — axis=0 উপর-নিচে চাপে (প্রতি column-এর গড়), axis=1 ডানে-বামে চাপে (প্রতি row-এর গড়)। গুলিয়ে গেলে ছোট array-তে টেস্ট করে নাও — সবাই প্রথমে গুলিয়ে ফেলে!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Phase 0, now runnable</div>
+  <h2>✖️ Linear Algebra Basics</h2>
+  <div class="code">A = np.array([[1,2],[3,4]])
+B = np.array([[5,6],[7,8]])
+
+A + B            <span class="c"># element-wise addition</span>
+A * B            <span class="c"># element-wise mult (NOT matrix mult!)</span>
+A @ B            <span class="c"># matrix multiplication — same as np.dot(A,B)</span>
+A.T              <span class="c"># transpose</span></div>
+  <div class="key"><code>A @ B</code> is EXACTLY the hand-worked matrix multiplication from Phase 0's Linear Algebra lesson — now instant, for any size. The same operation every neural network layer performs.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সাবধান — <code>A * B</code> ঘরে-ঘরে গুণ, আর <code>A @ B</code> আসল matrix multiplication; দুটো এক না! প্রতিটা neural network layer ভেতরে এই <code>@</code>-ই করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 2</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>NumPy arrays are fixed-type and vectorized — no explicit Python loops needed</li>
+    <li>Indexing extends to multiple dimensions: <code>arr[row, col]</code></li>
+    <li>Reshaping changes shape without changing data; broadcasting combines different shapes without loops</li>
+    <li><code>@</code> performs real matrix multiplication — Phase 0's math, now in code</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Create a 3×3 array, compute row-wise and column-wise mean</li>
+    <li>Multiply it by another 3×3 array using @</li>
+    <li>Move to <b>02 - Lesson - Pandas Fundamentals</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সারমর্ম — loop ছাড়া দ্রুত হিসাব, indexing, reshape, broadcasting, আর <code>@</code>। উপরের অনুশীলনটা নিজ হাতে করে তারপরই Pandas-এ যাও — হাতে না করলে মনে থাকবে না!</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

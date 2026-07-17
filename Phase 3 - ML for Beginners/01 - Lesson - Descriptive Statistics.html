@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📏 Lesson — Descriptive Statistics</title>
+<style>
+  :root{--bg:#1a0e14;--card:#28161f;--card2:#331b27;--text:#fbe9f0;--muted:#c999ab;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ff8fab;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a1e2f 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff8fab,#59c2ff,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a2c3d;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:#f3e0e8}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(255,143,171,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #4a2c3d;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,14,20,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a2c3d;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">📏 Phase 3 · Descriptive Stats</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 3 · ML for Beginners · Lesson 1</div>
+  <h1>📏 Descriptive Statistics</h1>
+  <p class="sub big">⭐ Overlaps the research stats ladder S1–S4 directly — one effort, two payoffs: ML foundation AND literal CESHK/SME analysis skill.<br><span class="bn">এই লেসন একসাথে ML-এর ভিত্তি আর CESHK/SME-এর আসল অ্যানালাইসিস স্কিল।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Descriptive statistics মানে — এক গাদা সংখ্যাকে ছোট্ট কয়েকটা সংখ্যায় সংক্ষেপ করা, যাতে ডেটার গল্পটা এক নজরে বোঝা যায়। ধরো ৩০০ জনের survey — সবার উত্তর মুখস্থ না করে mean, median, spread দিয়েই পুরো ছবিটা বলা যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Everything else depends on this</div>
+  <h2>👥 Population vs Sample</h2>
+  <p class="big"><b>Population</b> = EVERY member of the group (all BD university students). <b>Sample</b> = the smaller subset you actually collect (your 300 survey respondents).</p>
+  <table>
+    <tr><th></th><th>Population</th><th>Sample</th></tr>
+    <tr><td>Mean</td><td>μ</td><td>x̄</td></tr>
+    <tr><td>Std dev</td><td>σ</td><td>s</td></tr>
+    <tr><td>Size</td><td>N</td><td>n</td></tr>
+  </table>
+  <div class="key">You almost NEVER measure the population directly — every statistic from your CESHK survey is an ESTIMATE with uncertainty. This is the entire reason hypothesis testing (GCIRAI Class 07) exists.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Population = পুরো দল (দেশের সব student), sample = তুমি যাদের কাছে পৌঁছাতে পেরেছ (৩০০ জন)। Sample থেকে পাওয়া সংখ্যা আসল মানের একটা estimate মাত্র — তাই symbol-ও আলাদা: μ vs x̄, σ vs s।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Mean, Median, Mode</h2>
+  <p class="big">Exam scores: <code>[55, 60, 60, 70, 95]</code></p>
+  <div class="calc">Mean   = (55+60+60+70+95)/5 = 340/5 = <b>68</b>   ← sensitive to outliers
+Median = <b>60</b>                                 ← the MIDDLE value when sorted
+Mode   = <b>60</b>                                 ← the MOST FREQUENT value</div>
+  <div class="key">The 95 pulls the mean to 68, even though 4 of 5 scored ≤70. This is why median is reported alongside mean for skewed data (income, response times) — it isn't dragged by extremes.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Mean = গড়, median = সাজানো লিস্টের মাঝের মান, mode = সবচেয়ে বেশিবার আসা মান। খেয়াল করো — একজনের ৯৫ পুরো mean-কে টেনে তুলেছে, কিন্তু median নড়েনি। এজন্যই income-এর মতো ডেটায় median বেশি ভরসার।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Variance &amp; Standard Deviation</h2>
+  <div class="calc">Same data, mean = 68
+Deviations: -13, -8, -8, 2, 27
+Squared:     169, 64, 64, 4, 729
+
+Variance = (169+64+64+4+729)/5 = 1030/5 = <b>206</b>
+Std dev  = √206 ≈ <b>14.35</b></div>
+  <div class="key">Squaring forces deviations positive (raw deviations always sum to ~0). Same "squared error" idea as the loss functions in Deep Learning Phase 1 — one concept, two fields.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Variance/SD মাপে ডেটা mean থেকে কতটা ছড়ানো। ধরো দুই ব্যাটসম্যানের গড়ই ৪০ — একজন প্রতি ম্যাচে ৩৫-৪৫ (ছোট SD, ভরসার), আরেকজন ০ বা ১০০ (বড় SD, অনিশ্চিত)। Square করা হয় যাতে plus-minus কাটাকাটি না হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Where does a value rank?</div>
+  <h2>📊 Percentiles &amp; Quartiles</h2>
+  <p class="big">The <b>Pth percentile</b> = the value below which P% of data falls. "90th percentile" = better than 90% of everyone.</p>
+  <div class="calc">Sorted: [55, 60, 60, 70, 95]
+Median = 50th percentile = 60</div>
+  <p><b>Q1</b> = 25th percentile · <b>Q2</b> = 50th (median) · <b>Q3</b> = 75th percentile</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Percentile মানে তুমি কতজনের চেয়ে এগিয়ে — SSC-তে ৯০th percentile মানে ৯০% পরীক্ষার্থীর চেয়ে ভালো, এটা মার্ক না, rank। Quartile হলো ডেটাকে চার ভাগ করার দাগ: Q1, Q2 (median), Q3।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The 5-number summary, visualized</div>
+  <h2>📦 Boxplot</h2>
+  <div class="calc">        Q1        median       Q3
+min |----[=========|=========]----| max
+         ← the "box" = middle 50% of data (IQR) →</div>
+  <div class="key"><b>Outlier rule of thumb:</b> any point beyond 1.5×IQR past Q1/Q3 is flagged — worth investigating before deciding to keep or exclude. A boxplot per group is often the FIRST chart in a results section.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Boxplot এক ছবিতে পাঁচটা সংখ্যা দেখায় — min, Q1, median, Q3, max। মাঝের বাক্স = ডেটার মাঝের ৫০%। বাক্স থেকে অনেক দূরের point = outlier — ধরো সবার রিকশা ভাড়া ৩০-৫০ টাকা, একজন লিখেছে ৫০০০ — আগে check করো, তারপর রাখবে কি বাদ দেবে ঠিক করো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 2</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Population (μ,σ,N) is the whole group; sample (x̄,s,n) estimates it</li>
+    <li>Mean is outlier-sensitive; median is not</li>
+    <li>Variance/SD measure spread via squared deviations</li>
+    <li>Boxplots show the 5-number summary + outliers in one picture</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Compute mean, median, SD of a small dataset (5-10 numbers) by hand</li>
+    <li>Sketch its boxplot</li>
+    <li>Move to <b>02 - Lesson - EDA, Correlation and Feature Engineering</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মূল কথা — typical মান (mean/median/mode), ছড়ানো (variance/SD), আর অবস্থান (percentile/boxplot) — এই তিনটাই ডেটার প্রথম পরিচয়। এখনই নিজের ৫-১০টা সংখ্যা নিয়ে হাতে হিসাব করো — হাতে করলেই মাথায় বসবে।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

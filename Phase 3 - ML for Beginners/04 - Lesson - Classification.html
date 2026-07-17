@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Lesson — Classification</title>
+<style>
+  :root{--bg:#150f1e;--card:#221a30;--card2:#2b2139;--text:#f1ecfc;--muted:#b3a3cc;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#b388ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#3a2360 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#b388ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #3d2e54;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#ece3fb}
+  .calc b{color:var(--accent)}
+  .code{background:#120e1a;border:1px solid #3d2e54;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th{background:rgba(179,136,255,.14);color:#fff;text-align:left}
+  th,td{padding:8px 10px;border:1px solid #3d2e54;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(21,15,30,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #3d2e54;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🎯 Phase 3 · Classification</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 3 · ML for Beginners · Lesson 4</div>
+  <h1>🎯 Logistic Regression, KNN &amp; Naive Bayes</h1>
+  <p class="sub big">Regression predicts a NUMBER; classification predicts a CATEGORY. Three completely different strategies for doing that.<br><span class="bn">Regression সংখ্যা বলে, classification ক্যাটেগরি বলে — তিনটা আলাদা কৌশল।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Classification মানে হ্যাঁ/না বা কোন দলে পড়ে সেটা বলা — email spam কি না, ছাত্র pass করবে কি না। এই লেসনে তিনটা আলাদা কৌশল শিখবে: হিসাব করে probability (logistic regression), প্রতিবেশীর ভোট (KNN), আর প্রমাণ দেখে বিশ্বাস আপডেট (Naive Bayes)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Deep Learning's sigmoid, again</div>
+  <h2>🎚️ Logistic Regression</h2>
+  <div class="code">z = w1·x1 + w2·x2 + b       <span class="c"># same weighted sum as always</span>
+p = sigmoid(z)                <span class="c"># squash into a probability, 0-1</span>
+prediction = 1 if p >= 0.5 else 0</div>
+  <div class="calc">Worked: z = 1.4 → sigmoid(1.4) ≈ <b>0.802</b> → since 0.802 ≥ 0.5, predict class <b>1</b></div>
+  <div class="key">Logistic regression IS a single neuron with sigmoid activation — literally one row of a neural network. Everything from Deep Learning applies here unchanged.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নাম regression হলেও কাজ classification — weighted sum করে sigmoid দিয়ে 0-1 এর probability বানায়; 0.5-এর বেশি হলে "হ্যাঁ"। মনে রাখো — এটাই neural network-এর একটা neuron!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 No formula, just distance</div>
+  <h2>📍 KNN — "You Are Who Your Neighbors Are"</h2>
+  <p class="big">Classify a new point by looking at its <code>k</code> CLOSEST training points and taking a majority vote.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> একদম মহল্লার নিয়ম — "তুমি কেমন, প্রতিবেশীরাই বলে দেয়!" নতুন point-এর সবচেয়ে কাছের k-জনকে দেখো, তারা যে দলে বেশি, নতুনটাও সেই দলে। কোনো training লাগে না — শুধু distance আর ভোট।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ KNN, k=3</h2>
+  <p class="big">Training: (1,1)→A, (2,1)→A, (4,4)→B, (5,5)→B. Classify new point (2,2):</p>
+  <div class="calc">Distance to (1,1) = √[(2-1)²+(2-1)²] = √2  ≈ 1.41
+Distance to (2,1) = √[(2-2)²+(2-1)²] = √1  = 1.00
+Distance to (4,4) = √[(2-4)²+(2-4)²] = √8  ≈ 2.83
+Distance to (5,5) = √[(2-5)²+(2-5)²] = √18 ≈ 4.24
+
+3 nearest: (2,1)→A [1.00], (1,1)→A [1.41], (4,4)→B [2.83]
+Majority: 2 A's, 1 B → predict <b>A</b></div>
+  <div class="key">Small k is sensitive to noise/outliers; large k smooths but can blur real boundaries. Try a few values, don't just guess one.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> হিসাবটা সোজা — নতুন point (2,2) থেকে সব পুরনো point-এর distance মাপো, সবচেয়ে কাছের ৩টা নাও, ভোট গোনো: ২টা A, ১টা B → উত্তর A। খেয়াল করো — k=1 হলে একটা outlier-ই ভুল করাতে পারত।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Probability, updated by evidence</div>
+  <h2>📧 Naive Bayes</h2>
+  <p class="big">Based on <b>Bayes' Theorem</b>. "Naive" = assumes every piece of evidence is INDEPENDENT — rarely fully true, but works surprisingly well, especially for text.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Bayes' theorem মানে নতুন প্রমাণ দেখে পুরনো বিশ্বাস আপডেট করা — গোয়েন্দার মতো: প্রতিটা সূত্র (clue) দেখে সন্দেহ বাড়াও-কমাও। "Naive" কারণ ধরে নেয় সব প্রমাণ independent — পুরোপুরি সত্যি না, তবু text classification-এ দারুণ কাজ করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Spam Detection</h2>
+  <p class="big">P(spam)=0.4 · P("free"|spam)=0.7 · P("free"|not spam)=0.1. Email contains "free" — P(spam|"free")?</p>
+  <div class="calc">P("free") = (0.7×0.4) + (0.1×0.6) = 0.28 + 0.06 = 0.34
+
+P(spam|"free") = P("free"|spam)×P(spam) / P("free")
+               = 0.28 / 0.34 ≈ <b>0.824</b>  (82.4%)</div>
+  <p>Seeing "free" pushes spam probability from a 40% baseline up to 82.4%. Naive Bayes does this for EVERY word simultaneously.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> শুরুতে সন্দেহ ছিল ৪০% (baseline)। "free" শব্দটা দেখামাত্র — যেহেতু spam-এ "free" ৭ গুণ বেশি থাকে — সন্দেহ লাফিয়ে ৮২.৪%-এ। Naive Bayes email-এর প্রতিটা শব্দের জন্য এই আপডেটটাই একসাথে করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Beyond accuracy</div>
+  <h2>🧮 Confusion Matrix</h2>
+  <table>
+    <tr><th></th><th>Predicted: No</th><th>Predicted: Yes</th></tr>
+    <tr><td><b>Actual: No</b></td><td>True Negative</td><td>False Positive</td></tr>
+    <tr><td><b>Actual: Yes</b></td><td>False Negative</td><td>True Positive</td></tr>
+  </table>
+  <p><b>Precision</b> = of predicted "Yes", how much was ACTUALLY yes? · <b>Recall</b> = of actual "Yes", how much did you catch?</p>
+  <div class="key">Accuracy alone can mislead on imbalanced data — a model predicting the majority class every time can still look "accurate." Always report precision/recall too.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ধরো রোগটা ১০০ জনে ১ জনের হয় — সবাইকে "সুস্থ" বললেই accuracy ৯৯%, অথচ আসল রোগী miss! তাই precision (যাদের "হ্যাঁ" বললে তার কতটা সত্যি) আর recall (আসল "হ্যাঁ"-র কতটা ধরলে) — দুটোই দেখো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before the project</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Logistic regression = a single sigmoid neuron, same math as Deep Learning</li>
+    <li>KNN classifies by majority vote among k closest points — no formula, just distance</li>
+    <li>Naive Bayes updates probability via Bayes' theorem, assuming independence</li>
+    <li>Precision and recall complete the picture accuracy alone can't tell</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Classify one new point by hand using KNN (k=3) on your own small dataset</li>
+    <li>Compute P(class|evidence) by hand with Naive Bayes on a simple 2-outcome example</li>
+    <li>🏗️ Move to <b>05 - Project - Model Comparison</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> তিন কৌশল, তিন মাথা — logistic regression হিসাব করে, KNN ভোট নেয়, Naive Bayes বিশ্বাস আপডেট করে; আর মূল্যায়নে accuracy-র সাথে precision/recall-ও দেখো। হাতে-কলমে একটা KNN আর একটা Bayes হিসাব করেই প্রজেক্টে যাও — সেখানে তিনটাকে মুখোমুখি লড়াই করাবে!</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 DL Lesson — Phase 1: Deep Learning Foundations</title>
+<style>
+  :root{--bg:#0d1420;--card:#152238;--card2:#1b2b47;--text:#e9ebf7;--muted:#9aa3c7;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#59c2ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#1e3a5c 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#59c2ff,#4dd6a9,#ffd166);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #2c4468;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .me{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .me::before{content:"💡 INTUITION";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .me b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:14px;line-height:1.75;white-space:pre-wrap;color:#dfe6ff}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(89,194,255,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #2c4468;vertical-align:top}
+  .big{font-size:19px;line-height:1.65}
+  .mini{background:rgba(255,255,255,.04);border:1px solid #2c4468;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .mini h4{color:var(--accent);margin-bottom:6px;font-size:16px}
+  .quote{background:rgba(255,255,255,.05);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;font-style:italic}
+  .flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;font-weight:700;font-size:16px;text-align:center}
+  .fbox{border:2px solid var(--accent);border-radius:12px;padding:9px 16px;background:rgba(89,194,255,.1)}
+  .fbox.g{border-color:#4dd6a9;background:rgba(77,214,169,.1)}
+  .fbox.y{border-color:#ffd166;background:rgba(255,209,102,.1)}
+  .arr{color:var(--accent);font-size:22px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .legend span{border:1px solid #2c4468;border-radius:14px;padding:4px 12px;color:var(--muted)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(13,20,32,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #2c4468;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🧠 Deep Learning · Phase 1</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Deep Learning Self-Study · Phase 1</div>
+  <h1>🧠 Deep Learning Foundations</h1>
+  <p class="sub big">The perceptron, the MLP, and why non-linearity is everything. Zero code yet — just the mental model.<br><span class="bn">নিউরন, নেটওয়ার্ক, আর কেন non-linear ফাংশন ছাড়া কিছুই কাজ করবে না।</span></p>
+  <div class="legend">
+    <span>📖 = the lesson</span>
+    <span style="border-color:var(--me);color:var(--me)">💡 = intuition / analogy</span>
+    <span style="border-color:var(--accent);color:var(--accent)">🧮 = worked by hand</span>
+    <span style="border-color:var(--bnborder);color:var(--bn)">🇧🇩 = Bangla helper</span>
+  </div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই deck-এ neuron থেকে MLP পর্যন্ত পুরো ভিত্তি — কোনো কোড নেই, শুধু মাথায় ছবি আঁকা। প্রতিটা slide-এর নিচে এমন সবুজ box-এ বাংলা ব্যাখ্যা পাবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Machine Learning vs Deep Learning</div>
+  <h2>🆚 Two Ways to Teach a Computer</h2>
+  <table>
+    <tr><th></th><th>Classical ML</th><th>Deep Learning</th></tr>
+    <tr><td><b>Who picks the features</b></td><td>YOU (e.g. "email length", "number of !")</td><td>The model learns them itself from raw data</td></tr>
+    <tr><td><b>Input</b></td><td>Hand-crafted numbers</td><td>Raw pixels, raw text, raw audio</td></tr>
+    <tr><td><b>Needs</b></td><td>Less data, less compute</td><td>Much more data + compute (GPUs)</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজে:</b> ক্লাসিক ML-এ আপনি নিজে বৈশিষ্ট্য বেছে দেন। ডিপ লার্নিং raw ডেটা থেকে নিজেই শিখে নেয় — কিন্তু তার জন্য অনেক বেশি ডেটা লাগে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The Perceptron — the atom</div>
+  <h2>⚛️ One Neuron, Three Steps</h2>
+  <ol class="big">
+    <li><b>Weighted sum:</b> multiply each input by its own weight, add them, add one bias.<span class="bnx">প্রতিটা ইনপুটকে তার weight দিয়ে গুণ করে যোগ করা, শেষে bias যোগ</span></li>
+    <li><b>Activation:</b> pass that sum through a non-linear function (ReLU, Sigmoid…)</li>
+    <li><b>Output:</b> the neuron's one single output number</li>
+  </ol>
+  <div class="calc">z = w1·x1 + w2·x2 + ... + b
+output = activation(z)</div>
+  <div class="me">A neuron isn't a brain cell — it's <b>one line of math</b>: multiply, add, squash. Every "deep" network is just millions of these, wired together.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> neuron মানে বাজারের বিলের হিসাব — প্রতিটা input × তার weight, সব যোগ, শেষে bias; তারপর activation দিয়ে output। ব্যস, তিন ধাপ।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ One Neuron — Real Numbers</h2>
+  <p class="big">Inputs <b>x1=2, x2=3</b> · weights <b>w1=0.5, w2=−0.2</b> · bias <b>b=1</b></p>
+  <div class="calc">z = (0.5 × 2) + (-0.2 × 3) + 1
+  = 1 - 0.6 + 1
+  = <b>1.4</b>
+
+ReLU(1.4)    = 1.4                         (keeps positives, zeros negatives)
+Sigmoid(1.4) = 1 / (1 + e^-1.4) ≈ <b>0.802</b>   (squashes anything into 0-1)</div>
+  <div class="bnbox">🇧🇩 <b>নিজে করুন:</b> নিজের কিছু সংখ্যা বসিয়ে একবার হাতে হিসাব করুন — কোডে যাওয়ার আগে এই "ম্যাজিক"টা সরিয়ে ফেলুন।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Why non-linearity is NOT optional</div>
+  <h2>📉 The Limitation of Linear Models</h2>
+  <p class="big">Without an activation function, stacking layers is pointless — a weighted sum of weighted sums is STILL just one big weighted sum (a math fact from linear algebra: composing linear functions gives another linear function).</p>
+  <div class="quote">A plain linear model can only draw a straight line (or flat plane) to separate data. Real-world data — images, language, human behaviour — is rarely that neat.</div>
+  <div class="me">The activation function is what lets a network <b>bend and curve</b>. No activation = an expensive way of drawing a straight line.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> activation ছাড়া দশ layer-ও আসলে একটাই সোজা লাইন — কিন্তু বাস্তবের ডেটা আলাদা করতে বাঁকানো সীমানা লাগে, সেই বাঁকটাই activation function দেয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 How "wrong" is measured</div>
+  <h2>📏 Loss Functions</h2>
+  <div class="mini"><h4>Mean Squared Error (MSE) — for regression</h4>
+    <p>Average of <b>(prediction − true value)²</b>. Squaring punishes big misses far harder than small ones.<span class="bnx">বড় ভুলকে ছোট ভুলের চেয়ে বেশি শাস্তি দেয়</span></p></div>
+  <div class="mini"><h4>Cross-Entropy Loss — for classification</h4>
+    <p>Heavily punishes <b>confident WRONG</b> predictions, barely punishes confident right ones. Predicting "99% cat" on an actual dog costs far more than predicting "55% cat" and being wrong.<span class="bnx">আত্মবিশ্বাসের সাথে ভুল করলে বড় শাস্তি</span></p></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> loss হলো ভুলের নম্বর কাটার নিয়ম — সংখ্যা predict করলে MSE (বড় ভুলে বড় শাস্তি), category হলে Cross-Entropy (আত্মবিশ্বাসী ভুলে সবচেয়ে বড় শাস্তি)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 From one neuron to a network</div>
+  <h2>🕸️ The Multi-Layer Perceptron (MLP)</h2>
+  <p class="big">Stack neurons side-by-side → a <b>layer</b>. Stack layers one after another → an <b>MLP</b>: input layer → hidden layer(s) → output layer.</p>
+  <div class="flow"><span class="fbox">Input</span><span class="arr">→</span><span class="fbox g">Hidden layer(s)</span><span class="arr">→</span><span class="fbox y">Output</span></div>
+  <div class="me"><b>Forward propagation</b> just means: push the input through every layer, left to right, in order, until you reach the output — the same one-neuron calculation, repeated and chained.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> neuron পাশাপাশি বসালে layer, layer পরপর সাজালে MLP। forward propagation মানে input বাঁ থেকে ডানে ঠেলে output পড়া — সেই এক neuron-এর হিসাবই বারবার।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ A Tiny Network — Full Forward Pass</h2>
+  <p class="sub">2 inputs → 1 hidden layer (2 ReLU neurons) → 1 output neuron</p>
+  <div class="calc">Inputs: x1=1, x2=2
+
+Hidden neuron A: weights (0.3, 0.6), bias 0
+  z = 0.3(1) + 0.6(2) + 0 = 1.5   → ReLU = <b>1.5</b>
+
+Hidden neuron B: weights (-0.5, 0.4), bias 0.1
+  z = -0.5(1) + 0.4(2) + 0.1 = 0.4 → ReLU = <b>0.4</b>
+
+Output neuron: weights (0.7, -0.2) on (A, B), bias 0
+  z = 0.7(1.5) + (-0.2)(0.4) + 0 = 1.05 - 0.08 = <b>0.97</b>  ← network's output</div>
+  <div class="bnbox">🇧🇩 <b>এটাই সব:</b> প্রতিটা "ডিপ" নেটওয়ার্ক এই একই কাজ — শুধু আরও অনেক লেয়ার আর নিউরন নিয়ে, বারবার।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Classification & regression, same architecture</div>
+  <h2>🎯 ANN-based Classification & Regression</h2>
+  <p class="big">The SAME MLP does both jobs — only the last layer + loss function change:</p>
+  <table>
+    <tr><th></th><th>Output layer</th><th>Loss</th></tr>
+    <tr><td><b>Regression</b> (predict a number)</td><td>1 neuron, no/linear activation</td><td>MSE</td></tr>
+    <tr><td><b>Classification</b> (predict a category)</td><td>1 neuron/class, Sigmoid (2 classes) or Softmax (many)</td><td>Cross-Entropy</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> একই MLP দুই কাজই করে — শুধু শেষ layer আর loss বদলায়: সংখ্যার জন্য ১টা neuron + MSE, category-র জন্য Sigmoid/Softmax + Cross-Entropy।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Phase 2</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Deep learning learns its own features; classical ML needs you to hand-pick them</li>
+    <li>A neuron = weighted sum + bias → activation function</li>
+    <li>Non-linearity is what lets a network bend — without it, stacking layers is pointless</li>
+    <li>Loss functions turn "how wrong" into one number to minimize</li>
+    <li>Forward propagation = the one-neuron calculation, chained through every layer</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Draw a small MLP on paper and compute its forward pass, given weights/biases/activation</li>
+    <li>Explain in one sentence why deep learning doesn't need hand-picked features</li>
+    <li>Move to <b>04 - Lesson - Phase 2</b> — Backpropagation &amp; PyTorch</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> কাগজে ছোট একটা MLP এঁকে নিজে হাতে forward pass করতে পারলেই এই phase পাস — তারপর Phase 2-এর backpropagation-এ চলো।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

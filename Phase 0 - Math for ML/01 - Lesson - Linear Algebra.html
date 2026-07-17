@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📐 Math Lesson — Linear Algebra</title>
+<style>
+  :root{--bg:#1a1608;--card:#282210;--card2:#332b14;--text:#fbf6e6;--muted:#c9bd8f;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ffd166;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a3d14 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ffd166,#59c2ff,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a4020;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS FOR ML";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:14px;line-height:1.75;white-space:pre-wrap;color:#fbf3d9}
+  .calc b{color:var(--accent)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,22,8,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a4020;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">📐 Math for ML · Linear Algebra</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 0 · Math for ML</div>
+  <h1>📐 Linear Algebra</h1>
+  <p class="sub big">The language every ML/DL model is written in. A dataset is a matrix. A neural layer is a matrix multiplication.<br><span class="bn">প্রতিটা ML/DL মডেল এই ভাষাতেই লেখা — ডেটাসেট একটা matrix, লেয়ার একটা multiplication।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই deck-এ আমরা ML-এর ভাষা শিখব — vector, matrix, আর তাদের গুণ। ভয়ের কিছু নেই, সবই আসলে যোগ-গুণের খেলা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The building blocks</div>
+  <h2>🔢 Scalars &amp; Vectors</h2>
+  <p class="big"><b>Scalar</b> = a single number: 5, -3.2, 0.01. In ML: one measurement, one weight, one bias.</p>
+  <p class="big"><b>Vector</b> = an ORDERED list of numbers: <code>[2, 5, 1]</code>. In ML: usually ONE data point — order matters.</p>
+  <div class="calc">Addition:        [2,5,1] + [1,0,3] = [3, 5, 4]
+Scalar mult:     3 × [2,5,1]     = [6, 15, 3]</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Scalar = একটা মাত্র সংখ্যা (যেমন বয়স ২৩); vector = সাজানো লিস্ট — এক ছাত্রের সব তথ্য এক লাইনে [23, 45000, 12]। খেয়াল করো, ক্রম বদলালে মানেই বদলে যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ The Dot Product</h2>
+  <div class="calc">[2, 5, 1] · [1, 0, 3] = (2×1) + (5×0) + (1×3) = 2 + 0 + 3 = <b>5</b></div>
+  <div class="key">Every neuron's weighted sum (<code>w1·x1 + w2·x2 + ... + b</code>) IS a dot product between the weight vector and the input vector, plus a bias. This is the single most important operation in this lesson.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Dot product মানে মিলে-যাওয়া ঘরগুলো গুণ করে সব যোগ — বাজারের মোট বিলের হিসাবের মতো (কেজি × দাম, তারপর যোগ)। Neural network-এর প্রতিটা neuron ঠিক এই কাজটাই করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 What training is ultimately solving</div>
+  <h2>➗ Linear Equations &amp; Systems</h2>
+  <p class="big">A <b>linear equation</b> uses only addition/subtraction/multiplication by constants — no squares, no products of variables.</p>
+  <div class="calc">System:      2x + y = 10
+              x - y = 2
+
+Solve:  x = y+2  →  2(y+2)+y=10  →  3y=6  →  y=2, x=4
+Check:  2(4)+2=10 ✓   4-2=2 ✓</div>
+  <div class="key">Training a model means solving (approximately, for millions of variables) a giant system exactly like this: <b>"what weight values make predictions match the data?"</b> Gradient descent (next lesson) is how we solve this at ML scale.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> দুইটা সমীকরণ মিলিয়ে x, y বের করা — এটাই linear system। মডেল training মানেও একই কাজ, শুধু ২টা variable-এর জায়গায় লাখো weight — তাই হাতে না, gradient descent দিয়ে solve করতে হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The container for data</div>
+  <h2>🗂️ Matrices</h2>
+  <p class="big">A <b>matrix</b> is a rectangular grid — rows × columns:</p>
+  <div class="calc">A = [1  2  3]      A is 2×3 (2 rows, 3 columns)
+    [4  5  6]</div>
+  <div class="key">An entire <b>dataset</b> is a matrix: each ROW is one data point (one student, one image), each COLUMN is one feature (age, income, pixel value).</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Matrix = সংখ্যার টেবিল — ক্লাসের রেজাল্ট শিটের মতো: প্রতি row একজন ছাত্র (data point), প্রতি column একটা সাবজেক্ট (feature)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The operation that runs every neural network</div>
+  <h2>✖️ Matrix Multiplication — the rule</h2>
+  <p class="big">To multiply A (m×n) by B (n×p): inner dimensions must match. Each entry of the result = the <b>dot product</b> of a row from A with a column from B.</p>
+  <div class="calc">A (2×3) × B (3×2) → result C is 2×2</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নিয়ম একটাই — A-এর row আর B-এর column, প্রতিটা জোড়া একটা করে dot product। আর ভেতরের মাপ দুটো (n) মিললেই কেবল গুণ করা যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Full Matrix Multiplication Example</h2>
+  <div class="calc">A = [1  2  3]        B = [ 1   0]
+    [4  5  6]            [ 0   1]
+                         [-1   2]
+
+C[1,1] = [1,2,3]·[1,0,-1]  = 1+0-3  = <b>-2</b>
+C[1,2] = [1,2,3]·[0,1,2]   = 0+2+6  = <b>8</b>
+C[2,1] = [4,5,6]·[1,0,-1]  = 4+0-6  = <b>-2</b>
+C[2,2] = [4,5,6]·[0,1,2]   = 0+5+12 = <b>17</b>
+
+Result: C = [-2   8]
+            [-2  17]</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> চারটা ঘর = চারটা dot product, আর কিছুই না। খাতায় নিজে করে মিলিয়ে দেখো — মিলে গেলে বুঝবে matrix multiplication তোমার হাতে চলে এসেছে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Why GPUs made deep learning possible</div>
+  <h2>⚡ One Operation, a Whole Layer</h2>
+  <div class="key">If A is a batch of input data (rows = data points, columns = features) and B is a layer's weight matrix (columns = neurons), then <b>A×B computes the weighted sum for EVERY neuron, for EVERY data point in the batch, in one operation.</b> That's why GPUs (built for fast matrix multiplication) made deep learning practical.</div>
+  <div class="bnbox">🇧🇩 এক ম্যাট্রিক্স গুণ = পুরো ডেটা ব্যাচের জন্য পুরো লেয়ারের হিসাব, একবারেই।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Two extra pieces</div>
+  <h2>🧩 Identity Matrix &amp; Transpose</h2>
+  <div class="calc">Identity: [1 0]      Multiplying anything by it changes nothing
+          [0 1]      (the matrix version of "× 1")
+
+Transpose (Aᵀ): flip a matrix over its diagonal — rows become columns.
+Used constantly in backprop formulas and reshaping data.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Identity matrix হলো matrix জগতের "১" — গুণ করলে কিছুই বদলায় না। আর transpose মানে টেবিলটা কাত করা — row-গুলো column হয়ে যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Calculus</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Vector = ordered list of numbers (one data point); Matrix = grid of numbers (a dataset, or a set of weights)</li>
+    <li>Dot product = multiply matching entries, sum — the core of every neuron</li>
+    <li>Matrix multiplication = every row-column pair becomes a dot product — the core of every layer, for a whole batch at once</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Redo the 2×3 × 3×2 example with your own numbers, from memory</li>
+    <li>Move to <b>02 - Lesson - Calculus and Derivatives</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মনে রাখো: ডেটা = matrix, neuron-এর হিসাব = dot product, layer = matrix multiplication। নিজের সংখ্যা দিয়ে উদাহরণটা আবার করলেই এই lesson শেষ।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

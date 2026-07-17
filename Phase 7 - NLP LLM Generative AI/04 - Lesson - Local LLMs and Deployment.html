@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🖥️ Lesson — Local LLMs &amp; Deployment</title>
+<style>
+  :root{--bg:#0a1a15;--card:#112b22;--card2:#16362b;--text:#e6fbf2;--muted:#8fc9b3;
+    --bn:#ffd43b;--bnbg:rgba(255,212,59,.08);--bnborder:rgba(255,212,59,.45);--accent:#4dd6a9;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#0e4a34 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#4dd6a9,#59c2ff,#ffd43b);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e4a38;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#0a1410;border:1px solid #1e4a38;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th{background:rgba(77,214,169,.14);color:#fff;text-align:left}
+  th,td{padding:8px 10px;border:1px solid #1e4a38;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,26,21,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e4a38;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🖥️ Phase 7 · Local LLMs &amp; Deployment</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 7 · NLP · LLM · GenAI · Lesson 4</div>
+  <h1>🖥️ Local LLMs &amp; Deployment</h1>
+  <p class="sub big">Running an LLM on your OWN machine, and wrapping your work in a web interface someone else can actually use — the last two pieces before the capstone.<br><span class="bn">নিজের কম্পিউটারে LLM, আর কাজটাকে ওয়েব অ্যাপে মোড়ানো।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> শেষ দুই টুকরা: নিজের কম্পিউটারে LLM চালানো (Ollama) আর কাজটাকে ওয়েব অ্যাপ বানানো (Streamlit) — এরপরই capstone।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The tradeoff</div>
+  <h2>⚖️ Hosted API vs Local</h2>
+  <table>
+    <tr><th></th><th>Hosted API (Gemini)</th><th>Local (Ollama)</th></tr>
+    <tr><td>Cost</td><td>Per-token (free tier)</td><td>Free after download</td></tr>
+    <tr><td>Privacy</td><td>Text goes to the provider</td><td>Everything stays on your machine</td></tr>
+    <tr><td>Quality</td><td>Frontier-level</td><td>Smaller models — good, not frontier</td></tr>
+    <tr><td>Setup</td><td>Instant</td><td>Decent machine, one-time install</td></tr>
+  </table>
+  <div class="key">Unpublished research ideas and draft papers are exactly the data your standing rules say never leaves your control — a LOCAL model reads them with zero exposure. For non-sensitive work, the hosted API's quality usually wins.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নিয়মটা সহজ — গোপন/unpublished জিনিস → local মডেল (ডেটা ঘরের বাইরে যায় না), সাধারণ কাজ → hosted API (quality সেরা)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Two commands</div>
+  <h2>🦙 Ollama</h2>
+  <div class="code"><span class="c"># install from ollama.com, then:</span>
+ollama pull llama3.2     <span class="c"># download a small open model (once)</span>
+ollama run llama3.2       <span class="c"># chat in the terminal</span></div>
+  <div class="code">import ollama
+response = ollama.chat(model="llama3.2",
+    messages=[{"role":"user","content":"Explain UTAUT in two sentences."}])
+print(response["message"]["content"])</div>
+  <div class="key">LangChain supports Ollama as a drop-in — your whole Lesson 3 RAG chain switches between Gemini and local by changing ONE line. Build once, run either way. Hardware note: 3B-8B models run fine on 8-16GB RAM laptops — and RAG supplies the facts, so a small model reading your documents is surprisingly capable.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> দুই কমান্ডেই local LLM — pull করে নামাও, run করে চ্যাট। ৮-১৬GB RAM-এর সাধারণ ল্যাপটপে ৩B-৮B মডেল দিব্যি চলে, আর RAG facts জুগিয়ে দেয় বলে ছোট মডেলই যথেষ্ট।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 A web app in pure Python</div>
+  <h2>🎈 Streamlit</h2>
+  <div class="code">import streamlit as st
+
+st.title("📚 Chat with my Research Library")
+question = st.text_input("Ask a question about my papers:")
+
+if question:
+    answer, sources = my_rag_chain(question)   <span class="c"># your Lesson 3 pipeline</span>
+    st.write(answer)
+    with st.expander("📄 Retrieved chunks (sources)"):
+        for s in sources:
+            st.caption(s)   <span class="c"># the debuggability rule from Lesson 3</span></div>
+  <div class="code">streamlit run app.py   <span class="c"># opens at localhost:8501</span></div>
+  <p><b>Sharing:</b> Streamlit Community Cloud deploys free straight from a GitHub repo — that's the capstone's "deployed demo."</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> শুধু Python লিখেই ওয়েব অ্যাপ — HTML/JS লাগে না। Community Cloud GitHub থেকে ফ্রি deploy করে দেয় — capstone-এর live demo এখানেই হবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The alternative, briefly</div>
+  <h2>🎛️ Gradio</h2>
+  <p class="big"><code>gr.Interface</code> wraps one function into a UI in ~3 lines — the standard for Hugging Face Spaces demos.</p>
+  <div class="key"><b>Rule of thumb:</b> Streamlit for multi-element apps (chat + sources + settings) · Gradio for wrapping one model function into a quick demo. For the capstone: Streamlit.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এক function-এর ঝটপট demo হলে Gradio, অনেক element-এর অ্যাপ (chat + sources + settings) হলে Streamlit — capstone-এর জন্য Streamlit-ই ঠিক।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Hygiene for any LLM app</div>
+  <h2>✅ Deployment Checklist</h2>
+  <ul class="big">
+    <li><b>Never commit API keys</b> — environment variables / <code>st.secrets</code>; a key pushed to GitHub is compromised the moment it's pushed</li>
+    <li><b>Show your sources</b> — surface the retrieved chunks</li>
+    <li><b>Handle the empty case</b> — retrieval finds nothing → say "not found in the library," don't let the model improvise</li>
+    <li><b>State limits in the UI</b> — "Answers come only from the indexed PDFs, last updated [date]"</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Key কখনো git-এ না (st.secrets ব্যবহার করো), sources দেখাও, কিছু না পেলে "নেই" বলাও, UI-তে সীমা লিখে দাও — এই অভ্যাসগুলোই অ্যাপকে professional করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before the capstone</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Local LLMs trade some quality for zero cost + full privacy — right for unpublished research material</li>
+    <li>LangChain makes Gemini ↔ local a one-line swap</li>
+    <li>Streamlit turns a script into a shareable web app, deploys free from GitHub</li>
+    <li>No keys in git · show sources · handle the empty case · state limits</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Install Ollama, pull one small model, get one Python response from it</li>
+    <li>Create a hello-world Streamlit app and run it locally</li>
+    <li>🏗️ Move to <b>05 - Capstone - Chat with my Research Library</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Capstone-এ নামার আগে দুটো ছোট কাজ — Ollama থেকে Python দিয়ে একটা উত্তর আনো, আর একটা hello-world Streamlit অ্যাপ চালাও। এই দুটো পারলেই তুমি পুরো তৈরি।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

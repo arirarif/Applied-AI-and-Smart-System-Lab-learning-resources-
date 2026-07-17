@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧰 Lesson — The Training Toolbox</title>
+<style>
+  :root{--bg:#1a0f16;--card:#281821;--card2:#331e29;--text:#f7ebee;--muted:#c299a8;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ff8fab;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a1e35 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff8fab,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a2f3d;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 KEY IDEA";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .warn{background:rgba(255,107,107,.1);border-left:4px solid #ff6b6b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#f3e3e8}
+  .calc b{color:var(--accent)}
+  .code{background:#140c11;border:1px solid #4a2f3d;border-radius:10px;padding:14px 18px;margin:12px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th{background:rgba(255,143,171,.14);color:#fff;text-align:left}
+  th,td{padding:8px 10px;border:1px solid #4a2f3d;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,15,22,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a2f3d;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🧰 Phase 5 · Training Toolbox</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 5 · Deep Learning (PyTorch) · Lesson 2 (deep-dive)</div>
+  <h1>🧰 The Training Toolbox</h1>
+  <p class="sub big">The DL folder introduced these as a table — this is the deep version: HOW each technique works, with the update math written out. When training misbehaves, you debug by mechanism, not by cargo-culting settings.<br><span class="bn">ট্রেনিং বিগড়ে গেলে সেটিং মুখস্থ নয় — মেকানিজম বুঝে ঠিক করতে হয়।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই লেসনে training-এর ভেতরের যন্ত্রপাতি — optimizer, regularization, stability — প্রতিটার আসল হিসাবসহ। মেকানিজম বুঝে রাখলে ট্রেনিং বিগড়ালে নিজেই ঠিক করতে পারবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>🏃 Momentum — Adding Memory</h2>
+  <div class="calc">v = β·v + g        (β ≈ 0.9 — how much history to keep)
+w = w − lr · v
+
+lr=0.1, β=0.9, v=0, gradients arriving: 1.0, 1.0, 1.0:
+Step 1: v = 0.9(0) + 1.0 = 1.0     → update = <b>0.100</b>
+Step 2: v = 0.9(1.0) + 1.0 = 1.9   → update = <b>0.190</b>
+Step 3: v = 0.9(1.9) + 1.0 = 2.71  → update = <b>0.271</b></div>
+  <div class="key">Consistent gradients → updates GROW (the ball picks up speed). Flipping gradients → the velocity partially cancels, smoothing zig-zags. That's the whole trick.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Momentum মানে আগের gradient-এর গতি মনে রাখা — ঢাল বেয়ে নামা বলের মতো: একই দিকে gradient এলে speed জমে, দিক উল্টালে ঝাঁকুনি কেটে যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Personal learning rates per weight</div>
+  <h2>📏 AdaGrad → RMSProp</h2>
+  <div class="calc">AdaGrad:  G = G + g²           w = w − lr·g/(√G + ε)
+          flaw: G only grows → learning rate shrinks to zero, stalls
+
+RMSProp:  G = β·G + (1−β)·g²   ← decaying average fixes it
+          w = w − lr·g/(√G + ε)</div>
+  <p class="big">Weights with a history of big gradients get smaller steps; rarely-updated weights keep bigger steps.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> AdaGrad প্রতিটা weight-কে নিজস্ব learning rate দেয়, কিন্তু G শুধু বাড়তেই থাকে বলে একসময় ট্রেনিং থেমে যায়; RMSProp পুরনো gradient আস্তে আস্তে ভুলে গিয়ে সমস্যাটা ঠিক করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The default optimizer</div>
+  <h2>🚀 Adam = Momentum + RMSProp</h2>
+  <div class="calc">m = β1·m + (1−β1)·g       (direction memory, β1≈0.9)
+G = β2·G + (1−β2)·g²      (per-weight scaling, β2≈0.999)
+w = w − lr · m̂ / (√Ĝ + ε)  (bias-corrected versions)</div>
+  <div class="key">Direction smoothing AND adaptive step sizes, almost no tuning. Start every project with <code>Adam(lr=0.001)</code>; deviate only with a reason.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Adam = Momentum-এর দিক-স্মৃতি + RMSProp-এর per-weight step — দুই সুবিধা একসাথে, প্রায় কোনো tuning ছাড়াই। তাই সবাই Adam(lr=0.001) দিয়ে শুরু করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Fighting overfitting at the loss function</div>
+  <h2>⚖️ L2 &amp; L1 Regularization</h2>
+  <div class="calc">L2:  Loss = Loss_data + λ·Σ(w²)    → prefers many SMALL weights
+L1:  Loss = Loss_data + λ·Σ|w|     → pushes weights to exactly ZERO</div>
+  <p class="big">L2 (weight decay) makes big weights cost something → smoother functions that generalize. L1 effectively deletes useless connections — use when many features may be irrelevant.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> L2 বড় weight-কে জরিমানা করে ছোট রাখে, আর L1 অকাজের weight একদম শূন্য করে দেয় — দুটোই মডেলকে মুখস্থবিদ্যা (overfitting) থেকে আটকায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Random sabotage, on purpose</div>
+  <h2>🎲 Dropout</h2>
+  <div class="code">nn.Dropout(p=0.5)   # active in training; disabled in evaluation</div>
+  <p class="big">Each step, randomly zero a fraction of neurons — the network can't rely on any single neuron, so it learns REDUNDANT, robust features.</p>
+  <div class="warn"><b>⚠️ The classic bug:</b> forgetting <code>model.eval()</code> before testing — dropout stays ON and test accuracy looks mysteriously bad. <code>model.train()</code> / <code>model.eval()</code> toggle it.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Dropout ট্রেনিংয়ের সময় ইচ্ছা করে কিছু neuron বন্ধ রাখে — যেন দলের যেকোনো খেলোয়াড় ছাড়াও টিম খেলতে পারে। আর টেস্টের আগে model.eval() দিতে ভুলো না — এটাই ক্লাসিক bug!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Stability</div>
+  <h2>📐 Batch Norm &amp; Initialization</h2>
+  <div class="calc">Batch norm:  x̂ = (x − μ_batch)/σ_batch,  out = γ·x̂ + β
+→ each layer receives stable-range inputs; higher lr tolerated, faster convergence</div>
+  <p class="big"><b>Init:</b> all-zeros = symmetry problem (identical neurons never differentiate) · too large = saturation · too small = vanishing signal. <b>Xavier</b> (tanh/sigmoid) and <b>Kaiming</b> (ReLU, PyTorch default) scale variance so signal strength survives through layers — the defaults are sensible, know WHY they exist.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Batch norm প্রতিটা লেয়ারের input-কে স্থির মাপে আনে, আর ঠিকঠাক init নিশ্চিত করে signal লেয়ার পেরোতে পেরোতে ফেটে বা মিলিয়ে না যায় — PyTorch-এর default (Kaiming) already যথেষ্ট।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 When things go wrong</div>
+  <h2>🩺 Debugging Cheat-Sheet</h2>
+  <table>
+    <tr><th>Symptom</th><th>First things to try</th></tr>
+    <tr><td>Loss is NaN / exploding</td><td>Lower lr; gradient clipping; check data for bad values</td></tr>
+    <tr><td>Loss flat from the start</td><td>lr too low, OR labels/data wired wrong (check one batch by hand)</td></tr>
+    <tr><td>Train great, test bad</td><td>Overfitting → dropout, L2, augmentation, smaller model</td></tr>
+    <tr><td>Loss oscillates wildly</td><td>lr too high; try Adam; larger batch</td></tr>
+    <tr><td>Test accuracy mysteriously awful</td><td>Forgot <code>model.eval()</code></td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> উপসর্গ দেখে ওষুধ — Loss NaN হলে lr কমাও, loss না নড়লে ডেটা/lr চেক করো, train ভালো কিন্তু test খারাপ হলে regularization, আর রহস্যজনক খারাপ accuracy মানে প্রায়ই model.eval() ভোলা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Alongside the projects</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Momentum smooths direction; RMSProp adapts per-weight; Adam does both</li>
+    <li>L2 shrinks, L1 zeroes, dropout forces redundancy</li>
+    <li>Batch norm stabilizes layer inputs; sensible init prevents symmetry/vanishing</li>
+    <li>Debug by symptom, not by superstition</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Run the momentum worked example two more steps by hand</li>
+    <li>Deliberately trigger the model.eval() bug once so you recognize it forever</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মূল কথা — Adam হলো default, overfitting ঠেকাতে L2/L1/dropout, স্থিরতার জন্য batch norm + init। Action item দুটো সত্যিই হাতে করো — একবার করলে আর কোনোদিন ভুলবে না।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

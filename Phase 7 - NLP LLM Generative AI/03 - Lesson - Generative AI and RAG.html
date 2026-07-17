@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Lesson — Generative AI &amp; RAG</title>
+<style>
+  :root{--bg:#1a0e14;--card:#28161f;--card2:#331b27;--text:#fbe9f0;--muted:#c999ab;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#f0abfc;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a1e3d 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#f0abfc,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a2c3d;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .warn{background:rgba(255,107,107,.1);border-left:4px solid #ff6b6b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#f8e3ee}
+  .calc b{color:var(--accent)}
+  .code{background:#140a10;border:1px solid #4a2c3d;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,14,20,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a2c3d;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">✨ Phase 7 · GenAI &amp; RAG</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 7 · NLP · LLM · GenAI · Lesson 3</div>
+  <h1>✨ Generative AI — Prompting, LangChain &amp; RAG</h1>
+  <p class="sub big">The lesson your capstone runs on: building applications AROUND an LLM, grounded in YOUR documents.<br><span class="bn">LLM-এর চারপাশে অ্যাপ বানানো — নিজের ডকুমেন্টে ground করা, যাতে অনুমান নয়, তথ্য থেকে উত্তর আসে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই লেসনে শিখবে LLM-এর চারপাশে অ্যাপ বানানো — ভালো prompt, LangChain দিয়ে ধাপ জোড়া, আর RAG দিয়ে নিজের ডকুমেন্টে ground করা। capstone এই লেসনের ওপরেই চলবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The cheapest lever</div>
+  <h2>🗣️ Prompting Basics</h2>
+  <ul class="big">
+    <li><b>Role + task:</b> "You are a research assistant. Summarize this abstract in 3 bullets for a beginner."</li>
+    <li><b>Show the format:</b> include an example input→output pair (few-shot)</li>
+    <li><b>Constrain:</b> "Answer ONLY from the provided text. If the answer isn't there, say so."</li>
+  </ul>
+  <div class="key">That last line is the single most useful sentence for reducing hallucination in document Q&amp;A — it appears again inside RAG.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Role দাও, format-এর example দেখাও (few-shot), আর বলো "শুধু দেওয়া টেক্সট থেকে উত্তর দাও" — এই এক লাইনই hallucination সবচেয়ে বেশি কমায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 One API call is the whole core</div>
+  <h2>🔑 The Gemini API</h2>
+  <div class="code">import google.generativeai as genai
+genai.configure(api_key="YOUR_KEY")   <span class="c"># free key: aistudio.google.com</span>
+
+model = genai.GenerativeModel("gemini-1.5-flash")
+response = model.generate_content("Explain UTAUT in two sentences.")
+print(response.text)</div>
+  <p class="big">Everything fancier is structure around this one call.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> aistudio.google.com থেকে ফ্রি key নাও — পুরো core ব্যাপারটা এই ক'লাইনই। মনে রাখো, বাকি সব ফ্যান্সি জিনিস এই এক call-এর চারপাশের কাঠামো মাত্র।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Composing steps</div>
+  <h2>⛓️ LangChain — Chains &amp; Agents</h2>
+  <div class="code">from langchain_core.prompts import ChatPromptTemplate
+
+prompt = ChatPromptTemplate.from_template(
+    "Summarize this abstract for a beginner:\n\n{abstract}")
+chain = prompt | llm | output_parser   <span class="c"># prompt → model → cleanup</span>
+result = chain.invoke({"abstract": my_abstract_text})</div>
+  <div class="key"><b>Chains</b> = fixed pipelines. <b>Agents</b> = the LLM decides which tool to call next — powerful but harder to debug. Build chains first; reach for agents only when a fixed pipeline genuinely can't express the task.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> পাইপ (|) দিয়ে ধাপ জোড়া — এক মাথায় প্রশ্ন ঢোকে, অন্য মাথায় পরিষ্কার উত্তর বেরোয়। আগে chain (বাঁধা রুট); agent (LLM নিজে সিদ্ধান্ত নেয়) শুধু সত্যিকারের দরকারে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Meaning as coordinates</div>
+  <h2>🧭 Embeddings</h2>
+  <div class="calc">embed("students adopt AI learning tools")   → [0.12, -0.83, 0.44, ...]
+embed("technology acceptance in education") → [0.10, -0.79, 0.48, ...] ← close!
+embed("mango cultivation in Rajshahi")      → [-0.67, 0.21, -0.05, ...] ← far</div>
+  <p class="big">Word2Vec's idea (Lesson 1), extended to whole passages. Similarity = comparing vectors — cosine similarity, closely related to Phase 0's dot product.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Embedding = টেক্সটকে map-এর coordinate-এ বসানো — কাছের অর্থ, কাছের বিন্দু। তাই word আলাদা হলেও অর্থের মিল ধরা পড়ে; মিল মাপে cosine similarity।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 A database you query by meaning</div>
+  <h2>🗄️ Vector Stores</h2>
+  <p class="big">A vector store (Chroma, FAISS...) saves your chunks' embeddings and answers: <i>"give me the k chunks NEAREST to this question's vector."</i></p>
+  <div class="key">It's KNN from Phase 3 — the same nearest-neighbor idea, applied to meaning-vectors instead of raw features.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Keyword দিয়ে না, অর্থ দিয়ে খোঁজা যায় এমন database। ভেতরে আসলে Phase 3-এর KNN-ই কাজ করছে — কাছের প্রতিবেশী খোঁজা, শুধু meaning-vector-এর দুনিয়ায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The full pipeline</div>
+  <h2>📚 RAG — Retrieval-Augmented Generation</h2>
+  <div class="calc">INDEXING (once):
+  PDFs → split into chunks (~500-1000 tokens)
+       → embed each chunk → store in vector store
+
+ANSWERING (each question):
+  question → embed
+           → retrieve top-k most similar chunks
+           → prompt: "Answer ONLY from this context: [chunks] Q: [q]"
+           → LLM answers, grounded in YOUR documents</div>
+  <div class="key">Chunking exists because PDFs don't fit the context window · embeddings find relevant chunks by MEANING, not keywords · "answer only from context" keeps the model from inventing plausible gaps.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> RAG মানে open-book পরীক্ষা — মডেল মুখস্থ থেকে না বলে তোমার ডকুমেন্ট খুলে দেখে উত্তর দেয়। একবার index করো, তারপর প্রতি প্রশ্নে retrieve + grounded prompt।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">⚠️ Know before the capstone</div>
+  <h2>🕳️ Where RAG Still Fails</h2>
+  <ul class="big">
+    <li>The answer spans many chunks and retrieval only grabs some</li>
+    <li>The question's wording differs too much from the document's wording — retrieval misses</li>
+    <li>The retrieved context is right, but the model summarizes it wrong</li>
+  </ul>
+  <div class="warn"><b>Mitigation:</b> always show WHICH chunks were retrieved — it makes failures debuggable instead of mysterious.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> RAG-ও ভুল করে — উত্তর অনেক chunk-এ ছড়ানো থাকলে বা প্রশ্নের ভাষা document-এর ভাষা থেকে খুব আলাদা হলে। তাই কোন chunk আনা হলো সবসময় দেখাও — ভুল তখন আর রহস্য থাকে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 4</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Prompting: role + task, few-shot, "answer only from the provided text"</li>
+    <li>LangChain chains first; agents sparingly</li>
+    <li>Embeddings = meaning as coordinates; vector stores = KNN over meaning</li>
+    <li>RAG = chunk → embed → store → retrieve → grounded prompt</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Sketch the RAG pipeline from memory (indexing half + answering half)</li>
+    <li>Get a free Gemini key at aistudio.google.com, run one generate_content call</li>
+    <li>Move to <b>04 - Lesson - Local LLMs and Deployment</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Prompt → chain → embedding → vector store → RAG — এটাই capstone-এর ইঞ্জিন। এখনই ফ্রি Gemini key নিয়ে জীবনের প্রথম generate_content call-টা চালিয়ে দেখো।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

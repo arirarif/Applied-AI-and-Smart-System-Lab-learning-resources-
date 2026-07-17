@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⛰️ Math Lesson — Gradient Descent</title>
+<style>
+  :root{--bg:#0a1a15;--card:#112b22;--card2:#16362b;--text:#e6fbf2;--muted:#8fc9b3;
+    --bn:#59c2ff;--bnbg:rgba(89,194,255,.08);--bnborder:rgba(89,194,255,.45);--accent:#4dd6a9;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#0e4a34 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#4dd6a9,#ffd166,#59c2ff);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e4a38;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS FOR ML";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:#dcfbee}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th{background:rgba(77,214,169,.14);color:#fff;text-align:left}
+  th,td{padding:8px 10px;border:1px solid #1e4a38;vertical-align:top}
+  .mini{background:rgba(255,255,255,.04);border:1px solid #1e4a38;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .mini h4{color:var(--accent);margin-bottom:6px;font-size:16px}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,26,21,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e4a38;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">⛰️ Math for ML · Gradient Descent</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 0 · Math for ML</div>
+  <h1>⛰️ Gradient Descent</h1>
+  <p class="sub big">The algorithm that takes a derivative and actually uses it to improve a model, one small step at a time.<br><span class="bn">Derivative ব্যবহার করে ছোট ছোট ধাপে মডেলকে উন্নত করার আসল পদ্ধতি।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই deck-এ শিখব মডেল আসলে কীভাবে শেখে — ঢাল দেখো, উল্টো দিকে ছোট পা ফেলো, repeat।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The picture</div>
+  <h2>⚽ A Ball Rolling Downhill</h2>
+  <p class="big">The loss function is a landscape of hills and valleys. You want the LOWEST point (minimum loss). Blindfolded, you can only feel the slope under your feet.</p>
+  <div class="key">Strategy: feel which direction is downhill, take a small step that way, repeat.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ঘন কুয়াশায় পাহাড়ে দাঁড়িয়ে শুধু পায়ের নিচের ঢাল টের পাচ্ছ — নামার একমাত্র উপায়: ঢাল ধরে ছোট ছোট পা। এটাই gradient descent।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The update rule</div>
+  <h2>🔧 One Formula, Every Time</h2>
+  <div class="calc">new_x = old_x − learning_rate × f'(old_x)</div>
+  <ul class="big">
+    <li><code>f'(old_x)</code> tells you the slope's direction at your current position</li>
+    <li><code>learning_rate</code> controls how big a step you take</li>
+    <li>The MINUS sign is what makes this "descent" — always move OPPOSITE the slope</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> f'(x) বলে ঢাল কোন দিকে, learning_rate বলে পা কত বড়, আর minus বলে উল্টো (নিচের) দিকে যাও — এই এক লাইনই মডেল শেখার ইঞ্জিন।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — setup</div>
+  <h2>✏️ Minimizing f(x) = (x−3)² + 1</h2>
+  <p class="big">Minimum is at <b>x=3</b> (where f(3)=1). Derivative: <b>f'(x) = 2(x−3)</b>.</p>
+  <div class="calc">Starting point: x0 = 0, learning rate = 0.1</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> আমরা ইচ্ছে করে এমন ফাংশন নিয়েছি যার উত্তর আগে থেকেই জানা (তলা x=3-এ) — যাতে দেখতে পারি algorithm নিজে নিজেই সেখানে পৌঁছায় কি না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — 5 iterations</div>
+  <h2>✏️ Watch It Converge</h2>
+  <table>
+    <tr><th>Iter</th><th>x</th><th>f'(x)</th><th>New x</th><th>f(x) loss</th></tr>
+    <tr><td>1</td><td>0</td><td>−6</td><td><b>0.6</b></td><td>6.76</td></tr>
+    <tr><td>2</td><td>0.6</td><td>−4.8</td><td><b>1.08</b></td><td>4.686</td></tr>
+    <tr><td>3</td><td>1.08</td><td>−3.84</td><td><b>1.464</b></td><td>3.359</td></tr>
+    <tr><td>4</td><td>1.464</td><td>−3.072</td><td><b>1.7712</b></td><td>2.510</td></tr>
+    <tr><td>5</td><td>1.7712</td><td>−2.4576</td><td><b>2.017</b></td><td>1.966</td></tr>
+  </table>
+  <div class="key">Starting loss was 10; after 5 steps it's already 1.966, approaching the true minimum of 1. The update amount SHRINKS as the slope flattens near the minimum — the "ball slowing down near the bottom" picture.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> দেখো — x প্রতি ধাপে 3-এর দিকে এগোচ্ছে, loss 10 থেকে 1.966-এ নেমেছে, আর ধাপগুলো ছোট হচ্ছে (বল তলার কাছে ধীর)। খাতায় iteration 6 আর 7 নিজে করো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Getting the learning rate wrong</div>
+  <h2>⚠️ Too Small vs. Too Big</h2>
+  <div class="mini"><h4>Too small (e.g. 0.001)</h4><p>Creeps down in tiny steps — technically correct, but painfully slow, needing thousands of iterations.</p></div>
+  <div class="mini"><h4>Too big (e.g. 1.5) — worked example</h4>
+  <div class="calc">x0=0, f'(0)=-6
+x1 = 0 - 1.5×(-6) = 9      f(9) = 37    ← WORSE than the start (10)!
+
+x1=9, f'(9)=12
+x2 = 9 - 1.5×12 = -9       f(-9) = 145  ← even worse, diverging</div></div>
+  <div class="key">The step overshoots PAST the minimum and lands further away on the OTHER side — each iteration gets worse. Choosing the learning rate is one of the most important hyperparameter decisions in your Deep Learning lessons.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Learning rate = পায়ের সাইজ। বেশি ছোট = পিঁপড়ার হাঁটা; বেশি বড় = ভ্যালির এপার-ওপার লাফ, প্রতিবার আরও খারাপ (loss 10 → 37 → 145!)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Scaling up</div>
+  <h2>🕸️ From One x to Millions of Weights</h2>
+  <p class="big">This lesson minimized ONE variable by hand. A real network does the EXACT same update, simultaneously, for every weight — using the gradient VECTOR from the Calculus lesson (one partial derivative per weight) instead of one f'(x).</p>
+  <div class="bnbox">🇧🇩 একই সূত্র — শুধু একসাথে লাখো weight-এর জন্য, backpropagation দিয়ে হিসাব করা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Good to know</div>
+  <h2>🌄 Real-World Wrinkles</h2>
+  <ul class="big">
+    <li><b>Local minima / saddle points:</b> real loss landscapes have many dips, not one smooth bowl — modern optimizers (Adam) handle this well in practice</li>
+    <li><b>Stochastic Gradient Descent (SGD):</b> use a small random batch of data each step instead of the whole dataset — noisier, much faster</li>
+    <li><b>Mini-batches:</b> the practical middle ground almost everyone uses (e.g. 32 or 64 examples per step)</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> বাস্তবের loss-পাহাড়ে অনেক খাদ আছে, কিন্তু Adam-এর মতো optimizer সামলে নেয়; আর সবাই পুরো dataset-এর বদলে ছোট batch (৩২/৬৪) ব্যবহার করে। এখন শুধু নামগুলো চিনে রাখো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Probability</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Gradient descent = "ball rolling downhill": new_x = old_x − learning_rate × f'(old_x)</li>
+    <li>Too small a learning rate = slow; too big = overshoots and can diverge</li>
+    <li>A real network runs this exact update for millions of weights at once</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Run 3 more iterations by hand on a simple (x−k)² function, any starting point and learning rate</li>
+    <li>Move to <b>04 - Lesson - Probability and Statistics</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মূল কথা — ঢাল দেখো, উল্টো দিকে ছোট পা, repeat; লাখো weight-এও একই সূত্র। ৩টা iteration হাতে করতে পারলেই তুমি তৈরি।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

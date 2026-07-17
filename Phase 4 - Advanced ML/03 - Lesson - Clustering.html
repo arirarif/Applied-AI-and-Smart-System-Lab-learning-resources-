@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔮 Lesson — Clustering</title>
+<style>
+  :root{--bg:#150f1e;--card:#221a30;--card2:#2b2139;--text:#f1ecfc;--muted:#b3a3cc;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#b388ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#3a2360 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#b388ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #3d2e54;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#ece3fb}
+  .calc b{color:var(--accent)}
+  .code{background:#120e1a;border:1px solid #3d2e54;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(21,15,30,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #3d2e54;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🔮 Phase 4 · Clustering</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 4 · Advanced ML · Lesson 3</div>
+  <h1>🔮 Clustering</h1>
+  <p class="sub big">Everything so far was SUPERVISED — labeled answers to learn from. Clustering is UNSUPERVISED — no labels, the algorithm finds groups itself.<br><span class="bn">লেবেল নেই — অ্যালগরিদম নিজেই দল খুঁজে বের করে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এতদিন লেবেল (উত্তর) দেখিয়ে শেখানো হয়েছে — clustering-এ কোনো লেবেল নেই, অ্যালগরিদম নিজেই ডেটার ভেতরের লুকানো দলগুলো খুঁজে বের করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Group by nearest center</div>
+  <h2>🎯 K-Means — the Algorithm</h2>
+  <p class="big">Pick k starting centroids → assign each point to nearest centroid → recompute centroids as the average → repeat until nothing changes.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ধরো মেলার মাঠে k জন মাইকওয়ালা (centroid) — প্রত্যেক মানুষ কাছের মাইকওয়ালার দিকে যায়, মাইকওয়ালা তার ভিড়ের মাঝখানে সরে দাঁড়ায়, আবার সবাই দল বাছে — কেউ দল না বদলানো পর্যন্ত এটাই চলে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ K-Means, k=2</h2>
+  <p class="big">1D data [1,2,4,5], starting centroids c1=1, c2=5</p>
+  <div class="calc">ITERATION 1:
+  1 → dist 0 vs 4 → c1     2 → dist 1 vs 3 → c1
+  4 → dist 3 vs 1 → c2     5 → dist 4 vs 0 → c2
+
+  Cluster1={1,2}, Cluster2={4,5}
+  New centroids: c1=1.5, c2=4.5
+
+ITERATION 2:
+  1→c1(0.5) 2→c1(0.5) 4→c2(0.5) 5→c2(0.5)
+  Same assignment → <b>CONVERGED</b>. Final: 1.5, 4.5</div>
+  <div class="key">Choosing k: unlike supervised learning, there's no "correct answer" to check. The <b>elbow method</b> plots total within-cluster distance for several k and picks where improvement flattens.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> হিসাবটা খেয়াল করো: {1,2} আর {4,5} দুই দলে ভাগ হয়ে centroid দাঁড়াল 1.5 আর 4.5 — দ্বিতীয়বারেও কেউ দল বদলাল না, তাই শেষ। আর k বাছতে elbow method: যেখানে উন্নতি হঠাৎ থেমে যায়, সেই k-ই নাও।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 No k needed upfront</div>
+  <h2>🌳 Hierarchical Clustering</h2>
+  <p class="big">Starts with every point as its OWN cluster, repeatedly merges the two CLOSEST clusters, until everything is one big cluster — building a <b>dendrogram</b> (tree diagram of every merge).</p>
+  <div class="calc">      ┌───────────────┐
+   ┌──┤               │
+ ┌─┤  └── 4,5          ├── everything
+ │ └───────────────────┘
+ 1  2</div>
+  <p>You decide k AFTER the fact, by "cutting" the dendrogram at whatever height gives the number of groups you want.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> শুরুতে প্রত্যেকে একা একটা দল, তারপর কাছের দুই দল বারবার মিশতে থাকে — পুরো ইতিহাসটা dendrogram নামের গাছে আঁকা থাকে, পারিবারিক বংশলতিকার মতো। সুবিধা: গাছটা পরে যেখানে খুশি কেটে যত খুশি দল নাও — k আগে লাগে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Clusters by density</div>
+  <h2>🌫️ DBSCAN</h2>
+  <ul class="big">
+    <li><b>Core point</b> — has ≥ min_samples neighbors within distance eps</li>
+    <li><b>Border point</b> — within eps of a core point, but not enough neighbors itself</li>
+    <li><b>Noise point</b> — neither — belongs to no cluster</li>
+  </ul>
+  <div class="key">DBSCAN finds ODD-SHAPED clusters (K-Means assumes round blobs) and explicitly flags outliers — genuinely useful for fraud/anomaly detection, where the "noise" points ARE the interesting ones.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> DBSCAN ঘনত্ব দেখে দল বানায় — গায়ে গায়ে লাগা point-রা cluster, একা দূরে পড়ে থাকারা noise; k বলে দিতেই হয় না। Fraud detection-এ ওই একা "noise" লেনদেনগুলোই আসল সন্দেহভাজন!</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Did it actually work?</div>
+  <h2>✅ Validation Without Labels</h2>
+  <div class="code">from sklearn.metrics import silhouette_score
+score = silhouette_score(X, labels)   <span class="c"># -1 to +1</span></div>
+  <p class="big">Compares how close each point is to its OWN cluster vs. the NEAREST other cluster. Near +1 = tight, well-separated clusters. Near 0 = overlapping. Negative = probably wrong cluster.</p>
+  <p><b>Visualization:</b> a scatter plot colored by cluster label is the standard first check — does the coloring visually match distinct groups?</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> লেবেল নেই বলে accuracy মাপা যায় না — silhouette score দেখে point নিজের দলের কত কাছে আর পাশের দল থেকে কত দূরে: +1 = সুন্দর আলাদা, 0 = জড়াজড়ি, negative = সম্ভবত ভুল দলে। সাথে scatter plot এঁকে নিজের চোখেও দেখো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before the projects</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Clustering is unsupervised — no labels, algorithm finds groups itself</li>
+    <li>K-Means: assign→recompute→repeat; elbow method helps pick k</li>
+    <li>Hierarchical clustering builds a dendrogram; choose k afterward</li>
+    <li>DBSCAN groups by density, needs no k, flags outliers explicitly</li>
+    <li>Silhouette score validates cluster quality without ground-truth labels</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Run K-Means (k=2 or 3) on a small 2D dataset of your own</li>
+    <li>Plot it colored by cluster, compute silhouette score</li>
+    <li>🏗️ Move to <b>04 - Project - Three Projects</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সারকথা: K-Means-এ k আগে লাগে, hierarchical-এ dendrogram পরে কাটো, DBSCAN-এ k লাগেই না আর outlier ফ্রি-তে পাও — silhouette score বলে দেয় দলভাগ কেমন হলো। ছোট ডেটায় নিজে K-Means চালিয়ে তবেই প্রজেক্টে যাও।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

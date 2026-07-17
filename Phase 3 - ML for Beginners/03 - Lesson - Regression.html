@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📈 Lesson — Regression</title>
+<style>
+  :root{--bg:#0d1a10;--card:#15281a;--card2:#1a3320;--text:#ebfbee;--muted:#9ac9a3;
+    --bn:#ffd43b;--bnbg:rgba(255,212,59,.08);--bnborder:rgba(255,212,59,.45);--accent:#4dd6a9;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#0e4a2f 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#4dd6a9,#59c2ff,#ffd43b);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e4a30;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .warn{background:rgba(255,107,107,.1);border-left:4px solid #ff6b6b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#dcfbee}
+  .calc b{color:var(--accent)}
+  .code{background:#0a140c;border:1px solid #1e4a30;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th{background:rgba(77,214,169,.14);color:#fff;text-align:left}
+  th,td{padding:8px 10px;border:1px solid #1e4a30;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(13,26,16,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e4a30;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">📈 Phase 3 · Regression</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 3 · ML for Beginners · Lesson 3</div>
+  <h1>📈 Linear, Multiple &amp; Polynomial Regression</h1>
+  <p class="sub big">Gradient descent (Phase 0), put to work: fitting a line/curve through data by minimizing prediction error.<br><span class="bn">ডেটার মধ্য দিয়ে সবচেয়ে ভালো লাইন টানা — Phase 0-এর gradient descent এখানেই কাজে লাগে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Regression মানে সংখ্যা predict করা — যেমন জমির সাইজ দেখে দাম, বা পড়ার সময় দেখে exam score। কাজটা হলো ডেটার মধ্য দিয়ে এমন লাইন/কার্ভ টানা যেটা ভুল (error) সবচেয়ে কম করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Fitting the Best Line</h2>
+  <p class="big">x = [1,2,3,4], y = [2,4,5,4]. Find m, b in y = mx+b.</p>
+  <div class="calc">x̄ = 2.5, ȳ = 3.75
+
+m = Σ(x-x̄)(y-ȳ) / Σ(x-x̄)²
+  = [2.625 - 0.125 + 0.625 + 0.375] / 5
+  = 3.5 / 5 = <b>0.7</b>
+
+b = ȳ - m·x̄ = 3.75 - 0.7(2.5) = <b>2.0</b>
+
+Best-fit line: y = 0.7x + 2.0</div>
+  <div class="key"><code>sklearn</code>'s <code>LinearRegression()</code> finds m/b using gradient descent (Phase 0) — minimizing exactly the squared-error loss from the Calculus lesson.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> `m` হলো ঢাল (x এক ধাপ বাড়লে y কতটা বাড়ে), `b` হলো শুরুর মান। হাতে হিসাবটা একবার দেখে নাও — বুঝবে `sklearn` ভেতরে কী করে; আসল কাজে লাইব্রেরিই সব করবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ Evaluating the Fit</h2>
+  <div class="calc">x=1: predicted 2.7, actual 2, error -0.7
+x=2: predicted 3.4, actual 4, error  0.6
+x=3: predicted 4.1, actual 5, error  0.9
+x=4: predicted 4.8, actual 4, error -0.8</div>
+  <table>
+    <tr><th>Metric</th><th>Value</th><th>Meaning</th></tr>
+    <tr><td><b>MAE</b></td><td>0.75</td><td>Average miss, original units</td></tr>
+    <tr><td><b>MSE</b></td><td>0.575</td><td>Punishes big misses harder</td></tr>
+    <tr><td><b>RMSE</b></td><td>0.76</td><td>Back in original units</td></tr>
+    <tr><td><b>R²</b></td><td>0.52</td><td>% of variance explained (1.0=perfect)</td></tr>
+  </table>
+  <div class="key">R² = 0.52 → the model explains about half the variation in y — moderate, honest to report as-is rather than cherry-picking a better metric.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> চারটা ফিতা দিয়ে মডেল মাপো — MAE: গড়ে কত মিস, MSE: বড় মিসে বেশি শাস্তি, RMSE: আবার আসল unit-এ, R²: কত % variation মডেল ব্যাখ্যা করে। যেটা ভালো দেখায় শুধু সেটা report করো না — সততাই গবেষকের আসল সম্পদ।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 More than one predictor</div>
+  <h2>🧮 Multiple Regression</h2>
+  <div class="code">from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(df[["study_hours","sleep_hours"]], df["exam_score"])
+<span class="c"># y = b0 + b1(study_hours) + b2(sleep_hours)</span></div>
+  <p class="big">Same idea, more dimensions — fitting a flat PLANE (2 predictors) or higher-dimensional surface (3+), instead of a line. <code>sklearn</code> handles the math.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Exam score শুধু পড়ার সময়ে ঠিক হয় না — ঘুমও লাগে! Multiple regression মানে একসাথে একাধিক predictor: ধারণা একই, শুধু লাইনের জায়গায় plane fit হচ্ছে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 When a line isn't enough</div>
+  <h2>〰️ Polynomial Regression</h2>
+  <div class="code">from sklearn.preprocessing import PolynomialFeatures
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(df[["x"]])   <span class="c"># creates [x, x²]</span>
+model.fit(X_poly, df["y"])
+<span class="c"># fits: y = b0 + b1·x + b2·x²</span></div>
+  <div class="warn"><b>⚠️ Overfitting risk:</b> a high-degree polynomial can bend to fit training data almost perfectly while performing terribly on new data — always compare training vs. test performance (Phase 4), not just fit on points you already have.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সম্পর্ক বাঁকা হলে x², x³ যোগ করে কার্ভ fit করো। কিন্তু degree বেশি বাড়ালে মডেল মুখস্থবিদ ছাত্র হয়ে যায় — পুরনো প্রশ্ন হুবহু পারে, নতুন প্রশ্নে ফেল। এটাই overfitting।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 4</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Linear regression finds best-fit m/b by minimizing squared error — Phase 0's gradient descent</li>
+    <li>MAE/MSE/RMSE measure error size; R² measures % variance explained</li>
+    <li>Multiple regression extends to several predictors; polynomial regression fits curves</li>
+    <li>Watch for overfitting with high-degree polynomials</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Fit a LinearRegression on your own small dataset with sklearn</li>
+    <li>Compute its R² using model.score()</li>
+    <li>Move to <b>04 - Lesson - Classification</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এক লাইনে — সংখ্যা predict করতে regression: সোজা সম্পর্কে linear, একাধিক কারণে multiple, বাঁকা সম্পর্কে polynomial; মাপবে MAE/MSE/RMSE/R² দিয়ে। এবার নিজে `sklearn`-এ একটা মডেল fit করো — এটাই তোমার প্রথম আসল ML মডেল!</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

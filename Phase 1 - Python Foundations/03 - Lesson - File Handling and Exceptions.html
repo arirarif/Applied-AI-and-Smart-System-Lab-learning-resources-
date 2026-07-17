@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 Python Lesson — File Handling &amp; Exceptions</title>
+<style>
+  :root{--bg:#1a0e0e;--card:#281616;--card2:#331b1b;--text:#fbeaea;--muted:#c99a9a;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ff6b6b;--me:#ffd43b}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a1e1e 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a2020;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,212,59,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"💡 KEY IDEA";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#120a0a;border:1px solid #4a2020;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(255,107,107,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #4a2020;vertical-align:top}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,14,14,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a2020;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🐍 Phase 1 · Files &amp; Exceptions</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 1 · Python Foundations · Lesson 3</div>
+  <h1>📁 File Handling &amp; Exceptions</h1>
+  <p class="sub big">Opening/reading/writing files, and handling errors gracefully instead of crashing.<br><span class="bn">ফাইল খোলা, পড়া, লেখা — আর ভুল হ্যান্ডেল করা যাতে প্রোগ্রাম ক্র্যাশ না করে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ফাইল খোলা-পড়া-লেখা আর error সামলানো — এই দুটোই প্রতিটা বাস্তব প্রোগ্রামের রোজকার কাজ। এই lesson শেষে তোমার প্রোগ্রাম আর হুটহাট ক্র্যাশ করবে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Python's safety net</div>
+  <h2>🔓 Opening Files — the `with` Block</h2>
+  <div class="code">with open("notes.txt", "r") as f:   <span class="c"># "r" = read mode</span>
+    content = f.read()
+<span class="c"># file is AUTOMATICALLY closed here, even if an error happened</span></div>
+  <div class="key">Without <code>with</code>, you'd need manual <code>f.close()</code> — if an error happens first, the file stays open (a leak). <code>with</code> guarantees cleanup no matter what. Always prefer it.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>with</code> হলো অটোমেটিক দরজা — কাজ শেষ হোক বা মাঝপথে error হোক, ফাইল নিজে থেকেই বন্ধ হয়ে যায়। তাই কখনো manually <code>f.close()</code> লেখার দরকার নেই।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Reference table</div>
+  <h2>📋 File Modes</h2>
+  <table>
+    <tr><th>Mode</th><th>Meaning</th></tr>
+    <tr><td><code>"r"</code></td><td>Read (default) — file must exist</td></tr>
+    <tr><td><code>"w"</code></td><td>Write — creates the file, OVERWRITES if it exists</td></tr>
+    <tr><td><code>"a"</code></td><td>Append — adds to the end, creates if missing</td></tr>
+    <tr><td><code>"r+"</code></td><td>Read AND write, file must exist</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মনে রাখার সহজ সূত্র — <code>"r"</code> পড়া, <code>"w"</code> নতুন করে লেখা (আগের সব মুছে যায়, সাবধান!), আর <code>"a"</code> শেষে যোগ করা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Three ways, one recommended</div>
+  <h2>📖 Reading Files</h2>
+  <div class="code">f.read()          <span class="c"># entire file as one string</span>
+f.readline()      <span class="c"># just one line</span>
+f.readlines()     <span class="c"># list of every line</span>
+
+with open("notes.txt") as f:
+    for line in f:                <span class="c"># ← most common: memory-efficient</span>
+        print(line.strip())       <span class="c"># .strip() removes trailing \n</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সেরা অভ্যাসটা হলো <code>for line in f:</code> — এক লাইন করে পড়ে, পুরো ফাইল RAM-এ ওঠে না; বিশাল ফাইলেও সমস্যা নেই। আর <code>.strip()</code> লাইনের শেষের <code>\n</code>-টা ঝেড়ে ফেলে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Writing files</div>
+  <h2>✍️ f.write() &amp; f.writelines()</h2>
+  <div class="code">with open("output.txt", "w") as f:
+    f.write("Line one\n")
+    f.writelines(["Line two\n", "Line three\n"])</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>write()</code> এক টুকরো লেখে, <code>writelines()</code> একসাথে অনেক লাইন। খেয়াল রাখো — নতুন লাইনের <code>\n</code> তোমাকে নিজে দিতে হবে, Python নিজে থেকে দেয় না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Without handling, this crashes everything</div>
+  <h2>💥 Exceptions — the Problem</h2>
+  <div class="code">x = 10 / 0    <span class="c"># ZeroDivisionError — program stops HERE</span></div>
+  <div class="code">try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Can't divide by zero!")
+print("Program keeps running")   <span class="c"># this line still executes</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Error handle না করলে প্রোগ্রাম সেই লাইনেই মরে যায়। ঝুঁকির কাজটা <code>try</code>-এর ভেতরে রাখো — ভুল হলে <code>except</code> ধরে ফেলে, আর প্রোগ্রাম চলতে থাকে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The full structure</div>
+  <h2>🧩 try / except / else / finally</h2>
+  <div class="code">try:
+    f = open("notes.txt")
+    data = f.read()
+except FileNotFoundError:
+    print("File doesn't exist!")
+else:
+    print("Read successfully:", len(data), "chars")  <span class="c"># only if NO error</span>
+finally:
+    print("This always runs")   <span class="c"># always — error or not</span></div>
+  <p><b>except</b> = specific error type only · <b>else</b> = only if no error · <b>finally</b> = always (cleanup)</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>except</code> চলে ভুল হলে, <code>else</code> চলে ভুল না হলে, আর <code>finally</code> চলে সবসময় — ভুল হোক বা না হোক। <code>finally</code>-তে সাধারণত পরিষ্কারের কাজ থাকে, যেমন connection বন্ধ করা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Being specific matters</div>
+  <h2>🎯 Catching Multiple Exception Types</h2>
+  <div class="code">try:
+    value = int(input("Enter a number: "))
+    result = 10 / value
+except ValueError:
+    print("That's not a valid number")
+except ZeroDivisionError:
+    print("Can't divide by zero")</div>
+  <div class="key">Always catch the SPECIFIC exception type you expect, not a bare <code>except:</code> — a bare except silently swallows bugs you'd want to know about.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> কোন ভুলটা expect করছ, নাম ধরে সেটাই ধরো — খালি <code>except:</code> লিখলে লুকানো bug-ও চুপচাপ গিলে ফেলবে, তুমি টেরও পাবে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Reference table</div>
+  <h2>⚠️ Common Built-in Exceptions</h2>
+  <table>
+    <tr><th>Exception</th><th>When it happens</th></tr>
+    <tr><td><code>FileNotFoundError</code></td><td>Opening a file that doesn't exist</td></tr>
+    <tr><td><code>ValueError</code></td><td>Right type, wrong value (int("abc"))</td></tr>
+    <tr><td><code>TypeError</code></td><td>Wrong type entirely ("5" + 5)</td></tr>
+    <tr><td><code>ZeroDivisionError</code></td><td>Dividing by zero</td></tr>
+    <tr><td><code>KeyError</code></td><td>Dict key that doesn't exist</td></tr>
+    <tr><td><code>IndexError</code></td><td>List index out of range</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> নামগুলো মুখস্থ না, চেনা দরকার — <code>FileNotFoundError</code> দেখলেই বুঝবে ফাইল নেই, <code>KeyError</code> মানে dict-এ ওই key নেই। Error message ভয়ের জিনিস না — ওটা Python-এর দেওয়া clue।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 4</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li><code>with open(...) as f:</code> guarantees the file closes even on error</li>
+    <li>Reading line-by-line (<code>for line in f:</code>) is the most memory-efficient pattern</li>
+    <li>try/except/else/finally — except handles errors, else runs on success, finally always runs</li>
+    <li>Catch specific exception types, not a bare except</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Write a script that tries to read a missing file, catches FileNotFoundError gracefully</li>
+    <li>Move to <b>04 - Lesson - OOP</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সারকথা — ফাইল সবসময় <code>with</code> দিয়ে খোলো, বড় ফাইল লাইন-বাই-লাইন পড়ো, আর specific exception নাম ধরে ধরো। এখন missing ফাইল ধরার ছোট script-টা লিখে ফেলো — তারপর OOP।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

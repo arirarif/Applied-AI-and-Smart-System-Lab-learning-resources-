@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 Python Lesson — Basics</title>
+<style>
+  :root{--bg:#191708;--card:#282410;--card2:#332d14;--text:#fbf9e6;--muted:#c9c48f;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ffd43b;--me:#4a9eff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a4014 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ffd43b,#4a9eff,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a4420;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(74,158,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"💡 VS. WHAT YOU KNOW (JS/PHP)";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#12100a;border:1px solid #4a4420;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(25,23,8,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a4420;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🐍 Phase 1 · Python Basics</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 1 · Python Foundations · Lesson 1</div>
+  <h1>🐍 Python Basics</h1>
+  <p class="sub big">You already know what variables, loops, and functions ARE. This lesson is where Python's syntax differs from JS/PHP — not programming from zero.<br><span class="bn">যা জানেন তা আবার শেখাবো না — শুধু Python-এ কোথায় আলাদা তা দেখাবো।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ধরো তুমি আগে JS/PHP লিখেছ — এই lesson শুধু দেখাবে Python-এ কোন জিনিসগুলো আলাদা। নতুন করে programming শেখা নয়, শুধু নতুন syntax-এ অভ্যস্ত হওয়া।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The biggest shift</div>
+  <h2>📏 Variables &amp; Indentation</h2>
+  <div class="code">name = "Ariful"      <span class="c"># no let/var/const, no semicolons</span>
+age = 28
+is_researcher = True <span class="c"># capital True/False</span>
+
+if age > 18:
+    print("adult")   <span class="c"># indented 4 spaces = belongs to the if</span>
+print("done")         <span class="c"># no indent = OUTSIDE the if</span></div>
+  <div class="key">Python uses <b>indentation</b> instead of <code>{ }</code> to define code blocks. Get the spacing wrong and the code breaks or means something different — the #1 source of early bugs.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Python-এ <code>{ }</code> নেই — কোন লাইন কার ভেতরে, সেটা বোঝায় space (indentation) দিয়ে; খাতায় ভেতরের কথা একটু ডানে সরিয়ে লেখার মতো। space ভুল হলেই কোড ভাঙে, তাই সবসময় ৪ space-এর অভ্যাস করো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Three differences</div>
+  <h2>➗ Operators</h2>
+  <div class="code">7 // 2   <span class="c"># = 3   floor division — no direct JS equivalent</span>
+7 % 2    <span class="c"># = 1   modulo, same as JS</span>
+2 ** 8   <span class="c"># = 256 power — but Python has NO ++ or --</span>
+x += 1   <span class="c"># fine — x++ does NOT exist</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>//</code> মানে ভাগ করে দশমিক ফেলে দাও — ৭টা চকলেট ২ জনে ভাগ করলে ৩টা করে, এটাই <code>7 // 2 = 3</code>; আর <code>%</code> দেয় ভাগশেষ (বেঁচে-যাওয়া ১টা)। মনে রাখো — Python-এ <code>x++</code> নেই, লিখতে হবে <code>x += 1</code>।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Different from JS's classic for-loop</div>
+  <h2>🔁 Loops</h2>
+  <div class="code">for i in range(5):              <span class="c"># 0,1,2,3,4</span>
+    print(i)
+
+for item in ["a","b","c"]:        <span class="c"># like JS for...of</span>
+    print(item)
+
+for i, item in enumerate(["a","b","c"]):  <span class="c"># need index too</span>
+    print(i, item)</div>
+  <div class="key">Python's <code>for</code> ALWAYS iterates over a sequence — never a classic <code>for(i=0;...)</code> counter loop. <code>while</code>/<code>break</code>/<code>continue</code> work like JS.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Python-এর <code>for</code> সবসময় একটা লিস্ট ধরে হাঁটে — ক্লাসের রোল কলের মতো, একটার পর একটা নাম। সংখ্যা গুনতে <code>range()</code>, আর index-ও লাগলে <code>enumerate</code> ব্যবহার করো।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 A Python-only extra</div>
+  <h2>🎯 for...else</h2>
+  <div class="code">for n in [2, 4, 6, 8]:
+    if n % 2 != 0:
+        print("found an odd number")
+        break
+else:
+    print("all even")   <span class="c"># runs because break never happened</span></div>
+  <p class="big">The <code>else</code> block runs only if the loop finished WITHOUT hitting <code>break</code> — a Python-only construct with no JS equivalent.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই <code>else</code> চলে শুধু তখনই, যখন loop-টা <code>break</code> ছাড়া পুরোটা শেষ হয়েছে — যেমন পুরো লিস্ট খুঁজে কিছু না পেলে শেষে "পাওয়া যায়নি" বলা। JS-এ এর কোনো সমতুল্য নেই, তাই এটা নতুন করে চিনে নাও।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>✂️ Strings — Slicing &amp; Negative Indices</h2>
+  <div class="code">s = "hello"
+s[0]        <span class="c"># 'h'</span>
+s[-1]       <span class="c"># 'o'   ← negative index counts from the end</span>
+s[1:4]      <span class="c"># 'ell' ← slicing [start:end], end NOT included</span>
+s[:3]       <span class="c"># 'hel'</span>
+s[::-1]     <span class="c"># 'olleh' ← step -1 = reversed, a common trick</span>
+
+name, hrs = "Ariful", 12
+f"{name} studied {hrs} hours"   <span class="c"># f-strings, like JS template literals</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> String-কে ভাবো ট্রেনের বগির লাইন — সামনে থেকে 0, 1, 2 আর পেছন থেকে -1, -2 নম্বর। <code>s[1:4]</code> মানে ১ থেকে ৪-এর আগ পর্যন্ত কাঁচি দিয়ে কাটো (শেষের ঘর বাদ), আর <code>f"..."</code> দিয়ে JS template literal-এর মতোই variable বসানো যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Two collection types JS lacks</div>
+  <h2>🧺 Tuples &amp; Sets</h2>
+  <div class="key"><b>Tuple</b> — an IMMUTABLE ordered list: <code>point = (3, 4)</code>. Can't change its contents once created — for things that shouldn't accidentally mutate.
+  <br><br><b>Set</b> — an UNORDERED collection of UNIQUE values: <code>{1, 2, 2, 3}</code> → <code>{1, 2, 3}</code>. Fast membership testing (<code>5 in my_set</code>), useful for dedup.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Tuple হলো তালা মারা list — বানানোর পর আর বদলানো যায় না, যেমন তোমার জন্ম তারিখ। Set হলো এমন ব্যাগ যেখানে duplicate থাকে না — একই জিনিস দুইবার রাখলে একটাই থাকে, আর কিছু আছে কি না চেক করা খুব দ্রুত হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 JS object, Python style</div>
+  <h2>🗂️ Dictionaries</h2>
+  <div class="code">student = {"name": "Ariful", "age": 28}
+student["age"]              <span class="c"># 28 — access like JS</span>
+student["lab"] = "GCIRAI"   <span class="c"># add a new key</span>
+for key, value in student.items():
+    print(key, value)</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Dictionary মানে key-value জোড়া — মোবাইলের contact list-এর মতো: নাম (key) দিয়ে খুঁজলেই নম্বর (value) পেয়ে যাও। <code>.items()</code> দিয়ে key আর value দুটোই একসাথে loop করা যায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Python's signature idiom</div>
+  <h2>⚡ Comprehensions</h2>
+  <p class="big">Build a new list/dict/set in ONE line instead of a loop + <code>.push()</code>. Reads as: <b>"[expression for item in sequence if condition]"</b></p>
+  <div class="code">squares = [x**2 for x in range(6)]              <span class="c"># [0,1,4,9,16,25]</span>
+evens   = [x for x in range(10) if x % 2 == 0]   <span class="c"># [0,2,4,6,8]</span>
+doubled = {k: v*2 for k,v in student.items() if k != "name"}</div>
+  <div class="key">You'll see this constantly in real Python/ML code — including the NumPy/Pandas work in Phase 2.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Comprehension মানে ৩-৪ লাইনের loop-কে এক লাইনে লেখা — "প্রতিটা x নাও, শর্ত মিললে হিসাব করে লিস্টে রাখো"। ML-এর কোডে এটা এত বেশি দেখবে যে কয়েক দিনেই চোখে সয়ে যাবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 2</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Indentation replaces <code>{ }</code> — watch it carefully</li>
+    <li><code>for</code> iterates sequences, not counters; <code>range()</code> generates number sequences</li>
+    <li>Slicing (<code>[start:end:step]</code>) and negative indices work on strings and lists</li>
+    <li>Tuples (immutable) and Sets (unique, unordered) fill gaps JS doesn't cover</li>
+    <li>Comprehensions are the signature Python one-liner — learn to read and write them fluently</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Rewrite one JS .map()/.filter() pattern as a Python list comprehension</li>
+    <li>Move to <b>02 - Lesson - Functions, Lambda, Iterators and Generators</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মূল কথা — space-ই block বোঝায়, <code>for</code> চলে sequence ধরে, slicing দিয়ে কাটাকাটি, আর comprehension এক লাইনের loop। এখন নিজ হাতে একটা <code>.map()</code>/<code>.filter()</code> কে comprehension-এ বদলে দেখো — লিখলেই শেখা পাকা হবে।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

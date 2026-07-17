@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💬 Lesson — The NLP Pipeline</title>
+<style>
+  :root{--bg:#0a141f;--card:#11223a;--card2:#162c48;--text:#e8f1ff;--muted:#8fa8c9;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#59c2ff;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#1a3c5c 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#59c2ff,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a5c;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"🔑 WHY THIS MATTERS";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .warn{background:rgba(255,107,107,.1);border-left:4px solid #ff6b6b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;color:#dcecff}
+  .calc b{color:var(--accent)}
+  .code{background:#0c1420;border:1px solid #1e3a5c;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,20,31,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e3a5c;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">💬 Phase 7 · NLP Pipeline</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 7 · NLP · LLM · GenAI · Lesson 1</div>
+  <h1>💬 The NLP Pipeline</h1>
+  <p class="sub big">Turning raw text into numbers, step by step. Tokenization survives inside every modern LLM; TF-IDF remains the cheap, strong baseline to try first.<br><span class="bn">টেক্সটকে সংখ্যায় রূপান্তরের ধাপগুলো — LLM-এর ভেতরেও tokenization বেঁচে আছে।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই লেসনে শিখবে কীভাবে টেক্সটকে ধাপে ধাপে সংখ্যায় বদলানো হয় — কারণ মডেল শুধু সংখ্যাই বোঝে। মনে রাখো, tokenization আজও প্রতিটা LLM-এর ভেতরে বেঁচে আছে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The entry point for ALL text</div>
+  <h2>✂️ Tokenization</h2>
+  <div class="calc">"AI improves my learning" → ["AI", "improves", "my", "learning"]</div>
+  <p class="big">Word-level is the simple version; modern LLMs use <b>subword tokenization</b> ("improves" → "improve" + "s") so rare words can be built from known pieces. Every prompt you've ever sent an LLM was tokenized this way first.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Tokenization মানে বাক্যকে ছোট টুকরায় ভাঙা — রুটি টুকরা করার মতো। আধুনিক LLM subword ভাঙে ("improves" → "improve" + "s"), তাই নতুন word এলেও চেনা টুকরা জোড়া দিয়ে বুঝে ফেলে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Normalize before counting</div>
+  <h2>🧹 Preprocessing</h2>
+  <ul class="big">
+    <li><b>Lowercasing</b> — "Learning" and "learning" become one token</li>
+    <li><b>Stopword removal</b> — drop ultra-common words ("the", "is", "my")</li>
+    <li><b>Stemming</b> — crude chop: "studying" → "studi" (fast, non-words possible)</li>
+    <li><b>Lemmatization</b> — true dictionary form: "studying" → "study" (slower, cleaner)</li>
+  </ul>
+  <div class="warn">⚠️ Task-dependent — sentiment analysis NEEDS "not" (a stopword on many lists!). Never apply blindly.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> গোনার আগে টেক্সট পরিষ্কার করা — রান্নার আগে চাল ধোয়ার মতো। কিন্তু খেয়াল করো: "not" ফেলে দিলে "not good" আর "good" এক হয়ে যায় — তাই task বুঝে ধাপ বাছো, চোখ বুজে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Labeling structure</div>
+  <h2>🏷️ POS Tagging &amp; NER</h2>
+  <div class="calc">POS: "AI/NOUN improves/VERB learning/NOUN"
+NER: "University of Hong Kong" → ORGANIZATION
+     "Bangladesh"              → LOCATION</div>
+  <div class="key">NER is directly useful for research tooling — extracting authors, institutions, and methods from paper abstracts automatically.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> POS মানে word-এর গায়ে noun/verb লেবেল, আর NER খুঁজে দেয় বাস্তব নাম — মানুষ, জায়গা, প্রতিষ্ঠান। ১০০টা abstract থেকে লেখক আর university অটোমেটিক বের করতে NER-ই কাজে লাগে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The vectorization ladder, steps 1-2</div>
+  <h2>🪜 One-Hot → Bag of Words → N-grams</h2>
+  <p class="big"><b>One-hot:</b> each word = a huge vector of 0s + a single 1 — no notion of similarity ("king" and "queen" as unrelated as "king" and "banana").</p>
+  <div class="calc">BOW counts per document:
+Doc1: "good research paper" → {good:1, research:1, paper:1}
+Doc2: "good good results"   → {good:2, results:1}
+
+N-grams keep short sequences: "machine learning" as ONE unit</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> One-hot-এ মিলের কোনো ধারণা নেই — "king" আর "queen"-ও পরস্পরের অচেনা। BOW শুধু word গোনে, আর N-gram "machine learning"-এর মতো জোড়াকে এক ইউনিট রাখে যাতে একটু word order বাঁচে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ TF-IDF</h2>
+  <div class="calc">TF-IDF = TF × IDF,   IDF = log(total docs / docs containing word)
+
+4 docs; "UTAUT" appears 3× in Doc1 (50 words), in 1 of 4 docs:
+TF  = 3/50 = 0.06
+IDF = log(4/1) = 1.386
+TF-IDF = 0.06 × 1.386 ≈ <b>0.083</b>   ← high signal
+
+"the": TF = 0.08, in 4/4 docs → IDF = log(4/4) = 0
+TF-IDF = <b>0</b>                        ← zero signal, exactly right</div>
+  <div class="key">TF-IDF + logistic regression (Phase 3) is still a strong first baseline for text classification — try it BEFORE any transformer; if a heavy model barely beats it, that's worth knowing.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> TF-IDF বলে দেয় কোন word এই document-এর "বিশেষ" word — সবখানে থাকা "the"-র স্কোর 0, কিন্তু বিরল "UTAUT" high signal। যেমন সবাই যে প্রশ্ন পারে সেটা দিয়ে ভালো ছাত্র চেনা যায় না — কঠিন প্রশ্নই চেনায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Words as meaning-vectors</div>
+  <h2>🧭 Word2Vec — CBOW &amp; Skip-Gram</h2>
+  <p class="big">Learns a DENSE vector per word so words in similar contexts get similar vectors. <b>CBOW</b> predicts a word from its context; <b>Skip-Gram</b> predicts context from the word (better for rare words).</p>
+  <div class="calc">vector("king") − vector("man") + vector("woman") ≈ vector("queen")</div>
+  <div class="code">from gensim.models import Word2Vec
+model = Word2Vec(sentences, vector_size=100, window=5, sg=1)  <span class="c"># sg=1 → Skip-Gram</span>
+model.wv.most_similar("research")</div>
+  <div class="key">Word2Vec's STATIC vectors are the direct ancestor of the CONTEXTUAL embeddings inside transformers (DL Lesson 07) — where "bank" in "river bank" vs "bank loan" gets different vectors.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Word2Vec প্রতিটা word-কে meaning-vector দেয় — কাছের অর্থ, কাছের vector (যেমন "চা" আর "কফি")। king − man + woman ≈ queen — অর্থ নিয়েও অঙ্ক! transformer-এর embedding এরই context-aware বংশধর।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 2</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Tokenization (word → subword) is how all text enters any model</li>
+    <li>Preprocessing is task-dependent — never apply blindly</li>
+    <li>Ladder: one-hot → BOW/N-grams → TF-IDF → Word2Vec</li>
+    <li>TF-IDF + logistic regression = strong cheap baseline; Word2Vec → transformer embeddings</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Compute TF-IDF by hand for one word in a 3-document toy corpus of your own</li>
+    <li>Move to <b>02 - Lesson - From Seq2Seq to LLMs</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সিঁড়িটা মনে রাখো: one-hot → BOW → TF-IDF → Word2Vec — প্রতিটা ধাপ আগেরটার দুর্বলতা সারায়। নিজের ৩টা document-এর ছোট corpus বানিয়ে হাতে-কলমে একটা word-এর TF-IDF হিসাব করো — তাহলেই শেখা পাকা।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

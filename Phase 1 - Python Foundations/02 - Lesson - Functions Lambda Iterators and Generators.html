@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 Python Lesson — Functions, Lambda, Iterators &amp; Generators</title>
+<style>
+  :root{--bg:#0a1420;--card:#11223a;--card2:#162c4a;--text:#e8f1ff;--muted:#8fa8c9;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#4a9eff;--me:#ffd43b}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#1a3a5c 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#4a9eff,#ffd43b,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3c5c;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .key{background:rgba(255,212,59,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .key::before{content:"💡 KEY IDEA";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .key b{color:var(--me)}
+  .code{background:#0c1420;border:1px solid #1e3c5c;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  .code .c{color:#7d8590}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(10,20,32,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #1e3c5c;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🐍 Phase 1 · Functions &amp; Generators</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Phase 1 · Python Foundations · Lesson 2</div>
+  <h1>🔧 Functions, Lambda, Iterators &amp; Generators</h1>
+  <p class="sub big">Functions, one-line lambdas, and "lazy" value generation — a memory-saving trick you'll use constantly with real datasets.<br><span class="bn">ফাংশন, ছোট এক-লাইনের lambda, আর মেমোরি বাঁচানোর generator কৌশল।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই lesson-এ শিখবে function-এর Python-স্পেশাল দিকগুলো, এক লাইনের lambda, আর "lazy" মান বানানোর generator। বড় dataset নিয়ে কাজ শুরু করলে এই generator-ই তোমার মেমোরি বাঁচাবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Familiar, with two extras</div>
+  <h2>📦 Functions &amp; Default Arguments</h2>
+  <div class="code">def greet(name, greeting="Hello"):   <span class="c"># default arg, like JS</span>
+    return f"{greeting}, {name}!"
+
+greet("Ariful")                       <span class="c"># "Hello, Ariful!"</span>
+greet(name="Ariful", greeting="Hi")   <span class="c"># keyword args — call by name</span></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Default argument মানে — মান না দিলে আগে থেকে ঠিক করাটাই ব্যবহার হয়; চায়ের দোকানে কিছু না বললে যেমন দুধ চা-ই আসে। আর keyword argument দিয়ে নাম ধরে মান পাঠানো যায়, order মেলাতে হয় না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Python's split rest/spread</div>
+  <h2>🎁 *args &amp; **kwargs</h2>
+  <div class="code">def total(*args):              <span class="c"># collects extra POSITIONAL args → tuple</span>
+    return sum(args)
+total(1, 2, 3)                 <span class="c"># 6</span>
+
+def show(**kwargs):            <span class="c"># collects extra KEYWORD args → dict</span>
+    for k, v in kwargs.items():
+        print(k, v)
+show(name="Ariful", lab="GCIRAI")</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>*args</code> বাড়তি positional মানগুলো একটা tuple-এ জমা করে, আর <code>**kwargs</code> নাম-দেওয়া মানগুলো একটা dict-এ — ভাবো JS-এর rest/spread দুই ভাগে ভাগ হয়ে গেছে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Anonymous one-liners</div>
+  <h2>λ Lambda</h2>
+  <div class="code">square = lambda x: x ** 2      <span class="c"># same as: def square(x): return x**2</span>
+square(5)                      <span class="c"># 25</span></div>
+  <div class="key">Like a JS arrow function <code>x =&gt; x**2</code>, but limited to a SINGLE expression — no multi-statement bodies, <code>return</code> is implicit. Used mainly as a throwaway passed into another function.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Lambda হলো নামহীন এক লাইনের function — শুধু একটা expression, <code>return</code> লেখা লাগে না। এর কাজ হলো অন্য function-এর হাতে চটজলদি একটা ছোট নিয়ম ধরিয়ে দেওয়া, যেমন <code>sort</code>-কে বলা "এই নিয়মে সাজাও"।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Python's array-transform trio</div>
+  <h2>🔀 map, filter, reduce</h2>
+  <div class="code">nums = [1, 2, 3, 4, 5]
+
+list(map(lambda x: x**2, nums))          <span class="c"># [1,4,9,16,25] — like .map()</span>
+list(filter(lambda x: x%2==0, nums))     <span class="c"># [2,4]         — like .filter()</span>
+
+from functools import reduce
+reduce(lambda acc,x: acc+x, nums)        <span class="c"># 15            — like .reduce()</span></div>
+  <div class="key">In practice, most Python developers prefer list comprehensions for readability: <code>[x**2 for x in nums]</code> does the same job as the map line above, more idiomatically.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>map</code> = প্রত্যেকটার উপর একই কাজ, <code>filter</code> = শর্ত মেলে শুধু সেগুলো রাখো, <code>reduce</code> = সব মিলিয়ে একটা মান — সবার নম্বর যোগ করে total বের করার মতো। ফল সাথে সাথে দেখতে <code>list(...)</code> দিয়ে মুড়ে নিতে হয়, কারণ এরা lazy।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 What powers every for-loop</div>
+  <h2>🔄 Iterators</h2>
+  <p class="big">An <b>iterator</b> is any object that produces values ONE AT A TIME, on demand, via <code>__next__()</code>, until it raises <code>StopIteration</code>. Every <code>for</code> loop you've written is secretly calling this machinery.</p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> Iterator মানে চাইলে একবারে একটা করে মান দেয় — টিকিট কাউন্টারের লাইনের মতো: "next!" বললে একজন আসে, লাইন শেষ হলে <code>StopIteration</code>। তোমার প্রতিটা <code>for</code> loop ভেতরে ভেতরে এটাই করে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Try it</div>
+  <h2>⏸️ Generators — Lazy Sequences with yield</h2>
+  <div class="code">def count_up_to(n):
+    i = 1
+    while i <= n:
+        yield i          <span class="c"># pause here, hand back i</span>
+        i += 1
+
+for num in count_up_to(5):   <span class="c"># 1,2,3,4,5 — computed one at a time</span>
+    print(num)</div>
+  <div class="key"><b>yield</b> pauses the function, hands back one value, and resumes exactly where it left off next time. A plain list holds ALL values in memory at once; a generator computes each value only when asked — crucial once you're streaming large datasets instead of loading everything into RAM.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> <code>yield</code> মানে "একটা মান দিয়ে থামো, আবার চাইলে ঠিক এখান থেকেই চালু হও"। list সব মান একসাথে RAM-এ রাখে, generator বানায় দরকারের সময় একটা একটা — বড় dataset-এ এটাই মেমোরি বাঁচায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The lazy cousin</div>
+  <h2>⚡ Generator Expressions</h2>
+  <div class="code">squares_list = [x**2 for x in range(1000000)]   <span class="c"># builds ALL 1M NOW</span>
+squares_gen  = (x**2 for x in range(1000000))   <span class="c"># builds each on demand</span></div>
+  <div class="bnbox">🇧🇩 <code>[ ]</code> = এখনই সব বানাও (মেমোরিতে) · <code>( )</code> = দরকার হলে একটা একটা করে বানাও।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Lesson 3</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>*args/**kwargs collect extra positional/keyword arguments</li>
+    <li>lambda = single-expression anonymous function, mainly a throwaway passed into map/filter/sort</li>
+    <li>map/filter/reduce mirror JS array methods; comprehensions are usually more idiomatic</li>
+    <li>Generators (yield) produce values lazily — essential for data too large to hold in memory</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Write one generator function from scratch (e.g. first N even numbers)</li>
+    <li>Explain why it uses less memory than the equivalent list</li>
+    <li>Move to <b>03 - Lesson - File Handling and Exceptions</b></li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মনে রাখো — <code>*args</code>/<code>**kwargs</code> বাড়তি argument জমা করে, আর <code>yield</code> দিয়ে generator বানালে মান তৈরি হয় শুধু দরকারের সময়। এখন নিজে একটা generator লিখে দেখো — লিখলেই ব্যাপারটা পানির মতো পরিষ্কার হবে।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

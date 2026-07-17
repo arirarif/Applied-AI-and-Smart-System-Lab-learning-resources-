@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 Deep Learning — Self-Study Track</title>
+<style>
+  :root{--bg:#100a1a;--card:#1a1428;--card2:#221b34;--text:#f1ecff;--muted:#a99fc9;
+    --p0:#ffd166;--p1:#59c2ff;--p2:#ff8fab;--p3:#4dd6a9;--p4:#ffa94d;--p5:#b388ff;--p6:#f0abfc;--gold:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1300px 800px at 50% -15%,#2a1f45 0%,var(--bg) 60%);color:var(--text);padding-bottom:70px}
+  header{padding:32px 6vw 8px;text-align:center}
+  header h1{font-size:clamp(22px,3.6vw,36px)}
+  header .bn{color:var(--p1);font-size:14.5px;margin-top:6px}
+  .banner{max-width:1000px;margin:18px auto 6px;padding:0 5vw}
+  .banner div{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.4);border-radius:14px;padding:14px 20px;text-align:center;font-size:14.5px;line-height:1.7}
+  .banner b{color:var(--gold)}
+  #total{max-width:1000px;margin:14px auto;padding:0 5vw}
+  #total .tbar{height:12px;background:#150f22;border-radius:8px;overflow:hidden;border:1px solid #332755}
+  #total .tbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#b388ff,#ffd166);transition:width .4s;border-radius:8px}
+  #total .tl{text-align:center;color:var(--muted);font-size:12.5px;margin-top:6px}
+  main{max-width:1000px;margin:10px auto;padding:0 5vw}
+  .phase{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #332755;border-left:8px solid var(--pc);
+    border-radius:16px;padding:20px 24px;margin-bottom:20px}
+  .phase h2{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .phase h2 .tag{font-size:11px;letter-spacing:1px;border:1px solid var(--pc);color:var(--pc);border-radius:12px;padding:2px 10px}
+  .phase .when{color:var(--muted);font-size:13px;margin:4px 0 10px}
+  .res{margin:8px 0;font-size:13.5px;color:var(--muted);line-height:1.8}
+  .res b{color:var(--pc)}
+  .res a{color:var(--text);text-decoration:none;border-bottom:1px dotted var(--pc)}
+  .res a:hover{color:var(--pc)}
+  .task{display:flex;align-items:flex-start;gap:10px;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:14.5px;line-height:1.55}
+  .task:hover{background:rgba(255,255,255,.05)}
+  .task input{margin-top:4px;accent-color:var(--pc);width:16px;height:16px;flex-shrink:0}
+  .task.done span{opacity:.45;text-decoration:line-through}
+  .proj{background:rgba(255,255,255,.04);border:1px dashed var(--pc);border-radius:10px;padding:10px 14px;margin:10px 0 4px;font-size:14px}
+  .proj::before{content:"🏗️ PROJECT — ";font-weight:800;color:var(--pc)}
+  .bar{height:8px;background:#150f22;border-radius:6px;overflow:hidden;margin-top:12px}
+  .bar i{display:block;height:100%;background:var(--pc);width:0%;transition:width .4s;border-radius:6px}
+  .here{display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:11px;border-radius:10px;padding:2px 10px;letter-spacing:1px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px;padding:0 5vw}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Deep Learning — Self-Study Track</h1>
+  <div class="bn">🇧🇩 একটাই জায়গা — প্ল্যান, লিংক, প্রগ্রেস। ইউটিউবে খোঁজার দরকার নেই · টিক ব্রাউজারে সেভ থাকে</div>
+  <div style="color:#4dd6a9;font-size:14px;margin-top:6px">🇧🇩 এই track-এ deep learning শেখানো হয় একদম শূন্য থেকে — আর প্রতিটা lesson-এর ভেতরে সব কঠিন জিনিসের "সহজ বাংলায়" ব্যাখ্যা box করে দেওয়া আছে।</div>
+</header>
+
+<div class="banner"><div><b>The rules:</b> topic list carried over verbatim from <b>01 - AI/ML Deep Learning</b>'s Month 4–5 outline, just slower and deeper · one phase at a time · a phase is done when its project/exercise runs · Priority 3, ~2–3 hrs/week, no deadlines — CESHK &amp; SME always come first. Full detail + every link: <b>01 - Beginner Study Plan</b> and <b>02 - Curated Resources</b>.</div></div>
+
+<div id="total"><div class="tbar"><i></i></div><div class="tl"><span id="tpct">0%</span> of the track</div></div>
+
+<main>
+
+<section class="phase" style="--pc:var(--p0)">
+  <h2>🎬 Phase 0 — Reality Check &amp; Setup <span class="here">START HERE</span></h2>
+  <div class="when">Not in the outline — just making sure the ground is solid</div>
+  <div class="res">🎓 <a href="https://colab.research.google.com/">Google Colab</a> · 📖 Full math lessons now live in <a href="../Phase 0 - Math for ML/01 - Lesson - Linear Algebra.html">AI/ML Deep Learning/Phase 0 - Math for ML</a> (Linear Algebra, Calculus, Gradient Descent, Probability) · 🎬 3Blue1Brown — Essence of Linear Algebra + Essence of Calculus · 🎬 StatQuest — Gradient Descent</div>
+  <label class="task"><input type="checkbox" data-k="d0-1"><span>Python comfortable? If not, do AI/ML Deep Learning Phase 1 first</span></label>
+  <label class="task"><input type="checkbox" data-k="d0-2"><span>Colab set up, test cell runs</span></label>
+  <label class="task"><input type="checkbox" data-k="d0-3"><span>Math series skimmed once (not mastered)</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<section class="phase" style="--pc:var(--p1)">
+  <h2>🧠 Phase 1 — Deep Learning Foundations <span class="tag">Month 4, part A</span></h2>
+  <div class="when">DL fundamentals · ML vs DL · network types · perceptron · MLP · forward propagation</div>
+  <div class="res">📖 <a href="03 - Lesson - Phase 1 Deep Learning Foundations.md">Read the full lesson</a> · 🎬 <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi">3Blue1Brown — Neural Networks</a> (ep. 1–2) · 🎬 StatQuest — Neural Networks playlist</div>
+  <label class="task"><input type="checkbox" data-k="d1-1"><span>DL fundamentals, real-world applications, ML vs DL comparison</span></label>
+  <label class="task"><input type="checkbox" data-k="d1-2"><span>Neural network types overview, perceptron concept, training &amp; loss functions</span></label>
+  <label class="task"><input type="checkbox" data-k="d1-3"><span>Limitations of linear models · MLP architecture &amp; forward propagation</span></label>
+  <div class="proj">ANN-based classification &amp; regression — hand-worked forward pass on a 3-neuron example</div>
+  <label class="task"><input type="checkbox" data-k="d1-4"><span>🏗️ Forward pass computed by hand, on paper</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<section class="phase" style="--pc:var(--p2)">
+  <h2>🔄 Phase 2 — Backpropagation &amp; PyTorch <span class="tag">Month 4, part B</span></h2>
+  <div class="when">The hardest phase — go slow</div>
+  <div class="res">📖 <a href="04 - Lesson - Phase 2 Backpropagation and PyTorch.md">Read the full lesson</a> · 🎬 Karpathy — "building micrograd" (Zero to Hero) · 🎬 3Blue1Brown — Neural Networks (ep. 3–4) · 🎓 <a href="https://pytorch.org/tutorials/">PyTorch official tutorials</a> · 🎓 <a href="https://www.learnpytorch.io/">learnpytorch.io</a> · 🎓 Andrew Ng DL Specialization (audit)</div>
+  <label class="task"><input type="checkbox" data-k="d2-1"><span>Backpropagation concept, intuition &amp; mathematics</span></label>
+  <label class="task"><input type="checkbox" data-k="d2-2"><span>Build a micrograd-style backprop engine from scratch (~100 lines)</span></label>
+  <label class="task"><input type="checkbox" data-k="d2-3"><span>PyTorch: tensors, autograd, computational graph, training pipeline</span></label>
+  <label class="task"><input type="checkbox" data-k="d2-4"><span>Optimizers (Momentum/AdaGrad/RMSProp/Adam) · vanishing/exploding gradients, early stopping</span></label>
+  <label class="task"><input type="checkbox" data-k="d2-5"><span>Regularization (L1/L2, weight decay, dropout) · batch norm, weight init</span></label>
+  <div class="proj">Handwritten Digit Recognition (MNIST) · Customer Churn Prediction · House Price Prediction</div>
+  <label class="task"><input type="checkbox" data-k="d2-6"><span>🏗️ MNIST ≥97% + projects on GitHub</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<section class="phase" style="--pc:var(--p3)">
+  <h2>👁️ Phase 3 — Activations, Tuning &amp; CNN Foundations <span class="tag">Month 5, part A</span></h2>
+  <div class="when">Teaching a computer to see</div>
+  <div class="res">📖 <a href="05 - Lesson - Phase 3 Activations and CNNs.md">Read the full lesson</a> · 🎓 learnpytorch.io ch. 4 &amp; 6 · 📖 <a href="https://cs231n.github.io/">CS231n notes</a> (Stanford) · 🎬 StatQuest — CNNs</div>
+  <label class="task"><input type="checkbox" data-k="d3-1"><span>Activation functions: Sigmoid, tanh, ReLU, Leaky ReLU, ELU, SELU</span></label>
+  <label class="task"><input type="checkbox" data-k="d3-2"><span>Hyperparameter tuning · data handling in PyTorch</span></label>
+  <label class="task"><input type="checkbox" data-k="d3-3"><span>CNN foundation, architectures &amp; math, CNN in PyTorch</span></label>
+  <label class="task"><input type="checkbox" data-k="d3-4"><span>Data augmentation, pre-trained CNN models (transfer learning)</span></label>
+  <div class="proj">Image classifier via transfer learning (skin lesion / plant disease / your choice)</div>
+  <label class="task"><input type="checkbox" data-k="d3-5"><span>🏗️ Classifier runs on new images, on GitHub</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<section class="phase" style="--pc:var(--p4)">
+  <h2>🔁 Phase 4 — RNN, LSTM &amp; GRU <span class="tag">Month 5, part B</span></h2>
+  <div class="when">Understand WHY, don't over-invest — this is history, not where the field is now</div>
+  <div class="res">📖 <a href="06 - Lesson - Phase 4 RNN LSTM and GRU.md">Read the full lesson</a> · 🎬 StatQuest — RNNs, LSTM</div>
+  <label class="task"><input type="checkbox" data-k="d4-1"><span>Introduction to RNN, forward propagation, types of RNN</span></label>
+  <label class="task"><input type="checkbox" data-k="d4-2"><span>Advanced RNN, bidirectional RNN</span></label>
+  <label class="task"><input type="checkbox" data-k="d4-3"><span>LSTM architecture, GRU — and why they remember longer than plain RNNs</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<section class="phase" style="--pc:var(--p5)">
+  <h2>✨ Phase 5 — Transformers &amp; Modern Deep Learning <span class="tag">Month 5, part C</span></h2>
+  <div class="when">The architecture behind every current LLM</div>
+  <div class="res">📖 <a href="07 - Lesson - Phase 5 Transformers and Attention.md">Read the full lesson</a> · 📖 <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a> · 🎬 3Blue1Brown — Attention in transformers · 🎬 StatQuest — Transformers · 🎓 <a href="https://huggingface.co/learn">Hugging Face course</a> ch. 1–3 · 🤗 <a href="https://huggingface.co/sagorsarker/bangla-bert-base">Bangla BERT</a></div>
+  <label class="task"><input type="checkbox" data-k="d5-1"><span>Transformers &amp; modern deep learning overview</span></label>
+  <label class="task"><input type="checkbox" data-k="d5-2"><span>Self-attention, scaled dot-product attention</span></label>
+  <label class="task"><input type="checkbox" data-k="d5-3"><span>Transformer encoder, decoder, inference</span></label>
+  <div class="proj">Hate Speech Detection (BERT/Bangla BERT/MBERT) · Skin Lesion Classification · Sentiment Analysis of Tweets · Text Generation</div>
+  <label class="task"><input type="checkbox" data-k="d5-4"><span>🏗️ One NLP project (pre-trained transformer via Hugging Face) on GitHub</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<section class="phase" style="--pc:var(--p6)">
+  <h2>🏆 Phase 6 — Capstone: Build Something Real <span class="tag">your choice</span></h2>
+  <div class="when">Not in the outline — pick ONE project that's actually yours</div>
+  <div class="res">Bangla sentiment classifier (Bangla BERT) · an image classifier you personally care about · a small RAG app over your own research PDFs · 📖 <a href="https://docs.streamlit.io/">Streamlit docs</a></div>
+  <label class="task"><input type="checkbox" data-k="d6-1"><span>Capstone picked and scoped</span></label>
+  <label class="task"><input type="checkbox" data-k="d6-2"><span>🏗️ Deployed somewhere shareable (Streamlit / Colab link / GitHub README)</span></label>
+  <div class="bar"><i></i></div>
+</section>
+
+<footer>🧠 Study plan: 01 - Beginner Study Plan (Phase by Phase).md · All links: 02 - Curated Resources (Pinned Links, No Searching).md · ticks save in this browser · built 2026-07-17</footer>
+</main>
+
+<script>
+const KEY='dl.';
+const boxes=[...document.querySelectorAll('.task input')];
+boxes.forEach(cb=>{
+  cb.checked=localStorage.getItem(KEY+cb.dataset.k)==='1';
+  cb.closest('.task').classList.toggle('done',cb.checked);
+  cb.addEventListener('change',()=>{
+    localStorage.setItem(KEY+cb.dataset.k,cb.checked?'1':'0');
+    cb.closest('.task').classList.toggle('done',cb.checked);
+    bars();
+  });
+});
+function bars(){
+  document.querySelectorAll('.phase').forEach(p=>{
+    const cbs=[...p.querySelectorAll('input')];if(!cbs.length)return;
+    const pct=100*cbs.filter(c=>c.checked).length/cbs.length;
+    p.querySelector('.bar i').style.width=pct+'%';
+  });
+  const pct=Math.round(100*boxes.filter(c=>c.checked).length/boxes.length);
+  document.querySelector('#total .tbar i').style.width=pct+'%';
+  document.getElementById('tpct').textContent=pct+'%';
+}
+bars();
+</script>
+</body>
+</html>

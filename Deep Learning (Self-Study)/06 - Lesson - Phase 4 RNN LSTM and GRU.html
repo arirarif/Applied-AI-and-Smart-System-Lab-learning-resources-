@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔁 DL Lesson — Phase 4: RNN, LSTM &amp; GRU</title>
+<style>
+  :root{--bg:#1a1408;--card:#28200f;--card2:#332813;--text:#faf3e6;--muted:#c2ae8f;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ffa94d;--me:#59c2ff}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a3414 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ffa94d,#4dd6a9,#59c2ff);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a3d24;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .me{background:rgba(89,194,255,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .me::before{content:"💡 INTUITION";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .me b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:14px;line-height:1.75;white-space:pre-wrap;color:#fbecd6}
+  .calc b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(255,169,77,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #4a3d24;vertical-align:top}
+  .big{font-size:19px;line-height:1.65}
+  .mini{background:rgba(255,255,255,.04);border:1px solid #4a3d24;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .mini h4{color:var(--accent);margin-bottom:6px;font-size:16px}
+  .quote{background:rgba(255,255,255,.05);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;font-style:italic}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .legend span{border:1px solid #4a3d24;border-radius:14px;padding:4px 12px;color:var(--muted)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,20,8,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a3d24;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🔁 Deep Learning · Phase 4</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Deep Learning Self-Study · Phase 4</div>
+  <h1>🔁 RNN, LSTM &amp; GRU</h1>
+  <p class="sub big">Teaching a network to remember — and why plain memory fades. Understand WHY, don't over-invest — this is important history, not where the field is now.<br><span class="bn">RNN কীভাবে "মনে রাখে" — আর কেন সেই স্মৃতি ফিকে হয়ে যায়।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এই deck-এ network-কে "মনে রাখা" শেখানো হবে — দেখবে কেন plain RNN-এর স্মৃতি ফিকে হয়, আর LSTM/GRU-র gate কীভাবে তা সারায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Why sequences need something different</div>
+  <h2>📜 Order Matters</h2>
+  <p class="big">"Dog bites man" ≠ "man bites dog" — same words, different meaning. An MLP or CNN has no built-in sense of "what came before".</p>
+  <div class="me">A <b>Recurrent Neural Network (RNN)</b> fixes this by carrying a <b>hidden state</b> forward from one step to the next — a running memory of everything seen so far.</div>
+  <div class="bnbox">🇧🇩 RNN-এর একটা "স্মৃতি" (hidden state) থাকে যেটা এক ধাপ থেকে পরের ধাপে বহন হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand</div>
+  <h2>✏️ The RNN Equation — Unrolling Through Time</h2>
+  <div class="calc">h_t = tanh(Wx·x_t + Wh·h_(t-1) + b)      ← same weights reused every step
+
+Setup: Wx=0.5, Wh=0.8, b=0, h0=0, feeding x=1 three times in a row:
+
+Step 1: h1 = tanh(0.5×1 + 0.8×0)      = tanh(0.5)    ≈ <b>0.4621</b>
+Step 2: h2 = tanh(0.5×1 + 0.8×0.4621) = tanh(0.8697)  ≈ <b>0.7014</b>
+Step 3: h3 = tanh(0.5×1 + 0.8×0.7014) = tanh(1.0611)  ≈ <b>0.7863</b></div>
+  <div class="me">Notice the hidden state keeps climbing — it's accumulating information from every past step. This is exactly the weighted-sum-plus-activation idea from Phase 1, just applied repeatedly with the previous output fed back in.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> প্রতি ধাপে নতুন input আর আগের স্মৃতি মিশিয়ে নতুন স্মৃতি — একই weight বারবার। h1→h2→h3 বাড়ছে দেখো — আগের সব ধাপের তথ্য জমছে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Types of RNN</div>
+  <h2>🔀 By Input/Output Shape</h2>
+  <table>
+    <tr><th>Type</th><th>Example</th></tr>
+    <tr><td><b>One-to-many</b></td><td>Image → caption (one input, sequence of output words)</td></tr>
+    <tr><td><b>Many-to-one</b></td><td>Sentence → sentiment score (whole sequence in, one output)</td></tr>
+    <tr><td><b>Many-to-many</b></td><td>Language translation, per-frame video labeling</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> ভাগগুলো শুধু input-output-এর আকার — ছবি→caption (one-to-many), বাক্য→sentiment (many-to-one), বাক্য→অনুবাদ (many-to-many)।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Seeing the whole sequence at once</div>
+  <h2>↔️ Bidirectional RNN</h2>
+  <p class="big">A normal RNN only knows the past. A <b>Bidirectional RNN</b> runs TWO RNNs — one left-to-right, one right-to-left — and combines both hidden states at each step.</p>
+  <div class="me">Useful whenever the FULL sequence is available upfront (e.g., classifying a complete sentence) — future words can clarify the meaning of earlier ones.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> দুই দিক থেকে দুটো RNN — একটার চোখ অতীতে, আরেকটার ভবিষ্যতে; পুরো বাক্য হাতে থাকলে সামনের শব্দও আগের শব্দের মানে পরিষ্কার করে দেয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The problem this created</div>
+  <h2>📉 Vanishing Gradients in RNNs</h2>
+  <p class="big">Gradients here are computed via the chain rule too — but now the chain stretches across every time step. For a long sequence, that means multiplying many small numbers together, and the gradient shrinks toward zero before reaching the early time steps.</p>
+  <div class="quote">Practical effect: plain RNNs "forget" anything more than ~10-20 steps back.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> কানে-কানে-খবর খেলার মতো — chain rule-এর শিকল যত লম্বা, ১-এর-কম সংখ্যার গুণে gradient তত মিলিয়ে যায়; তাই plain RNN ১০–২০ ধাপের বেশি পেছনে মনে রাখে না।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The fix — a protected memory line</div>
+  <h2>🧠 LSTM — Long Short-Term Memory</h2>
+  <table>
+    <tr><th>Gate</th><th>Question it answers</th><th>Formula</th></tr>
+    <tr><td><b>Forget gate</b></td><td>What should I THROW AWAY from the old cell state?</td><td>f_t = sigmoid(Wf·[h,x]+bf)</td></tr>
+    <tr><td><b>Input gate</b></td><td>What NEW information should I ADD?</td><td>i_t = sigmoid(Wi·[h,x]+bi)</td></tr>
+    <tr><td><b>Output gate</b></td><td>What should I actually OUTPUT?</td><td>o_t = sigmoid(Wo·[h,x]+bo)</td></tr>
+  </table>
+  <div class="calc">c_t = f_t × c_(t-1) + i_t × candidate_c_t
+h_t = o_t × tanh(c_t)</div>
+  <div class="me"><b>Conveyor belt analogy:</b> the cell state is a belt running straight through the sequence. The forget gate lets old items fall off; the input gate lets new items on; the output gate decides how much to reveal. No repeated multiplication through an activation at every step — so gradients flow much further back.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> cell state হলো conveyor belt — প্রায় না-ঘেঁটে সোজা চলে; তিন gate ভালভের মতো ঠিক করে কী ফেলবে, কী তুলবে, কতটা দেখাবে। বারবার গুণ নেই বলেই স্মৃতি দূর পর্যন্ত টেকে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The simplified version</div>
+  <h2>⚙️ GRU — Gated Recurrent Unit</h2>
+  <p class="big">GRU simplifies LSTM into two gates instead of three:</p>
+  <ul class="big">
+    <li><b>Update gate</b> — combines LSTM's forget + input gates into one: how much of the old state to keep vs. replace</li>
+    <li><b>Reset gate</b> — controls how much past information to ignore when computing the new candidate state</li>
+  </ul>
+  <div class="bnbox">🇧🇩 GRU-তে LSTM-এর চেয়ে কম parameter, দ্রুত ট্রেইন হয় — অনেক ক্ষেত্রে একই রকম পারফরম্যান্স।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Phase 5</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>RNNs carry a hidden state forward, giving networks a sense of sequence/order</li>
+    <li>Plain RNNs forget long-range dependencies due to vanishing gradients</li>
+    <li>LSTM's cell state + 3 gates and GRU's 2 gates fix this by protecting long-term memory</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Explain in one sentence why an LSTM remembers longer than a plain RNN</li>
+    <li>Move to <b>07 - Lesson - Phase 5</b> — Transformers &amp; Attention</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> এক লাইনে বলতে পারো তো — LSTM বেশি মনে রাখে কারণ cell state-এর belt-এ বারবার গুণ নেই? পারলেই Phase 5-এর transformer-এ চলো।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>

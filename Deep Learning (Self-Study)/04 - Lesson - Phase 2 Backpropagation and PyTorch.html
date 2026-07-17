@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔄 DL Lesson — Phase 2: Backpropagation &amp; PyTorch</title>
+<style>
+  :root{--bg:#1a0f16;--card:#281821;--card2:#331e29;--text:#f7ebee;--muted:#c299a8;
+    --bn:#4dd6a9;--bnbg:rgba(77,214,169,.08);--bnborder:rgba(77,214,169,.45);--accent:#ff8fab;--me:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box} html,body{height:100%}
+  body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#4a1e35 0%,var(--bg) 55%);color:var(--text);overflow:hidden}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff8fab,#ffd166,#4dd6a9);z-index:50;transition:width .3s}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:40;font-size:14px;color:var(--muted)}
+  header .t{font-weight:600;color:var(--accent)}
+  main{height:100%;display:flex;align-items:center;justify-content:center;padding:60px 20px 84px}
+  .slide{display:none;width:min(1020px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #4a2f3d;border-top:4px solid var(--accent);
+    border-radius:18px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide.active{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.2;margin-bottom:10px}
+  h2{font-size:26px;margin-bottom:6px;color:#fff}
+  h3{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+  p,li,td,th{font-size:15.5px;line-height:1.65}
+  ul,ol{padding-left:24px;margin:8px 0} li{margin:6px 0}
+  b,strong{color:#fff}
+  .bn{color:var(--bn);font-weight:600}
+  .bnx{display:block;color:var(--bn);font-size:14.5px;margin-top:2px}
+  .bnx::before{content:"👉 "}
+  .bnbox{background:var(--bnbg);border-left:4px solid var(--bnborder);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 4px;font-size:15px;line-height:1.7}
+  .bnbox b{color:var(--bn)}
+  .me{background:rgba(255,209,102,.08);border:1px dashed var(--me);border-radius:12px;padding:13px 17px;margin:16px 0 4px;font-size:14.5px;line-height:1.7}
+  .me::before{content:"💡 INTUITION";display:block;font-size:11px;letter-spacing:1px;color:var(--me);font-weight:800;margin-bottom:6px}
+  .me b{color:var(--me)}
+  .calc{background:rgba(0,0,0,.25);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:#f3e3e8}
+  .calc b{color:var(--accent)}
+  .code{background:#140c11;border:1px solid #4a2f3d;border-radius:10px;padding:16px 20px;margin:14px 0;
+    font-family:'Consolas','Courier New',monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#a3f7bf;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:rgba(255,143,171,.14);color:#fff;text-align:left}
+  th,td{padding:9px 12px;border:1px solid #4a2f3d;vertical-align:top}
+  .big{font-size:19px;line-height:1.65}
+  .mini{background:rgba(255,255,255,.04);border:1px solid #4a2f3d;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .mini h4{color:var(--accent);margin-bottom:6px;font-size:16px}
+  .quote{background:rgba(255,255,255,.05);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;font-style:italic}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .legend span{border:1px solid #4a2f3d;border-radius:14px;padding:4px 12px;color:var(--muted)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li::before{content:"☐ ";color:var(--accent)}
+  nav#ctrl{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;padding:16px;z-index:40;background:linear-gradient(transparent,rgba(26,15,22,.9))}
+  nav#ctrl button{background:var(--card2);color:var(--text);border:1px solid #4a2f3d;border-radius:24px;padding:10px 26px;font-size:15px;cursor:pointer;transition:.2s}
+  nav#ctrl button:hover{border-color:var(--accent);transform:translateY(-2px)}
+  #count{color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+  @media(max-width:640px){.slide{padding:24px 20px}h1{font-size:26px}h2{font-size:21px}main{padding:56px 8px 80px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="t">🔄 Deep Learning · Phase 2</span><span id="pos"></span></header>
+<main>
+
+<section class="slide">
+  <div class="chip">Deep Learning Self-Study · Phase 2</div>
+  <h1>🔄 Backpropagation &amp; PyTorch</h1>
+  <p class="sub big">The hardest, most important lesson in this whole track. Go slow — a fully worked gradient calculation, then the same thing in real PyTorch code.<br><span class="bn">সবচেয়ে গুরুত্বপূর্ণ পাঠ — হাতে ক্যালকুলাস, তারপর PyTorch।</span></p>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> পুরো track-এর সবচেয়ে কঠিন কিন্তু সবচেয়ে দামি অধ্যায় — ধীরে চলো, প্রতিটা হিসাব নিজের হাতে মেলাও।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 The idea in one sentence</div>
+  <h2>⚖️ Backpropagation = Blame Assignment</h2>
+  <div class="quote">After a forward pass gives a (wrong) prediction, backprop works BACKWARD from the loss to figure out exactly how much each weight contributed to that error — using the chain rule — so gradient descent knows which direction to nudge each one.</div>
+  <div class="bnbox">🇧🇩 <b>সহজে:</b> ভুল উত্তর এলে, backprop পেছন দিকে হেঁটে বলে দেয় কোন weight কতটা দোষী। তারপর সেই weight-কে ঠিক দিকে একটু ঠেলে দেওয়া হয়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Gradient descent</div>
+  <h2>⛰️ The Update Rule</h2>
+  <div class="calc">new_weight = old_weight − learning_rate × (dLoss/dWeight)</div>
+  <div class="me">Picture a ball rolling downhill on the loss "landscape" — the gradient is the slope's direction, and you take a small step (<b>learning_rate</b>) opposite to it, always heading toward lower loss.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> কুয়াশায় পাহাড় থেকে নামার মতো — ঢাল (gradient) যেদিকে নামছে সেদিকে ছোট পা (learning rate) ফেলো; পা বেশি বড় হলে উপত্যকা পার হয়ে ওপাশে উঠে যাবে।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — setup</div>
+  <h2>✏️ One Input → One Hidden → One Output</h2>
+  <p class="big">Network: <b>x → [w1, sigmoid] → h → [w2, sigmoid] → ŷ</b>, true label <b>y=1</b>, loss <b>L = ½(ŷ−y)²</b></p>
+  <div class="calc">Setup: x=1.0, w1=0.5 (b1=0), w2=0.8 (b2=0), learning rate = 0.1</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> মাত্র দুইটা weight-এর খেলনা network নেওয়া হলো, যাতে প্রতিটা সংখ্যা হাতে হিসাব করে মেলানো যায় — বড় network-ও ঠিক এটাই, শুধু কোটি কোটি weight।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — forward pass</div>
+  <h2>➡️ Step 1: Forward</h2>
+  <div class="calc">z1 = w1·x = 0.5              h  = sigmoid(0.5)       ≈ 0.6225
+z2 = w2·h = 0.8×0.6225 = 0.498    ŷ  = sigmoid(0.498)    ≈ 0.6220
+
+L  = ½(ŷ − y)² = ½(0.6220 − 1)² ≈ <b>0.0714</b></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> forward pass মানে input ঠেলে output বের করা — prediction এল 0.622, কিন্তু target 1, তাই loss 0.0714। এবার দোষ খোঁজার পালা।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — backward pass</div>
+  <h2>⬅️ Step 2: Backward (chain rule)</h2>
+  <div class="calc">dL/dŷ   = (ŷ − y)                   = 0.6220 − 1     = −0.3780
+dŷ/dz2  = ŷ(1−ŷ)     [sigmoid']    = 0.6220×0.3780  ≈  0.2351
+dz2/dw2 = h                          = 0.6225
+
+dL/dw2  = (dL/dŷ)(dŷ/dz2)(dz2/dw2)  = (−0.3780)(0.2351)(0.6225) ≈ <b>−0.0553</b>
+
+dz2/dh  = w2 = 0.8
+dL/dh   = (dL/dŷ)(dŷ/dz2)(dz2/dh)   = (−0.3780)(0.2351)(0.8)    ≈ −0.0711
+
+dh/dz1  = h(1−h) = 0.6225×0.3775 ≈ 0.2350
+dz1/dw1 = x = 1.0
+dL/dw1  = (dL/dh)(dh/dz1)(dz1/dw1)  ≈ (−0.0711)(0.2350)(1.0)    ≈ <b>−0.0167</b></div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> chain rule মানে ছোট ছোট ভগ্নাংশ গুণ করে পেছনে হাঁটা — শেষে প্রতিটা weight-এর "দোষের ভাগ" (dL/dw) পাওয়া যায়। ভয় না পেয়ে লাইন ধরে ধরে মেলাও।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">🧮 Worked by hand — the update</div>
+  <h2>🔧 Step 3: Gradient Descent Update</h2>
+  <div class="calc">w2_new = 0.8 − 0.1×(−0.0553) = <b>0.8055</b>
+w1_new = 0.5 − 0.1×(−0.0167) = <b>0.5017</b></div>
+  <div class="me">Both weights <b>increased</b> — makes sense: the prediction (0.622) was too LOW vs the target (1), so backprop nudges both weights toward pushing the output higher next time. Do this exact calculation yourself with different numbers before trusting PyTorch to do it for you.</div>
+  <div class="bnbox">🇧🇩 Karpathy-র "micrograd" বানিয়ে ~১০০ লাইনে এই একই জিনিস কোড করুন — এটাই backprop-কে "ম্যাজিক" থেকে "সাধারণ হিসাব"-এ পরিণত করার সবচেয়ে ভালো উপায়।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 PyTorch: the same thing, automated</div>
+  <h2>🔥 requires_grad + .backward()</h2>
+  <div class="code">import torch
+
+w1 = torch.tensor(0.5, requires_grad=True)
+w2 = torch.tensor(0.8, requires_grad=True)
+x, y = torch.tensor(1.0), torch.tensor(1.0)
+
+h    = torch.sigmoid(w1 * x)
+yhat = torch.sigmoid(w2 * h)
+loss = 0.5 * (yhat - y) ** 2
+
+loss.backward()          # ← this line IS everything you just did by hand
+print(w1.grad, w2.grad)  # matches dL/dw1, dL/dw2 above
+
+with torch.no_grad():
+    w1 -= 0.1 * w1.grad
+    w2 -= 0.1 * w2.grad</div>
+  <p><b>requires_grad=True</b> tells PyTorch to build a <b>computational graph</b> as the forward pass runs; <b>.backward()</b> walks that graph backward, applying the chain rule automatically.</p>
+  <div class="me">Training pipeline, every step: forward pass → compute loss → <b>loss.backward()</b> → optimizer step → <b>zero the gradients</b> (PyTorch accumulates them by default) → repeat.</div>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> হাতে যা করলে, loss.backward() ঠিক সেটাই করে — এক নিমেষে, লাখো weight-এর জন্য। মন্ত্র: forward → loss → backward → step → gradient zero → আবার।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Optimizers</div>
+  <h2>🚀 Smarter Versions of the Update Rule</h2>
+  <table>
+    <tr><th>Optimizer</th><th>What it adds</th></tr>
+    <tr><td><b>SGD</b></td><td>Plain gradient descent — nothing more</td></tr>
+    <tr><td><b>Momentum</b></td><td>Remembers recent update directions (a "velocity" term) so the ball doesn't zig-zag and rolls through small bumps</td></tr>
+    <tr><td><b>RMSProp</b></td><td>Each weight gets its OWN adaptive learning rate, shrinking it for weights whose gradients have been large recently</td></tr>
+    <tr><td><b>Adam</b></td><td>Momentum + RMSProp combined — the default choice for almost everything today</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> সবই একই update নিয়মের smart version — Momentum গতি জমায়, RMSProp প্রতি weight-কে নিজের learning rate দেয়, Adam দুটো মেলায়। সন্দেহ হলে Adam।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">📖 Training problems &amp; fixes</div>
+  <h2>🚨 What Can Go Wrong</h2>
+  <table>
+    <tr><th>Problem</th><th>What happens</th><th>Fix</th></tr>
+    <tr><td><b>Vanishing gradients</b></td><td>Gradients multiplied through many layers shrink toward zero — early layers stop learning</td><td>ReLU, better weight init, batch norm</td></tr>
+    <tr><td><b>Exploding gradients</b></td><td>Same multiplication, but pieces &gt;1 — gradients blow up, weights become NaN</td><td>Gradient clipping, careful init</td></tr>
+    <tr><td><b>Overfitting</b></td><td>Great training accuracy, poor validation accuracy — memorizing, not learning</td><td>L1/L2 regularization, dropout, weight decay, early stopping</td></tr>
+    <tr><td><b>Unstable training</b></td><td>Loss jumps around, doesn't converge</td><td>Batch normalization, sensible weight initialization</td></tr>
+  </table>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> রোগ-ওষুধের chart — gradient মিলিয়ে গেলে vanishing, ফেটে গেলে exploding; আর মুখস্থবিদ্যা (training ভালো, validation খারাপ) মানে overfitting — ওষুধ dropout, regularization, early stopping।</div>
+</section>
+
+<section class="slide">
+  <div class="chip">✅ Before Phase 3</div>
+  <h2>🎓 Recap &amp; Action Items</h2>
+  <ul class="big">
+    <li>Backprop = blame assignment, computed via the chain rule, working backward from the loss</li>
+    <li>Gradient descent nudges every weight opposite to its gradient, scaled by the learning rate</li>
+    <li>PyTorch's autograd automates exactly the hand calculation above</li>
+    <li>Adam is the sensible default optimizer; watch for vanishing/exploding gradients and overfitting</li>
+  </ul>
+  <h3>My action items</h3>
+  <ul class="checklist big">
+    <li>Build a micrograd-style backprop engine from scratch (~100 lines) and train a toy network</li>
+    <li>🏗️ Project: MNIST digit classifier ≥97% accuracy, own PyTorch notebook, on GitHub</li>
+    <li>Move to <b>05 - Lesson - Phase 3</b> — Activations &amp; CNNs</li>
+  </ul>
+  <div class="bnbox">🇧🇩 <b>সহজ বাংলায়:</b> micrograd নিজে বানানোই এই phase-এর আসল পরীক্ষা — তারপর MNIST project। backprop-কে "ম্যাজিক" থেকে "সাধারণ হিসাব" বানিয়ে তবেই Phase 3-এ যাও।</div>
+</section>
+
+</main>
+<nav id="ctrl">
+  <button onclick="go(-1)">⬅️ Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next ➡️</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pos').textContent='Slide '+(cur+1)+' of '+slides.length;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].scrollTop=0;}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+show(0);
+</script>
+</body>
+</html>
