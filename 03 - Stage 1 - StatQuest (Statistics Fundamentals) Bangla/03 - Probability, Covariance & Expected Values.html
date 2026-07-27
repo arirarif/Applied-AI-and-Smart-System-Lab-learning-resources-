@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 — Probability, Covariance &amp; Expected Values (Videos 18–24)</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 3 — Probability, Covariance &amp; Expected Values (Videos 18–24)</h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> How two variables move together (covariance, correlation), how to update beliefs with evidence (Bayes), and what "on average" really means (expected values). These ideas power feature selection, Naive Bayes, and much of ML.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> দুইটা variable একসাথে কীভাবে নড়ে (covariance, correlation), প্রমাণ পেলে বিশ্বাস কীভাবে হালনাগাদ করবে (Bayes), আর "গড়পড়তা" আসলে কী মানে (expected value)। এই ধারণাগুলোই feature selection, Naive Bayes আর অনেক ML-এর ভিত্তি।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>18. Covariance, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 22:23 · <a class="watch" href="https://www.youtube.com/watch?v=qtaqvPAeEJY&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=18">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Covariance</strong> measures whether two variables move together. Positive = when one goes up, the other tends to go up (study hours ↑, score ↑). Negative = they move oppositely. Zero = no linear relationship. Its weakness: the raw number depends on the units, so it's hard to interpret its <em>size</em> — which is exactly why correlation exists (next video).</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Covariance</strong> মাপে দুইটা variable একসাথে নড়ে কিনা। ধনাত্মক = একটা বাড়লে অন্যটাও বাড়ে (পড়ার সময় ↑, নম্বর ↑)। ঋণাত্মক = উল্টো দিকে নড়ে। শূন্য = কোনো সরল সম্পর্ক নেই। দুর্বলতা: কাঁচা সংখ্যাটা এককের উপর নির্ভর করে, তাই এর <em>আকার</em> বোঝা কঠিন — ঠিক এই কারণেই correlation দরকার (পরের ভিডিও)।</p>
+<p class="terms"><strong>Key terms:</strong> <em>covariance</em> = একসাথে-নড়া মাপ · <em>positive/negative relationship</em> = সমমুখী/বিপরীতমুখী সম্পর্ক। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>19. Pearson's Correlation, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 19:13 · <a class="watch" href="https://www.youtube.com/watch?v=xZ_z8KWkhXE&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=19">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Pearson's correlation (r)</strong> is covariance rescaled to always sit between −1 and +1, so it's finally interpretable. +1 = perfect straight-line up, −1 = perfect straight-line down, 0 = no linear link. It ignores units, so you can compare relationships across different variables. Remember: correlation captures <em>linear</em> relationships only, and correlation ≠ causation.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Pearson's correlation (r)</strong> হলো covariance-কে এমনভাবে মাপা যাতে সবসময় −১ আর +১-এর মধ্যে থাকে, ফলে অবশেষে ব্যাখ্যা করা যায়। +১ = নিখুঁত সরলরেখায় উপরে, −১ = নিখুঁত সরলরেখায় নিচে, ০ = কোনো সরল সম্পর্ক নেই। এটা একক উপেক্ষা করে, তাই আলাদা variable-এর সম্পর্ক তুলনা করা যায়। মনে রেখো: correlation শুধু <em>সরল</em> সম্পর্ক ধরে, আর correlation মানেই কারণ নয় (correlation ≠ causation)।</p>
+<p class="terms"><strong>Key terms:</strong> <em>correlation r</em> = সম্পর্কের মাপ (−১…+১) · <em>linear</em> = সরলরৈখিক · <em>correlation ≠ causation</em> = সম্পর্ক মানেই কারণ নয়। <span class="star">⭐</span> <span class="bn">CESHK-এ সরাসরি লাগে।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>20. Conditional Probabilities, Clearly Explained</h3>
+<p class="meta">⏱ 10:56 · <a class="watch" href="https://www.youtube.com/watch?v=_IgyaD7vOOA&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=20">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>conditional probability</strong> P(A | B) is "the probability of A <em>given that</em> B already happened." Knowing B shrinks the world of possibilities to only the cases where B is true, then asks how often A also holds there. It's the building block of Bayes' theorem and Naive Bayes classifiers.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Conditional probability</strong> P(A | B) মানে "B ঘটে গেছে <em>এই শর্তে</em> A ঘটার সম্ভাবনা।" B জানা থাকলে সম্ভাবনার জগৎ ছোট হয়ে শুধু সেই ক্ষেত্রগুলোতে নামে যেখানে B সত্য, তারপর দেখা হয় সেখানে A কতবার ঘটে। এটাই Bayes' theorem আর Naive Bayes classifier-এর মূল ইট।</p>
+<p class="terms"><strong>Key terms:</strong> <em>conditional probability</em> = শর্তসাপেক্ষ সম্ভাবনা · <em>given</em> = "এই শর্তে"।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>21. Bayes' Theorem, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 14:00 · <a class="watch" href="https://www.youtube.com/watch?v=9wCnvr7Xw4E&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=21">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Bayes' theorem</strong> flips a conditional around: it updates your belief when new evidence arrives. Start with a <strong>prior</strong> (initial belief), multiply by how well the evidence fits, and get a <strong>posterior</strong> (updated belief). It's why a positive medical test can still mean low real risk if the disease is rare — the classic base-rate lesson.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Bayes' theorem</strong> একটা conditional-কে উল্টে দেয়: নতুন প্রমাণ এলে তোমার বিশ্বাস হালনাগাদ করে। শুরু করো <strong>prior</strong> (প্রাথমিক বিশ্বাস) দিয়ে, প্রমাণ কতটা খাপ খায় তা দিয়ে গুণ করো, পাও <strong>posterior</strong> (হালনাগাদ বিশ্বাস)। এ কারণেই রোগ বিরল হলে একটা positive medical test-ও আসলে কম ঝুঁকি বোঝাতে পারে — বিখ্যাত base-rate শিক্ষা।</p>
+<p class="terms"><strong>Key terms:</strong> <em>prior</em> = আগের বিশ্বাস · <em>posterior</em> = পরের বিশ্বাস · <em>update</em> = হালনাগাদ। <span class="star">⭐</span> <span class="bn">Naive Bayes-এর ভিত্তি।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>22. Expected Values, Main Ideas</h3>
+<p class="meta">⏱ 13:39 · <a class="watch" href="https://www.youtube.com/watch?v=KLs_7b7SKi4&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=22">▶ watch</a></p>
+<p><strong>Theory:</strong> The <strong>expected value</strong> is the long-run average outcome: each possible value weighted by its probability, all added up. It answers "if I repeated this many times, what would I average?" — the theoretical mean behind games of chance, risk, and loss functions in ML.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Expected value</strong> হলো দীর্ঘমেয়াদি গড় ফল: প্রতিটা সম্ভাব্য মানকে তার সম্ভাবনা দিয়ে ওজন করে সব যোগ করা। এটা উত্তর দেয় "বহুবার করলে গড়ে কত পাব?" — জুয়া, ঝুঁকি, আর ML-এর loss function-এর পেছনের তাত্ত্বিক গড়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>expected value</em> = প্রত্যাশিত মান/গড় · <em>weighted by probability</em> = সম্ভাবনা দিয়ে ওজন।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>23. Expected Values for Continuous Variables</h3>
+<p class="meta">⏱ 19:44 · <a class="watch" href="https://www.youtube.com/watch?v=OSPr6G6Ka-U&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=23">▶ watch</a></p>
+<p><strong>Theory:</strong> Same idea as #22, but when values are continuous (any real number) you can't add up separate cases — you <em>integrate</em> across the probability distribution instead. Conceptually identical: probability-weighted average, just using calculus to handle infinitely many possible values.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> #২২-এর মতোই ধারণা, তবে মান যখন continuous (যেকোনো বাস্তব সংখ্যা) তখন আলাদা আলাদা ক্ষেত্র যোগ করা যায় না — বরং probability distribution জুড়ে <em>integrate</em> করা হয়। ধারণাগতভাবে একই: সম্ভাবনা দিয়ে ওজন করা গড়, শুধু অসীম সম্ভাব্য মান সামলাতে calculus ব্যবহার।</p>
+<p class="terms"><strong>Key terms:</strong> <em>continuous</em> = অবিচ্ছিন্ন · <em>integrate</em> = সমাকলন (যোগফলের calculus রূপ)।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>24. The Binomial Distribution and Test</h3>
+<p class="meta">⏱ 15:47 · <a class="watch" href="https://www.youtube.com/watch?v=J8jNoF-K8E8&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=24">▶ watch</a></p>
+<p><strong>Theory:</strong> The <strong>binomial distribution</strong> models the number of "successes" in a fixed number of yes/no trials (e.g. how many of 20 students passed). Two parameters: number of trials and probability of success each time. The <strong>binomial test</strong> uses it to check whether an observed success count is surprising under a claimed probability.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Binomial distribution</strong> নির্দিষ্ট সংখ্যক হ্যাঁ/না চেষ্টায় "সফলতা" কতবার হলো তা মডেল করে (যেমন ২০ জনের মধ্যে কতজন পাস করল)। দুইটা parameter: চেষ্টার সংখ্যা আর প্রতিবার সফল হওয়ার সম্ভাবনা। <strong>Binomial test</strong> এটা দিয়ে যাচাই করে — দাবি-করা সম্ভাবনার আওতায় পাওয়া সফলতার সংখ্যাটা অবাক করা কিনা।</p>
+<p class="terms"><strong>Key terms:</strong> <em>binomial</em> = দুই-ফলের (সফল/ব্যর্থ) · <em>trial</em> = চেষ্টা · <em>success probability</em> = সফলতার সম্ভাবনা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 3 done-when:</strong> you can say, in Bangla, the difference between covariance and correlation, and give one real example of Bayes updating a belief. Next: <code>04 - Sampling, Standard Error &amp; Bootstrapping.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

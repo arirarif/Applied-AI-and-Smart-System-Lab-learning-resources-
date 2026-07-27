@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 — Project: One Dataset, ALL Algorithms — Model Comparison</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:880px;padding:34px 20px 70px;
+    background-color:#0a1210;
+    background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);
+    background-repeat:no-repeat;background-attachment:fixed;
+    color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+  h1{font-size:1.65rem;line-height:1.35;margin:0 0 8px}
+  .chip{display:inline-block;background:#ff8fab;color:#08110d;font-size:.72rem;font-weight:700;
+    letter-spacing:.6px;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+  .crumb{color:#8fb4a6;font-size:.9rem;margin:0 0 18px}
+  a{color:#ff8fab;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .muted{color:#8fb4a6}
+  .bn{color:#7ee787}
+  section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;
+    border-left:5px solid #ff8fab;border-radius:14px;padding:18px 22px;margin:14px 0}
+  section.card.gold{border-left-color:#ffd166}
+  h2{margin:0 0 10px;font-size:1.18rem;color:#ff8fab}
+  section.card.gold h2{color:#ffd166}
+  blockquote{margin:12px 0;padding:10px 14px;background:#0c1a15;border-left:3px solid #7ee787;
+    border-radius:0 8px 8px 0;color:#7ee787}
+  blockquote code{color:#eafbf3}
+  code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;border-radius:6px;padding:2px 6px;font-size:.92em}
+  pre{background:#0c1a15;border:1px solid #1e3a30;border-radius:6px;padding:12px;overflow-x:auto;line-height:1.55}
+  pre code{background:none;padding:0}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+  th{background:rgba(255,143,171,.12)}
+  th,td{border:1px solid #1e3a30;padding:8px 10px;text-align:left}
+  ul.checks{list-style:none;padding-left:4px;margin:10px 0}
+  ul.checks li{margin:7px 0}
+  ul.checks li::before{content:"☐  ";color:#ff8fab;font-weight:700}
+  ul,ol{padding-left:24px}
+  li{margin:6px 0}
+  ol.steps > li{margin:14px 0}
+  hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+  strong{color:#ffffff}
+  footer{margin-top:36px;text-align:center;color:#8fb4a6;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>05 — Project: One Dataset, ALL Algorithms — Model Comparison <span class="chip">🏗️ PROJECT</span></h1>
+  <nav class="crumb"><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></nav>
+  <p>The goal isn't finding the "best" algorithm in the abstract — it's building the habit of comparing several honestly on the SAME data, which is exactly what a methodology section needs to justify a model choice.</p>
+  <p class="bn">🇧🇩 <strong>এক কথায়:</strong> "সেরা" অ্যালগরিদম খোঁজা নয় — একই ডেটায় কয়েকটা অ্যালগরিদম সৎভাবে তুলনা করার অভ্যাস তৈরি করা।</p>
+</header>
+
+<hr>
+
+<section class="card">
+  <h2>What to do</h2>
+  <ol class="steps">
+    <li><strong>Pick ONE dataset</strong> with both a numeric target (for regression) and enough features for classification — a house-price dataset (Kaggle) works well, or reuse your cleaned Titanic data from Phase 2 (predicting <code>Survived</code> is a classification target; something like <code>Fare</code> could be a regression target).
+      <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> এমন একটা dataset নাও যেখানে দুই ধরনের প্রশ্নই করা যায় — একটা সংখ্যা predict করার (regression, যেমন Fare বা বাড়ির দাম) আর একটা ক্যাটেগরি predict করার (classification, যেমন Survived হ্যাঁ/না)। Phase 2-তে পরিষ্কার করা Titanic ডেটাই সবচেয়ে সহজ পথ — নতুন ডেটা খুঁজে সময় নষ্ট করো না।</blockquote>
+    </li>
+    <li><strong>Apply every algorithm from Lessons 3-4:</strong>
+      <ul>
+        <li>Linear regression</li>
+        <li>Multiple regression (2+ features)</li>
+        <li>Polynomial regression (degree 2)</li>
+        <li>Logistic regression</li>
+        <li>KNN (try at least 2 different <code>k</code> values)</li>
+        <li>Naive Bayes</li>
+      </ul>
+      <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> লেসন ৩-৪-এ শেখা ৬টা অ্যালগরিদমই একে একে চালাও — কোনোটা বাদ দিও না। ধরো এটা একটা ক্রিকেট ট্রায়াল: সব খেলোয়াড়কে একই মাঠে, একই বলে খেলিয়ে দেখছ কে কেমন করে। KNN-এ অন্তত দুইটা আলাদা k (যেমন 3 আর 7) try করো — নিজের চোখে দেখবে k বদলালে ফল বদলায়।</blockquote>
+    </li>
+    <li><strong>Evaluate each with the RIGHT metrics</strong> — regression models get MAE/MSE/R² (Lesson 3); classification models get accuracy/precision/recall (Lesson 4). Don't compare a regression model's R² to a classifier's accuracy — they're not the same kind of task.
+      <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> ঠিক মাপকাঠি ব্যবহার করো — regression মডেলের জন্য MAE/MSE/R², classification মডেলের জন্য accuracy/precision/recall। খেয়াল করো: R²-এর সাথে accuracy-র তুলনা করা মানে ব্যাটসম্যানের average-এর সাথে বোলারের economy তুলনা করা — দুটো আলাদা কাজের আলাদা মাপ, মেলানো যায় না।</blockquote>
+    </li>
+    <li><strong>Build ONE comparison table</strong> summarizing every model's performance side by side.
+      <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> সব ফলাফল একটা টেবিলে পাশাপাশি সাজাও — এটাই প্রজেক্টের আসল ফসল। গবেষণার পেপারের methodology section-এ ঠিক এভাবেই দেখাতে হয় কেন তুমি একটা মডেল বেছে নিলে — টেবিল ছাড়া দাবি করলে কেউ বিশ্বাস করবে না।</blockquote>
+    </li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Suggested comparison table format</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Type</th><th>Metric 1</th><th>Metric 2</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Linear Regression</td><td>Regression</td><td>R² = ?</td><td>RMSE = ?</td><td></td></tr>
+        <tr><td>Multiple Regression</td><td>Regression</td><td>R² = ?</td><td>RMSE = ?</td><td></td></tr>
+        <tr><td>Polynomial Regression (deg 2)</td><td>Regression</td><td>R² = ?</td><td>RMSE = ?</td><td>overfitting check: train vs test R²</td></tr>
+        <tr><td>Logistic Regression</td><td>Classification</td><td>Accuracy = ?</td><td>Precision/Recall = ?</td><td></td></tr>
+        <tr><td>KNN (k=3)</td><td>Classification</td><td>Accuracy = ?</td><td>Precision/Recall = ?</td><td></td></tr>
+        <tr><td>KNN (k=7)</td><td>Classification</td><td>Accuracy = ?</td><td>Precision/Recall = ?</td><td>compare to k=3</td></tr>
+        <tr><td>Naive Bayes</td><td>Classification</td><td>Accuracy = ?</td><td>Precision/Recall = ?</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> টেবিলটা এভাবেই সাজাও — প্রতিটা সারিতে একটা মডেল, তার ধরন, আর ঠিক metric-গুলো। "?" গুলোর জায়গায় তোমার আসল সংখ্যা বসবে। Notes কলামটা ফাঁকা রেখো না — সেখানেই লিখবে কোন মডেলে কী লক্ষ্য করলে (যেমন polynomial-এ train vs test R²-এর ফারাক)।</blockquote>
+</section>
+
+<section class="card">
+  <h2>Minimal code skeleton</h2>
+<pre><code>from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import mean_squared_error, r2_score, accuracy_score, precision_score, recall_score
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+# fit each model on X_train/y_train, predict on X_test, score against y_test
+# ALWAYS evaluate on the test set, never the training set — that's the honest comparison</code></pre>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> <code>train_test_split</code> ডেটাকে দুই ভাগ করে — ৮০% দিয়ে মডেল শেখে (train), ২০% লুকিয়ে রাখা হয় পরীক্ষার জন্য (test)। ধরো SSC-র প্রশ্ন আগেই পেয়ে গেলে ভালো নম্বর পাওয়া কোনো কৃতিত্ব না — মডেলকেও তাই অদেখা test ডেটায় পরীক্ষা দিতে হবে। আর <code>random_state=42</code> দিলে সব মডেল একই ভাগাভাগি পায় — তুলনাটা তখনই ন্যায্য হয়।</blockquote>
+</section>
+
+<section class="card gold">
+  <h2>✅ Done-when</h2>
+  <ul class="checks">
+    <li>All 6+ model variants trained on the SAME train/test split (fair comparison)</li>
+    <li>Comparison table filled in with real numbers, not placeholders</li>
+    <li>One sentence per model explaining WHY it performed the way it did (not just the number)</li>
+    <li>Polynomial regression checked for overfitting (train R² vs test R² — a big gap = overfitting)</li>
+    <li>Pushed to GitHub with the table in the README</li>
+  </ul>
+  <p class="bn">🇧🇩 <strong>সহজে:</strong> সবগুলো মডেল একই train/test split-এ ট্রেইন হবে, একটা টেবিলে তুলনা হবে, আর প্রতিটার ফলাফল কেন এমন হলো তা এক লাইনে ব্যাখ্যা করবেন — শুধু সংখ্যা নয়।</p>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> এই checklist-টাই তোমার পাশ-ফেল নির্ধারণ করবে — পাঁচটা ঘরে টিক পড়লে প্রজেক্ট শেষ। সবচেয়ে জরুরি অংশটা হলো "কেন" লেখা: শুধু "KNN accuracy 0.78" লিখলে হবে না, লিখতে হবে কেন এমন হলো (যেমন — ডেটা কম বলে, বা feature গুলো দুর্বল বলে)। মনে রাখো, সংখ্যা যে কেউ ছাপাতে পারে — ব্যাখ্যা করতে পারাটাই তোমাকে গবেষক বানায়।</blockquote>
+</section>
+
+<footer>
+  <a href="index.html">← Back to Phase Hub</a>
+</footer>
+
+</body>
+</html>

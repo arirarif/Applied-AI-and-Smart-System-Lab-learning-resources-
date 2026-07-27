@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 AI/ML Course Outline (Image → Text)</title>
+<style>
+:root{--accent:#8fb4a6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#0a1210;background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);background-repeat:no-repeat;color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7;padding:28px 18px 70px}
+main{max-width:900px;margin:0 auto}
+.crumb{font-size:.92em;color:#8fb4a6;margin-bottom:18px}
+.crumb a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+h1{font-size:1.65em;line-height:1.35;margin:.2em 0 .35em}
+.chip{display:inline-block;background:var(--accent);color:#0a1210;font-size:.5em;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+.meta{color:#8fb4a6;margin:4px 0}
+section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;margin:14px 0}
+h2{margin:.1em 0 .5em;font-size:1.28em;line-height:1.4}
+h3{margin:1em 0 .4em;font-size:1.08em;color:var(--accent)}
+.bn,.bn *{color:#7ee787}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid #7ee787;background:rgba(126,231,135,.06);border-radius:8px}
+blockquote p{margin:0}
+a.ext{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;padding:2px 7px;border-radius:6px;font-size:.92em;border:1px solid #1e3a30}
+ul{padding-left:1.5em;margin:.5em 0}
+li{margin:4px 0}
+hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid #1e3a30;color:#8fb4a6;font-size:.92em}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb"><a href="index.html">← Master Index</a> · <a href="HUB - All Content.html">🧭 Hub</a></nav>
+
+<h1>🐍 AI/ML DEEP LEARNING — Course Outline (Image → Text)<span class="chip">SOURCE OUTLINE</span></h1>
+<p class="meta"><strong>Source:</strong> transcribed 14 July 2026 from the official "What you'll learn" page of a commercial AI/ML course (source screenshots removed for public release)<br>
+<strong>Structure:</strong> Bonus (prep) → Month 1 → Month 2 → Month 3 → Month 4 → Month 5 → Months 6–10 (two tracks)</p>
+
+<hr>
+
+<section class="card">
+<h2>🎁 BONUS — Prep Modules</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এটা হলো warm-up পর্ব — মূল course শুরুর আগে Math আর Python-এর basic জিনিসগুলো। ধরো খেলার আগে stretching — না করলে পরে ব্যথা পাবে! Vector, matrix, derivative, gradient descent — এই term-গুলো পরে বারবার আসবে, তাই এখানে হালকাভাবে পরিচয় করিয়ে দেওয়া হয়। মনে রাখো, এখানে expert হতে হবে না — চিনে রাখলেই চলবে।</p></blockquote>
+
+<h3>📐 Mathematics For Machine Learning</h3>
+<ul>
+<li>✅ Linear Equations &amp; Linear Systems</li>
+<li>✅ Scalars &amp; Vectors</li>
+<li>✅ Matrices, Matrix Multiplication</li>
+<li>✅ Derivatives, Derivative of Different Linear Functions</li>
+<li>✅ Derivative of complex functions</li>
+<li>✅ Gradient Descent</li>
+<li>✅ Probability Fundamentals</li>
+<li>✅ Random Variables &amp; Distributions</li>
+<li>✅ Discrete and Continuous Distribution</li>
+<li>✅ Probability Normal Distribution</li>
+</ul>
+
+<h3>🐍 Introduction to Python &amp; Machine Learning</h3>
+<ul>
+<li>✅ Python Variables &amp; Data Type</li>
+<li>✅ Operators in Python</li>
+<li>✅ Operators Precedence &amp; Associativity</li>
+<li>✅ For loop, While loop, Conditionals in loop and break, Continue Statements</li>
+<li>✅ String Basics, indexing, and slicing, Methods</li>
+<li>✅ Splitting, Joining, and Formatting Strings</li>
+<li>✅ List Basics &amp; List Methods</li>
+<li>✅ Lists as Stack &amp; Queue</li>
+<li>✅ List Comprehensions with number &amp; string</li>
+<li>✅ Tuples &amp; Set in Python</li>
+<li>✅ Dictionary Methods, Comprehensions in Python</li>
+<li>✅ Introduction to Machine learning, How a machine learning model works</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📅 MONTH 1</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> প্রথম মাসে দুটো কাজ — ঠিকমতো Python শেখা (functions, OOP, file handling) আর data নিয়ে কাজ করার tools। ধরো NumPy হলো তোমার super-fast calculator, Pandas হলো code দিয়ে চালানো Excel, আর Matplotlib হলো data-র ছবি আঁকার কলম। ML-এর ৮০% কাজই আসলে data ঘষামাজা — তাই এই মাসটা skip করা যাবে না।</p></blockquote>
+
+<h3>🤖 AI Programming With Python</h3>
+<ul>
+<li>✅ Variables, Conditional Statements, Loops, Lists, and Dictionaries overview</li>
+<li>✅ Functions &amp; Functional Programming</li>
+<li>✅ Iterators &amp; Generators, Lambda Function, Map, Filter, Reduce Function</li>
+<li>✅ File Handling, Reading &amp; Writing Files, File Cursor</li>
+<li>✅ Practice Problems Based on File Handling</li>
+<li>✅ Exceptions, Try Expect, Else and Finally</li>
+<li>✅ Introduction to OOP, Class &amp; Objects</li>
+<li>✅ Class and Object Theory</li>
+<li>✅ Class and Object Implementation</li>
+<li>✅ Inheritance, Polymorphism</li>
+<li>✅ Encapsulations, Abstraction</li>
+<li>✅ 🏗️ <strong>Project: Movie Script Generator</strong></li>
+</ul>
+
+<h3>📊 Data Processing &amp; Visualization (ML Tool Box)</h3>
+<ul>
+<li>✅ NumPy fundamentals, ndarray, attributes &amp; data types</li>
+<li>✅ Array creation (existing data, scratch, range, random values)</li>
+<li>✅ Indexing, slicing, copying &amp; advanced iteration</li>
+<li>✅ Array manipulation, reshaping &amp; transformations</li>
+<li>✅ Arithmetic, mathematical &amp; logical operations</li>
+<li>✅ Broadcasting, sorting, searching &amp; counting</li>
+<li>✅ Statistical analysis &amp; linear algebra basics</li>
+<li>✅ Pandas Series, DataFrame &amp; file handling (CSV/Excel etc.)</li>
+<li>✅ Data access with indexing, loc/iloc &amp; filtering</li>
+<li>✅ Modifying data (add/drop rows &amp; columns, assign values)</li>
+<li>✅ Handling duplicates, missing data &amp; DateTime operations</li>
+<li>✅ Apply functions, aggregation &amp; GroupBy analysis</li>
+<li>✅ Matplotlib line, scatter, histogram, bar &amp; pie plots</li>
+<li>✅ 🏗️ <strong>Project: Build a Machine Learning Model From Scratch</strong></li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📅 MONTH 2</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এবার আসল Machine Learning শুরু! প্রথমে statistics (mean, median, correlation) — কারণ data-কে না বুঝলে model বানিয়ে লাভ নেই। তারপর প্রথম model-গুলো: regression মানে সংখ্যা আন্দাজ করা, classification মানে জিনিস চেনা। ধরো বাড়ির size দেখে দাম আন্দাজ করা — এটাই linear regression; আর email দেখে "spam কি spam না" বলা — এটাই classification!</p></blockquote>
+
+<h3>📈 Machine Learning for Beginners</h3>
+<ul>
+<li>✅ Descriptive statistics fundamentals</li>
+<li>✅ Data types, population vs sample concepts</li>
+<li>✅ Mean, median, mode, variance &amp; standard deviation</li>
+<li>✅ Data distribution analysis (percentiles, histogram, boxplot)</li>
+<li>✅ Feature relationship analysis (scatter, covariance, correlation)</li>
+<li>✅ Exploratory Data Analysis (EDA) &amp; data cleaning</li>
+<li>✅ Feature engineering &amp; ML-ready preprocessing</li>
+<li>✅ Linear regression modeling &amp; evaluation metrics</li>
+<li>✅ Multiple &amp; polynomial regression techniques</li>
+<li>✅ End-to-end regression project &amp; deployment</li>
+<li>✅ Logistic regression classification</li>
+<li>✅ K-Nearest Neighbour (distance-based learning)</li>
+<li>✅ Naive Bayes probabilistic classification</li>
+<li>✅ 🏗️ <strong>Projects: Implement all machine learning algorithm in projects</strong></li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📅 MONTH 3</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই মাসে আরও শক্তিশালী model। Decision Tree হলো প্রশ্ন-উত্তরের খেলা ("বয়স ৩০-এর বেশি? হ্যাঁ হলে ডানে যাও"), আর Random Forest মানে অনেকগুলো tree মিলে ভোট দেওয়া — একজন ডাক্তারের বদলে দশজনের board রায় দিলে যেমন ভুল কম হয়। Clustering মানে label ছাড়াই data নিজে নিজে দলে ভাগ হওয়া। শেষে তিনটা real project — এগুলোই তোমার portfolio-র প্রথম প্রমাণ।</p></blockquote>
+
+<h3>🌲 Advanced Machine Learning</h3>
+<ul>
+<li>✅ Decision Tree classification</li>
+<li>✅ Rule-based learning intuition</li>
+<li>✅ Entropy &amp; information gain concepts</li>
+<li>✅ Model training &amp; accuracy Evaluation</li>
+<li>✅ Overfitting control (tree depth tuning)</li>
+<li>✅ Random Forest ensemble learning</li>
+<li>✅ Decision Tree vs Random Forest comparison</li>
+<li>✅ Support Vector Machine (SVM) fundamentals</li>
+<li>✅ Margin, hyperplane &amp; kernel intuition</li>
+<li>✅ Supervised model performance comparison</li>
+<li>✅ K-Means clustering</li>
+<li>✅ Hierarchical clustering</li>
+<li>✅ DBSCAN density-based clustering</li>
+<li>✅ Cluster validation &amp; visualization techniques</li>
+<li>✅ 🏗️ <strong>Projects: Student Performance Indicator, Credit Card Fraud Detection, Phishing Classifier</strong></li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📅 MONTH 4</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এবার Deep Learning — মানে neural network, মানুষের brain-এর neuron থেকে idea নেওয়া। Perceptron হলো একটা neuron, অনেকগুলো স্তরে স্তরে সাজালে MLP। Backpropagation হলো ভুল থেকে শেখার কৌশল — model ভুল করলে পেছনে ফিরে হিসাব করা "কার কতটা দোষ", তারপর সেটুকু ঠিক করা। PyTorch হলো এই network বানানোর tool। ভয়ের কিছু নেই — Month 1–3 ঠিকমতো করলে এটা natural next step।</p></blockquote>
+
+<h3>🧠 Deep Learning</h3>
+<ul>
+<li>✅ Deep learning fundamentals &amp; real-world applications</li>
+<li>✅ Machine Learning vs Deep Learning comparison</li>
+<li>✅ Neural network types overview</li>
+<li>✅ Perceptron concept, training &amp; loss functions</li>
+<li>✅ Limitations of linear models</li>
+<li>✅ Multi-Layer Perceptron (MLP) architecture &amp; forward propagation</li>
+<li>✅ ANN-based classification &amp; regression projects</li>
+<li>✅ Backpropagation concept, intuition &amp; mathematics</li>
+<li>✅ PyTorch tensors, autograd &amp; computational graph</li>
+<li>✅ Training pipeline &amp; building neural networks in PyTorch</li>
+<li>✅ Optimization techniques (Momentum, AdaGrad, RMSProp, Adam)</li>
+<li>✅ Training challenges (vanishing/exploding gradients, scaling, early stopping)</li>
+<li>✅ Regularization methods (L1/L2, weight decay, dropout)</li>
+<li>✅ Normalization &amp; stability techniques (weight initialization, batch normalization)</li>
+<li>✅ 🏗️ <strong>Projects: Handwritten Digit Recognition (MNIST), Customer Churn Prediction, House Price Prediction</strong></li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📅 MONTH 5</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এখানে specialized network। CNN ছবির জন্য — ছবির ভেতরের ছোট ছোট pattern (ধার, কোণা, আকৃতি) খুঁজে বের করে। RNN আর LSTM sequence-এর জন্য — যেখানে আগের কথা মনে রেখে পরেরটা বুঝতে হয়, যেমন বাক্য পড়া। আর Transformer হলো আজকের ChatGPT-দের ভিত্তি — attention দিয়ে বের করে বাক্যের কোন শব্দ কোন শব্দের সাথে জড়িত। খেয়াল করো — project-এ Bangla BERT আছে, মানে বাংলা ভাষার AI নিয়েও হাতে-কলমে কাজ হবে!</p></blockquote>
+
+<h3>🖼️ CNN &amp; RNN</h3>
+<ul>
+<li>✅ Activation Function: Sigmoid, tanh Relu, Leaky Relu, ELU, SELU</li>
+<li>✅ Hyperparameter Tuning</li>
+<li>✅ Data Handling in PyTorch</li>
+<li>✅ CNN Foundation</li>
+<li>✅ CNN Architectures &amp; Math</li>
+<li>✅ CNN in Pytorch</li>
+<li>✅ Data Augmentation, Pre-trained CNN Models</li>
+<li>✅ Introduction to RNN</li>
+<li>✅ Forward Propagation, Types of RNN</li>
+<li>✅ Advanced RNN, Bidirectional RNN</li>
+<li>✅ LSTM, LSTM Architecture, GRU</li>
+<li>✅ Transformers &amp; Modern Deep Learning</li>
+<li>✅ Sef attention, Scaled Dot-Product Attention <em>(sic — self-attention)</em></li>
+<li>✅ Transformer Encoder, Transformer Decoder, Transformer inference</li>
+<li>✅ 🏗️ <strong>Projects: Hate Speech Detection using BERT/Bangla BERT/MBERT, Skin Lesion Classification, Sentiment Analysis of Tweets, Text Generation</strong></li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📅 MONTHS 6–10</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> শেষ ধাপে দুটো রাস্তা — Track 01 (hands-on project) আর Track 02 (research/thesis)। একটা তোমাকে job-ready বানায়, আরেকটা researcher বানায়। ধরো একই গন্তব্যের দুটো bus — কোনটায় উঠবে সেটা তোমার লক্ষ্যের উপর; চাইলে দুটোই ঘুরে দেখতে পারো।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>🛤️ Track 01: Project Track</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই track-এ আজকের সবচেয়ে গরম জিনিসগুলো — NLP মানে computer-কে মানুষের ভাষা বোঝানো, LLM মানে ChatGPT-র মতো বিশাল language model, আর Generative AI মানে নতুন কিছু বানাতে পারা AI। RAG-ও শিখবে — মানে নিজের document পড়িয়ে model-কে দিয়ে উত্তর করানো। ধরো তোমার সব PDF পড়ে ফেলা একটা assistant — সেটাই এখানকার শেষ গন্তব্য।</p></blockquote>
+
+<h3>💬 Natural Language Processing</h3>
+<ul>
+<li>✅ NLP roadmap, use cases &amp; core terminologies</li>
+<li>✅ NLP pipeline overview</li>
+<li>✅ Tokenization concepts &amp; practicals</li>
+<li>✅ Text preprocessing (stemming, lemmatization, stopword removal)</li>
+<li>✅ POS tagging &amp; Named Entity Recognition (NER)</li>
+<li>✅ Text vectorization basics</li>
+<li>✅ One-Hot Encoding</li>
+<li>✅ Bag of Words (BOW) &amp; N-grams</li>
+<li>✅ TF-IDF representation</li>
+<li>✅ Word Embeddings &amp; Word2Vec (CBOW, Skip-Gram)</li>
+<li>✅ Word2Vec implementation (Gensim)</li>
+<li>✅ 🏗️ <strong>NLP projects: spam detection, sentiment analysis &amp; text generation</strong></li>
+</ul>
+
+<h3>🧩 Large Language Model</h3>
+<ul>
+<li>✅ Evolution from NLP → Deep Learning → LLMs</li>
+<li>✅ LLM roadmap &amp; real-world use cases</li>
+<li>✅ NLP data processing &amp; sequence data</li>
+<li>✅ RNN fundamentals</li>
+<li>✅ LSTM, GRU &amp; Bidirectional RNN</li>
+<li>✅ Seq2Seq (Encoder–Decoder) architecture</li>
+<li>✅ Attention mechanism</li>
+<li>✅ Introduction to Transformers</li>
+<li>✅ Self-attention &amp; multi-head attention</li>
+<li>✅ Positional encoding &amp; layer normalization</li>
+<li>✅ Transformer encoder–decoder architecture</li>
+<li>✅ Transformer language models &amp; text generation</li>
+<li>✅ NLP/LLM applications &amp; deployment</li>
+</ul>
+
+<h3>✨ Generative AI</h3>
+<ul>
+<li>✅ Generative AI ecosystem, model types &amp; industry use cases</li>
+<li>✅ Generative AI career roadmap</li>
+<li>✅ LLM fundamentals: tokens, embeddings &amp; transformers</li>
+<li>✅ LLM workflows: prompting, fine-tuning &amp; limitations</li>
+<li>✅ Google Gemini models &amp; API usage with Python</li>
+<li>✅ Building GenAI apps: text generation, chatbots &amp; vision tasks</li>
+<li>✅ LangChain fundamentals &amp; architecture</li>
+<li>✅ Prompts, chains, runnables &amp; output parsing in LangChain</li>
+<li>✅ Documents, embeddings, vector stores &amp; retrievers</li>
+<li>✅ Retrieval Augmented Generation (RAG) pipelines</li>
+<li>✅ AI apps with LangChain: PDF chat, document QA &amp; data integration</li>
+<li>✅ Tools, agents &amp; autonomous AI workflows</li>
+<li>✅ Local LLMs with Ollama &amp; offline AI apps</li>
+<li>✅ End-to-end GenAI projects</li>
+<li>✅ Deployment with Streamlit/Gradio &amp; scaling LLM apps</li>
+<li>✅ Advanced GenAI: prompt engineering, fine-tuning, agents, vector DBs &amp; LLMOps</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🛤️ Track 02: Thesis Track</h2>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই track coding নয় — research শেখায়: কীভাবে topic খুঁজতে হয়, literature review করতে হয়, ঠিকভাবে experiment design করে paper লিখতে হয়। ধরো তুমি শুধু রান্না শিখছ না — নতুন রেসিপি আবিষ্কার করে সেটা লিখে দুনিয়াকে জানাতে শিখছ। Master's বা PhD-র স্বপ্ন থাকলে এই অংশটা সোনার খনি।</p></blockquote>
+
+<h3>Part I: Topic Formulation and Scholarly Grounding</h3>
+<ul>
+<li>✅ Research vs project vs replication &amp; types of research contributions</li>
+<li>✅ Research ethics &amp; academic integrity fundamentals</li>
+<li>✅ Topic identification from real-world problems &amp; research gaps</li>
+<li>✅ Defining scope based on time, resources &amp; skills</li>
+<li>✅ Problem statement: context, research gap &amp; significance</li>
+<li>✅ Formulating strong research questions &amp; objectives</li>
+<li>✅ Aligning research questions with measurable outcomes</li>
+<li>✅ Feasibility analysis: data, compute, tools &amp; approvals</li>
+<li>✅ Risk assessment &amp; contingency planning</li>
+<li>✅ Systematic literature review strategy &amp; paper selection</li>
+<li>✅ Literature synthesis &amp; positioning against prior work</li>
+<li>✅ Research design blueprint, methodology &amp; evaluation plan</li>
+</ul>
+
+<h3>Part II: Data Strategy, Method Selection, and Experimental Design</h3>
+<ul>
+<li>✅ Dataset selection criteria: relevance, bias, licensing &amp; documentation</li>
+<li>✅ Dataset tracking: source, size, features, labels &amp; limitations</li>
+<li>✅ Ethical data use: privacy, consent &amp; legal compliance</li>
+<li>✅ Data collection methods &amp; sampling strategy</li>
+<li>✅ Instrument design (survey/interview) &amp; pilot testing</li>
+<li>✅ Data management: anonymization, storage &amp; access control</li>
+<li>✅ Exploratory Data Analysis (EDA) &amp; data auditing</li>
+<li>✅ Handling missing data, label noise &amp; class imbalance</li>
+<li>✅ Feature checks, leakage detection &amp; data diagnostics</li>
+<li>✅ Defining variables, labels &amp; evaluation metrics</li>
+<li>✅ Baseline models &amp; benchmarking strategy</li>
+<li>✅ Model selection rationale &amp; experimental design</li>
+<li>✅ Reproducibility plan: train/validation/test, hyperparameters &amp; version control</li>
+</ul>
+
+<h3>Part III: Implementation, Optimization, and Evidence-Based Reporting</h3>
+<ul>
+<li>✅ Reproducible research pipeline &amp; repository setup</li>
+<li>✅ Data preprocessing pipelines &amp; environment management</li>
+<li>✅ Experiment tracking &amp; configuration control</li>
+<li>✅ Baseline implementation, benchmarking &amp; sanity checks</li>
+<li>✅ Model implementation, training &amp; optimization strategy</li>
+<li>✅ Monitoring overfitting &amp; generalization</li>
+<li>✅ Error analysis &amp; iterative model improvement</li>
+<li>✅ Ablation studies &amp; robustness evaluation</li>
+<li>✅ Interpretability, fairness &amp; ethical considerations</li>
+<li>✅ Results presentation with tables, figures &amp; metrics</li>
+<li>✅ Discussion, limitations &amp; research implications</li>
+<li>✅ Paper writing, publication preparation &amp; peer-review response</li>
+</ul>
+</section>
+
+<hr>
+
+<p><em>Transcription complete — every item from all 7 screenshots, verbatim. Companion file: <code>01 - Self-Study Roadmap (free resources).md</code> — the same outline turned into a free self-study pipeline.</em></p>
+
+<footer><a href="index.html">← Master Index</a> · <a href="HUB - All Content.html">🧭 Hub</a></footer>
+</main>
+</body>
+</html>

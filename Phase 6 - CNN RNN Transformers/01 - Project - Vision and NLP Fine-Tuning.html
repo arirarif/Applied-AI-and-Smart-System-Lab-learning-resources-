@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 — Project: One Vision + One NLP Model, Fine-Tuned</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:880px;padding:34px 20px 70px;
+    background-color:#0a1210;
+    background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);
+    background-repeat:no-repeat;background-attachment:fixed;
+    color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+  h1{font-size:1.65rem;line-height:1.35;margin:0 0 8px}
+  .chip{display:inline-block;background:#6ee7f0;color:#08110d;font-size:.72rem;font-weight:700;
+    letter-spacing:.6px;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+  .crumb{color:#8fb4a6;font-size:.9rem;margin:0 0 18px}
+  a{color:#6ee7f0;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .muted{color:#8fb4a6}
+  .bn{color:#7ee787}
+  section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;
+    border-left:5px solid #6ee7f0;border-radius:14px;padding:18px 22px;margin:14px 0}
+  section.card.gold{border-left-color:#ffd166}
+  h2{margin:0 0 10px;font-size:1.18rem;color:#6ee7f0}
+  section.card.gold h2{color:#ffd166}
+  h3{font-size:1.05rem;margin:18px 0 8px;color:#eafbf3}
+  blockquote{margin:12px 0;padding:10px 14px;background:#0c1a15;border-left:3px solid #7ee787;
+    border-radius:0 8px 8px 0;color:#7ee787}
+  blockquote code{color:#eafbf3}
+  code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;border-radius:6px;padding:2px 6px;font-size:.92em}
+  pre{background:#0c1a15;border:1px solid #1e3a30;border-radius:6px;padding:12px;overflow-x:auto;line-height:1.55}
+  pre code{background:none;padding:0}
+  .donewhen{border-left:3px solid #ffd166;background:rgba(255,209,102,.06);padding:10px 14px;
+    border-radius:0 8px 8px 0;margin:14px 0}
+  ul.checks{list-style:none;padding-left:4px;margin:10px 0}
+  ul.checks li{margin:7px 0}
+  ul.checks li::before{content:"☐  ";color:#6ee7f0;font-weight:700}
+  ul,ol{padding-left:24px}
+  li{margin:6px 0}
+  hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+  strong{color:#ffffff}
+  footer{margin-top:36px;text-align:center;color:#8fb4a6;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>01 — Project: One Vision + One NLP Model, Fine-Tuned <span class="chip">🏗️ PROJECT</span></h1>
+  <nav class="crumb"><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></nav>
+  <p>The outline lists four candidate projects — Skin Lesion Classification, Tweet Sentiment, Text Generation, Hate Speech with Bangla BERT 🇧🇩. <strong>The requirement is ONE vision project + ONE NLP project, both using fine-tuning</strong> (adapting a pre-trained model, not training from scratch) — that's the realistic industry/research skill, per the DL folder's Lessons 05 and 07.</p>
+  <p class="bn">🇧🇩 <strong>এক কথায়:</strong> চারটার মধ্যে অন্তত একটা ছবির (vision) আর একটা ভাষার (NLP) প্রজেক্ট — দুটোই fine-tuning দিয়ে, শূন্য থেকে ট্রেইন করে নয়।</p>
+</header>
+
+<hr>
+
+<section class="card">
+  <h2>Vision track — pick one</h2>
+
+  <h3>Option A: Skin Lesion Classification (recommended)</h3>
+  <ul>
+    <li><strong>Data:</strong> Kaggle "HAM10000" — 10,000 dermatoscope images across 7 lesion categories</li>
+    <li><strong>Approach:</strong> transfer learning (DL folder Lesson 05): load a pre-trained <strong>ResNet18</strong> via <code>torchvision.models</code>, replace the final layer with a 7-class output, fine-tune on HAM10000 with data augmentation (flips/rotations — skin lesions have no "correct" orientation, making augmentation especially safe here)</li>
+    <li><strong>Reality check to include:</strong> class imbalance is severe (most images are benign nevi) — report per-class recall, not just overall accuracy; a model that misses melanoma while acing the majority class is worse than useless, and saying so in the README shows real understanding</li>
+  </ul>
+  <p class="donewhen">✅ <strong>Done-when:</strong> fine-tuned model evaluated with per-class metrics + a confusion matrix, on GitHub.</p>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> Fine-tuning মানে — কেউ আগেই লাখ লাখ ছবিতে ট্রেইন করা ResNet18 বানিয়ে রেখেছে, তুমি শুধু শেষ লেয়ারটা বদলে ৭-ক্লাস output বসিয়ে নিজের স্কিন ডেটায় অল্প ট্রেইন করবে — অভিজ্ঞ রাঁধুনিকে নতুন একটা রেসিপি শেখানোর মতো, শূন্য থেকে রান্না শেখানো নয়। আর খেয়াল করো: বেশিরভাগ ছবি benign, তাই per-class recall দেখো — melanoma মিস করা মডেল overall accuracy ভালো দেখালেও আসলে বিপজ্জনক, আর সেটা README-তে লিখলেই বোঝা যায় তুমি সত্যি বুঝেছ।</blockquote>
+</section>
+
+<section class="card">
+  <h2>NLP track — pick one</h2>
+
+  <h3>Option B: Hate Speech Detection with Bangla BERT 🇧🇩 (recommended — it's YOUR language)</h3>
+  <ul>
+    <li><strong>Model:</strong> <code>sagorsarker/bangla-bert-base</code> on Hugging Face — a Bangladeshi model, for a Bangladeshi researcher</li>
+    <li><strong>Data:</strong> search Hugging Face Datasets or Kaggle for "Bengali hate speech" (public datasets exist)</li>
+    <li><strong>Approach:</strong> Hugging Face course ch. 1–3 pattern — <code>AutoTokenizer</code> + <code>AutoModelForSequenceClassification</code>, fine-tune with the <code>Trainer</code> API on the labeled dataset</li>
+    <li><strong>Why this one:</strong> a fine-tuned Bangla-language model is a genuinely distinctive portfolio piece — very few applicants to Canadian Master's programs will have one, and it connects to real harm-reduction work in your own language community</li>
+  </ul>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> এটা সবচেয়ে দারুণ অপশন, কারণ এটা তোমার নিজের ভাষা! Bangla BERT already বাংলা "বোঝে" — তুমি Hugging Face-এর AutoTokenizer + Trainer API দিয়ে ওকে শুধু hate speech চেনা শেখাবে। এমন প্রজেক্ট portfolio-তে খুব কম মানুষের থাকে — এটাই তোমাকে ভিড়ের মধ্যে আলাদা করে চেনাবে।</blockquote>
+
+  <h3>Option C: Tweet Sentiment Analysis (simpler fallback)</h3>
+  <ul>
+    <li>Standard English sentiment fine-tune on any Kaggle tweet-sentiment dataset with <code>distilbert-base-uncased</code> — smaller, faster, well-documented everywhere. A fine first NLP fine-tune if the Bangla datasets prove hard to work with; you can always come back for Option B.</li>
+  </ul>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> বাংলা ডেটাসেট নিয়ে ঝামেলায় পড়লে এটা সহজ বিকল্প — distilbert ছোট, দ্রুত, আর টিউটোরিয়াল সব জায়গায় পাবে। এটা দিয়ে হাত পাকিয়ে পরে Option B-তে ফিরে যেতে পারো।</blockquote>
+
+  <h3>Option D: Text Generation (stretch, optional)</h3>
+  <ul>
+    <li>Fine-tune a small GPT-2 via Hugging Face on any text corpus you like — fun, but generation quality is hard to evaluate rigorously; treat as a bonus after B or C, not a substitute.</li>
+  </ul>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> টেক্সট generate করা মজার, কিন্তু "কতটা ভালো হলো" সেটা মাপা কঠিন — তাই এটা মূল কাজ (B বা C) শেষ করার পরের বোনাস, বিকল্প নয়।</blockquote>
+
+  <p class="donewhen">✅ <strong>Done-when (NLP track):</strong> fine-tuned model with accuracy/F1 on a held-out test set + 5 example predictions shown (including at least one error), on GitHub.</p>
+</section>
+
+<hr>
+
+<section class="card gold">
+  <h2>📌 Done-when checklist</h2>
+  <ul class="checks">
+    <li>One vision project: fine-tuned, per-class metrics + confusion matrix</li>
+    <li>One NLP project: fine-tuned, accuracy/F1 + example predictions with at least one failure shown</li>
+    <li>Both READMEs state: base model used, what was replaced/frozen, final metrics, one limitation</li>
+    <li>Colab notebooks linked or committed (fine-tuning needs the free GPU — Colab, not your laptop)</li>
+  </ul>
+  <p class="bn">🇧🇩 <strong>সহজে:</strong> প্রতিটা README-তে লিখুন — কোন pre-trained মডেল, কী বদলেছেন, ফলাফল কত, আর একটা সৎ সীমাবদ্ধতা। ট্রেনিং Colab-এর ফ্রি GPU-তে করুন।</p>
+</section>
+
+<footer>
+  <a href="index.html">← Back to Phase Hub</a>
+</footer>
+
+</body>
+</html>

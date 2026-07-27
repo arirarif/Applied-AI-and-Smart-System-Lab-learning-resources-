@@ -3,210 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🐍 AI/ML Deep Learning — Self-Study Pipeline, Free Edition</title>
+<title>🐍 AI/ML Deep Learning — Master Index (সবকিছু এক পাতায়)</title>
 <style>
-  :root{--bg:#0a1210;--card:#12201c;--card2:#16291f;--text:#eafbf3;--muted:#8fb4a6;
-    --p0:#ffd166;--p1:#4dd6a9;--p2:#59c2ff;--p3:#ff8fab;--p4:#b388ff;--p5:#ffa94d;--p6:#6ee7f0;--p7:#f0abfc;--p8:#a3e635;--gold:#ffd166}
+  :root{--bg:#0a1210;--card:#12201c;--card2:#16291f;--text:#eafbf3;--muted:#8fb4a6;--gold:#ffd166;--ok:#4dd6a9;
+    --p0:#ffd166;--p1:#4dd6a9;--p2:#59c2ff;--p3:#ff8fab;--p4:#b388ff;--p5:#ffa94d;--p6:#6ee7f0;--p7:#f0abfc;--stat:#c9a3ff;--dl:#a3e635;--doc:#8fb4a6}
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;
-    background:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,var(--bg) 60%);color:var(--text);padding-bottom:70px}
-  header{padding:32px 6vw 8px;text-align:center}
+    background:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,var(--bg) 60%);color:var(--text);padding-bottom:80px}
+
+  header{padding:34px 6vw 10px;text-align:center}
   header h1{font-size:clamp(22px,3.6vw,36px)}
-  header .bn{color:var(--p1);font-size:14.5px;margin-top:6px}
-  .banner{max-width:1000px;margin:18px auto 6px;padding:0 5vw}
-  .banner div{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.4);border-radius:14px;padding:14px 20px;text-align:center;font-size:14.5px;line-height:1.7}
-  .banner b{color:var(--gold)}
-  #total{max-width:1000px;margin:14px auto;padding:0 5vw}
-  #total .tbar{height:12px;background:#0c1a15;border-radius:8px;overflow:hidden;border:1px solid #1e3a30}
-  #total .tbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4dd6a9,#ffd166);transition:width .4s;border-radius:8px}
-  #total .tl{text-align:center;color:var(--muted);font-size:12.5px;margin-top:6px}
-  main{max-width:1000px;margin:10px auto;padding:0 5vw}
-  .phase{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a30;border-left:8px solid var(--pc);
-    border-radius:16px;padding:20px 24px;margin-bottom:20px}
-  .phase h2{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .phase h2 .tag{font-size:11px;letter-spacing:1px;border:1px solid var(--pc);color:var(--pc);border-radius:12px;padding:2px 10px}
-  .phase .when{color:var(--muted);font-size:13px;margin:4px 0 10px}
-  .res{margin:8px 0;font-size:13.5px;color:var(--muted);line-height:1.8}
-  .res b{color:var(--pc)}
-  .res a{color:var(--text);text-decoration:none;border-bottom:1px dotted var(--pc)}
-  .res a:hover{color:var(--pc)}
-  .task{display:flex;align-items:flex-start;gap:10px;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:14.5px;line-height:1.55}
-  .task:hover{background:rgba(255,255,255,.05)}
-  .task input{margin-top:4px;accent-color:var(--pc);width:16px;height:16px;flex-shrink:0}
-  .task.done span{opacity:.45;text-decoration:line-through}
-  .proj{background:rgba(255,255,255,.04);border:1px dashed var(--pc);border-radius:10px;padding:10px 14px;margin:10px 0 4px;font-size:14px}
-  .proj::before{content:"🏗️ PROJECT — ";font-weight:800;color:var(--pc)}
-  .bar{height:8px;background:#0c1a15;border-radius:6px;overflow:hidden;margin-top:12px}
-  .bar i{display:block;height:100%;background:var(--pc);width:0%;transition:width .4s;border-radius:6px}
-  .here{display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:11px;border-radius:10px;padding:2px 10px;letter-spacing:1px}
-  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px;padding:0 5vw}
+  header .bn{color:var(--ok);font-size:14.5px;margin-top:8px;line-height:1.7}
+
+  /* what-is box */
+  .what{max-width:980px;margin:18px auto 0;padding:0 5vw}
+  .what .box{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a30;border-radius:16px;padding:18px 24px;font-size:14.5px;line-height:1.85}
+  .what b{color:var(--gold)}
+  .what .bn{color:var(--ok);display:block;margin-top:8px}
+
+  /* sticky quick nav */
+  .quicknav{position:sticky;top:0;z-index:50;background:rgba(10,18,16,.92);backdrop-filter:blur(6px);
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 4vw;border-bottom:1px solid #1e3a30;margin-top:18px}
+  .quicknav a{color:var(--text);text-decoration:none;font-size:12.5px;border:1px solid #1e3a30;border-radius:16px;padding:5px 12px;background:rgba(255,255,255,.03)}
+  .quicknav a:hover{border-color:var(--qc,var(--gold));color:var(--qc,var(--gold))}
+  .quicknav a.big{background:var(--gold);color:#111;font-weight:800;border-color:var(--gold)}
+
+  /* start-here strip */
+  .start{max-width:980px;margin:20px auto 0;padding:0 5vw}
+  .start h2{font-size:17px;color:var(--gold);margin-bottom:10px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .step{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a30;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.7;position:relative}
+  .step .n{position:absolute;top:-11px;left:14px;background:var(--gold);color:#111;font-weight:900;font-size:11px;border-radius:10px;padding:2px 10px}
+  .step b{color:var(--gold)}
+  .step .bn{color:var(--ok);font-size:12.5px;display:block;margin-top:6px}
+  .rhythm{margin-top:12px;background:rgba(255,209,102,.07);border:1px dashed var(--gold);border-radius:14px;padding:12px 18px;font-size:13.5px;line-height:1.8}
+  .rhythm b{color:var(--gold)}
+
+  /* sections */
+  main{max-width:1080px;margin:8px auto;padding:0 4vw}
+  .sec{margin:34px 0}
+  .sec > h2{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--sc);
+    border-bottom:2px solid var(--sc);padding-bottom:8px;margin-bottom:4px}
+  .sec > h2 .hub{font-size:11px;letter-spacing:1px;border:1.5px solid var(--sc);color:var(--sc);border-radius:12px;padding:3px 12px;text-decoration:none;font-weight:700}
+  .sec > h2 .hub:hover{background:rgba(255,255,255,.07)}
+  .sec .about{font-size:13px;color:var(--muted);margin:8px 0 2px;line-height:1.7}
+  .sec .about b{color:var(--sc)}
+  .sec .bnline{font-size:12.5px;color:var(--ok);margin:2px 0 12px}
+
+  /* file rows */
+  .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+  .f{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #1e3a30;border-left:4px solid var(--sc);
+    border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.55}
+  .f .t{font-weight:700;font-size:13.5px}
+  .f .d{color:var(--muted);font-size:12px;margin-top:3px}
+  .f .links{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+  .f .links a{text-decoration:none;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 11px;border:1px solid var(--sc);color:var(--sc)}
+  .f .links a:hover{background:var(--sc);color:#0a1210}
+  .f .links a.mut{border-color:#31504a;color:var(--muted);font-weight:400}
+  .f .links a.mut:hover{background:#31504a;color:var(--text)}
+  .f.hub-card{border-left-color:var(--gold);border-color:rgba(255,209,102,.5)}
+  .f.proj{border-left-color:var(--gold)}
+  .f.warn{opacity:.75;border-left-color:#e5533d}
+  .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+  .badge.proj{background:rgba(255,209,102,.15);color:var(--gold);border:1px solid var(--gold)}
+  .badge.new{background:rgba(163,230,53,.15);color:#a3e635;border:1px solid #a3e635}
+  .badge.warn{background:rgba(229,83,61,.15);color:#ff8f7d;border:1px solid #e5533d}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:30px;padding:0 5vw;line-height:1.9}
+  footer a{color:var(--gold)}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>🐍 AI/ML Deep Learning — Self-Study Pipeline, Free Edition</h1>
-  <div class="bn">🇧🇩 সিট মিস হয়েছে, সিলেবাস না — দুনিয়ার সেরা ফ্রি শিক্ষকদের নিয়ে আজ থেকেই শুরু · টিক ব্রাউজারে সেভ থাকে</div>
-  <div style="color:#4dd6a9;font-size:14px;margin-top:6px">🇧🇩 প্রতিটা phase-এর lesson-এর ভেতরে "সহজ বাংলায়" explanation box আছে — একদম zero থেকে শেখার জন্য বানানো।</div>
+  <h1>🐍 AI/ML Deep Learning — Master Index</h1>
+  <div class="bn">🇧🇩 এই ফোল্ডারের <b>প্রতিটা ফাইল</b> এক পাতায় — কী আছে, কেন আছে, কোনটা কখন পড়বে। হারিয়ে যাওয়ার দিন শেষ। 🧭</div>
 </header>
 
-<div class="banner"><div>🧭 <a href="HUB - All Content.html" style="color:var(--gold);font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold)">OPEN THE CENTRAL HUB → every phase, lesson &amp; project on one page</a><br><b>The rules:</b> everything in Google Colab (free GPU) · a module is done when its PROJECT runs · one phase at a time · 5–7 hrs/week · all code → GitHub. Full details + every link: <b>01 - Self-Study Roadmap (free resources).md</b></div></div>
+<div class="what"><div class="box">
+  <b>What is this folder?</b> My complete self-study path from web developer → AI/ML researcher, built from free world-class resources. It has <b>3 parallel tracks</b>:
+  <b>① The Pipeline</b> (Phases 0–7: Python → Pandas → ML → Deep Learning → LLMs — each phase has written lessons + a project),
+  <b>② Statistics Theory</b> (Stage 1: StatQuest's 62 videos explained in English + Bangla — the "why" under the ML),
+  and <b>③ DL Deep-Dive</b> (a slower reference track for deep learning specifically). Everything is written for a complete beginner, bilingual, and free.
+  <span class="bn">🇧🇩 তিনটা সমান্তরাল লাইন: ① Pipeline (কোডিং হাতে-কলমে, phase-এর পর phase) · ② Statistics (থিওরি — কেন কাজ করে) · ③ DL Deep-Dive (গভীরে, ধীরে)। সব ফ্রি, সব বাংলা ব্যাখ্যাসহ।</span>
+</div></div>
 
-<div id="total"><div class="tbar"><i></i></div><div class="tl"><span id="tpct">0%</span> of the whole pipeline</div></div>
+<nav class="quicknav">
+  <a class="big" href="HUB - All Content.html">🧭 Central Hub (guided path)</a>
+  <a style="--qc:#ffd166" href="00 - Topic Board (progress checklists).html">📋 Topic Board (checklists)</a>
+  <a style="--qc:#ffd166" href="00 - Table of Contents (বই-স্টাইল সূচিপত্র).html">📖 Contents (book-style)</a>
+  <a style="--qc:#4dd6a9" href="#start">🚀 Where to start</a>
+  <a style="--qc:#59c2ff" href="#pipeline">① Pipeline P0–P7</a>
+  <a style="--qc:#c9a3ff" href="#stats">② Statistics</a>
+  <a style="--qc:#a3e635" href="#dl">③ DL Deep-Dive</a>
+  <a style="--qc:#8fb4a6" href="#docs">📄 Plans &amp; Docs</a>
+  <a style="--qc:#8fb4a6" href="../index.html">🗺️ Research Map</a>
+</nav>
+
+<div class="start" id="start">
+  <h2>🚀 Where do I start? (কোথা থেকে শুরু?)</h2>
+  <div class="steps">
+    <div class="step"><span class="n">STEP 1</span><b>Open the Central Hub.</b> It's a guided path — lessons unlock one at a time, your progress saves in the browser. You never wonder "what's next": the 👉 YOU ARE HERE card is next.
+      <span class="bn">🇧🇩 Hub খোলো — একটা শেষ করলে পরেরটা খোলে। "এরপর কী?" ভাবতেই হবে না।</span></div>
+    <div class="step"><span class="n">STEP 2</span><b>Currently: Phase 1 (Python) is the coding start.</b> Your web-dev background = half the time. Each lesson is full slides with 🇧🇩 boxes; finish the phase project → the phase is done.
+      <span class="bn">🇧🇩 কোডিং শুরু Phase 1 থেকে — project চললেই phase শেষ।</span></div>
+    <div class="step"><span class="n">STEP 3</span><b>Read statistics in parallel.</b> Start with "Concepts from Zero" (the visual book), then Stage 1 modules — one module = one sitting. Module 02 (p-values) ⭐ matters most for the CESHK paper.
+      <span class="bn">🇧🇩 পাশাপাশি statistics — আগে Concepts from Zero, তারপর module ধরে ধরে।</span></div>
+  </div>
+  <div class="rhythm">📅 <b>The weekly rhythm (parallel progress):</b> ~5–7 hrs Pipeline coding · 1–2 hrs Phase 0 math drip · 1 Stage-1 statistics module (30–60 min) · DL Deep-Dive only when its phase arrives (P5/P6). <b>One phase at a time — never two.</b>
+  <br>🇧🇩 সপ্তাহে: কোডিং ৫–৭ ঘণ্টা + math অল্প + statistics ১ module। একসাথে দুই phase কখনোই না।</div>
+</div>
 
 <main>
 
-<section class="phase" style="--pc:var(--p0)">
-  <h2>🎁 Phase 0 — Math for ML <span class="tag">parallel drip · never blocks</span></h2>
-  <div class="when">1–2 hrs/week alongside everything · linear algebra → calculus → gradient descent → probability</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 math-কে ভয় নয় — coding-এর পাশে অল্প অল্প করে</div>
-  <div class="res">📖 <a href="Phase 0 - Math for ML/index.html"><b>Browse all 4 lessons →</b></a> (Linear Algebra, Calculus, Gradient Descent, Probability — full written lessons, not just links)</div>
-  <div class="res">🎬 <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab">3Blue1Brown — Essence of Linear Algebra</a> · <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr">Essence of Calculus</a> · 🎬 StatQuest — Gradient Descent · 🎓 <a href="https://www.khanacademy.org/math/statistics-probability">Khan Academy — Statistics &amp; Probability</a></div>
-  <label class="task"><input type="checkbox" data-k="f0-1"><span>Linear algebra series watched (vectors, matrices, multiplication)</span></label>
-  <label class="task"><input type="checkbox" data-k="f0-2"><span>Calculus series watched (derivatives) + StatQuest gradient descent</span></label>
-  <label class="task"><input type="checkbox" data-k="f0-3"><span>Khan Academy probability units (random variables, distributions, normal)</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<!-- ================= BOARDS ================= -->
+<div class="sec" style="--sc:var(--gold)">
+  <h2>🧭 The 3 Boards — different views of the same journey</h2>
+  <div class="about">Three ways to see everything: <b>Hub</b> = guided one-at-a-time path with search · <b>Topic Board</b> = detailed per-topic checklists with progress bars · <b>Master Index</b> = this page, every file.</div>
+  <div class="bnline">🇧🇩 তিনটা বোর্ড, তিন কাজ: Hub = পথ দেখায় · Topic Board = টিক দিয়ে হিসাব রাখো · এই পাতা = সব ফাইলের ঠিকানা।</div>
+  <div class="files">
+    <div class="f hub-card"><div class="t">🧭 Central Hub — All Content (Learning Path)</div><div class="d">Every lesson &amp; project as cards; unlocks sequentially; search box; progress saved in browser. Your daily home base.</div><div class="links"><a href="HUB - All Content.html">Open</a></div></div>
+    <div class="f hub-card"><div class="t">📖 Table of Contents — book-style সূচিপত্র</div><div class="d">Everything as a book: 4 parts, chapters, dotted lines — for when you want to read the whole journey like a contents page.</div><div class="links"><a href="00 - Table of Contents (বই-স্টাইল সূচিপত্র).html">Open</a></div></div>
+    <div class="f hub-card"><div class="t">📋 Topic Board — progress checklists</div><div class="d">Phase-by-phase task checklists (the original board) with per-phase progress bars and the total pipeline %.</div><div class="links"><a href="00 - Topic Board (progress checklists).html">Open</a></div></div>
+    <div class="f hub-card"><div class="t">🎓 9-Stage Resource Board (Research-Level)</div><div class="d">Stanford/MIT courses + paper-reading channels mapped to your stages — every real playlist linked with durations.</div><div class="links"><a href="02 - Research-Level Resources (courses &amp; channels).html">Open board</a><a class="mut" href="02 - Research-Level Resources (courses &amp; channels).md">📄 md</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p1)">
-  <h2>🐍 Phase 1 — Python Foundations <span class="tag">≈ Bonus + Month 1a</span> <span class="here">START HERE</span></h2>
-  <div class="when">Target: Aug 2026 · your web-dev background = half the time</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 Python আগে — বাকি সব এর উপরেই দাঁড়ায়</div>
-  <div class="res">📖 <a href="Phase 1 - Python Foundations/index.html"><b>Browse all 4 lessons + project →</b></a> (Basics, Functions/Generators, Files/Exceptions, OOP — written for a web developer, not from zero)</div>
-  <div class="res">🎓 <a href="https://www.w3schools.com/python/">W3Schools Python</a> (lab-recommended!) · 🎬 <a href="https://cs50.harvard.edu/python/">Harvard CS50P</a> (free, with problem sets) · 🎬 Corey Schafer — Python OOP series (YouTube) · 🎬 Hablu Programmer (বাংলা) · 🏋️ HackerRank Python badge</div>
-  <label class="task"><input type="checkbox" data-k="f1-1"><span>Basics: variables, operators, loops, strings, lists, tuples/sets, dicts, comprehensions</span></label>
-  <label class="task"><input type="checkbox" data-k="f1-2"><span>Functions, lambda/map/filter/reduce, iterators &amp; generators</span></label>
-  <label class="task"><input type="checkbox" data-k="f1-3"><span>File handling + practice problems · exceptions (try/except/else/finally)</span></label>
-  <label class="task"><input type="checkbox" data-k="f1-4"><span>OOP: classes, objects, inheritance, polymorphism, encapsulation, abstraction</span></label>
-  <div class="proj">Movie Script Generator — files + OOP + exceptions in one weekend build</div>
-  <label class="task"><input type="checkbox" data-k="f1-5"><span>🏗️ Project done &amp; pushed to GitHub</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<!-- ================= TRACK 1: PIPELINE ================= -->
+<div class="sec" id="pipeline" style="--sc:var(--p0)">
+  <h2>🎁 Phase 0 — Math for ML <a class="hub" href="Phase 0 - Math for ML/index.html">phase hub →</a></h2>
+  <div class="about"><b>Parallel drip — never blocks.</b> 1–2 hrs/week alongside everything: linear algebra → calculus → gradient descent → probability. All 4 lessons are full written slide decks with worked examples.</div>
+  <div class="bnline">🇧🇩 math-কে ভয় নয় — কোডিংয়ের পাশে অল্প অল্প করে, গল্পের মতো সহজ করে লেখা।</div>
+  <div class="files">
+    <div class="f"><div class="t">📐 01 — Linear Algebra</div><div class="d">Vectors, dot product, matrix multiplication — fully worked</div><div class="links"><a href="Phase 0 - Math for ML/01 - Lesson - Linear Algebra.html">📽 Slides</a><a class="mut" href="Phase 0 - Math for ML/01 - Lesson - Linear Algebra.md">📄 md</a></div></div>
+    <div class="f"><div class="t">📈 02 — Calculus &amp; Derivatives</div><div class="d">Power rule, chain rule, the gradient</div><div class="links"><a href="Phase 0 - Math for ML/02 - Lesson - Calculus and Derivatives.html">📽 Slides</a><a class="mut" href="Phase 0 - Math for ML/02 - Lesson - Calculus and Derivatives.md">📄 md</a></div></div>
+    <div class="f"><div class="t">⛰️ 03 — Gradient Descent</div><div class="d">5-iteration worked convergence + learning-rate pitfalls</div><div class="links"><a href="Phase 0 - Math for ML/03 - Lesson - Gradient Descent.html">📽 Slides</a><a class="mut" href="Phase 0 - Math for ML/03 - Lesson - Gradient Descent.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🎲 04 — Probability &amp; Statistics</div><div class="d">Distributions, normal curve, z-scores worked</div><div class="links"><a href="Phase 0 - Math for ML/04 - Lesson - Probability and Statistics.html">📽 Slides</a><a class="mut" href="Phase 0 - Math for ML/04 - Lesson - Probability and Statistics.md">📄 md</a></div></div>
+    <div class="f"><div class="t">📝 00 — Phase 0 Notes &amp; Progress</div><div class="d">Your own running notes + progress log for this phase</div><div class="links"><a href="Phase 0 - Math for ML/00 - Phase 0 Notes & Progress.html">📽 Open</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p2)">
-  <h2>📊 Phase 2 — NumPy · Pandas · Matplotlib <span class="tag">≈ Month 1b · ML Tool Box</span></h2>
-  <div class="when">Target: Sep 2026 · doubles as research Skills T4 (CESHK data cleaning!)</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 NumPy হিসাব, Pandas table, Matplotlib ছবি</div>
-  <div class="res">📖 <a href="Phase 2 - NumPy Pandas Matplotlib/index.html"><b>Browse all 3 lessons + project →</b></a> (NumPy, Pandas, Matplotlib — Phase 0's math and Class 04's variables, now runnable)</div>
-  <div class="res">🎓 <a href="https://www.kaggle.com/learn">Kaggle Learn</a>: Python · Pandas · Data Visualization · 🎬 freeCodeCamp — Data Analysis with Python · 🎬 Corey Schafer — Pandas series · 📖 <a href="https://wesmckinney.com/book/">Python for Data Analysis</a> (free online)</div>
-  <label class="task"><input type="checkbox" data-k="f2-1"><span>NumPy: ndarray, creation, indexing/slicing, reshaping, broadcasting, stats &amp; linalg basics</span></label>
-  <label class="task"><input type="checkbox" data-k="f2-2"><span>Pandas: Series/DataFrame, CSV/Excel, loc/iloc, filtering, add/drop, duplicates, missing data, DateTime, GroupBy</span></label>
-  <label class="task"><input type="checkbox" data-k="f2-3"><span>Matplotlib: line, scatter, histogram, bar, pie</span></label>
-  <div class="proj">Kaggle Titanic — first ML model from scratch (load → clean → visualize → predict → submit)</div>
-  <label class="task"><input type="checkbox" data-k="f2-4"><span>🏗️ Titanic submitted + one dummy survey CSV cleaned by my own script</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p1)">
+  <h2>🐍 Phase 1 — Python Foundations <a class="hub" href="Phase 1 - Python Foundations/index.html">phase hub →</a></h2>
+  <div class="about"><b>THE CODING START.</b> Written for a web developer, not from zero-zero. Target: Aug 2026. Done when the Movie Script Generator project runs.</div>
+  <div class="bnline">🇧🇩 Python আগে — বাকি সব এর উপরেই দাঁড়ায়। তোমার web-dev ব্যাকগ্রাউন্ডে অর্ধেক সময় লাগবে।</div>
+  <div class="files">
+    <div class="f"><div class="t">🐍 01 — Python Basics</div><div class="d">Indentation, slicing, tuples/sets/dicts, comprehensions</div><div class="links"><a href="Phase 1 - Python Foundations/01 - Lesson - Python Basics.html">📽 Slides</a><a class="mut" href="Phase 1 - Python Foundations/01 - Lesson - Python Basics.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🔧 02 — Functions, Lambda &amp; Generators</div><div class="d">*args/**kwargs, map/filter/reduce, yield</div><div class="links"><a href="Phase 1 - Python Foundations/02 - Lesson - Functions Lambda Iterators and Generators.html">📽 Slides</a><a class="mut" href="Phase 1 - Python Foundations/02 - Lesson - Functions Lambda Iterators and Generators.md">📄 md</a></div></div>
+    <div class="f"><div class="t">📁 03 — File Handling &amp; Exceptions</div><div class="d">with/open, try/except/else/finally</div><div class="links"><a href="Phase 1 - Python Foundations/03 - Lesson - File Handling and Exceptions.html">📽 Slides</a><a class="mut" href="Phase 1 - Python Foundations/03 - Lesson - File Handling and Exceptions.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🏛️ 04 — OOP</div><div class="d">Classes, inheritance, polymorphism, encapsulation, abstraction</div><div class="links"><a href="Phase 1 - Python Foundations/04 - Lesson - OOP.html">📽 Slides</a><a class="mut" href="Phase 1 - Python Foundations/04 - Lesson - OOP.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏗️ 05 — Project: Movie Script Generator<span class="badge proj">PROJECT</span></div><div class="d">Files + OOP + exceptions in one weekend build — phase done when this runs</div><div class="links"><a href="Phase 1 - Python Foundations/05 - Project - Movie Script Generator.html">📽 Brief</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p3)">
-  <h2>📈 Phase 3 — ML for Beginners <span class="tag">≈ Month 2</span></h2>
-  <div class="when">Target: Oct–Nov 2026 · ⭐ overlaps the research stats ladder S1–S4 — one effort, two payoffs</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 প্রথম আসল model — regression আর classification</div>
-  <div class="res">📖 <a href="Phase 3 - ML for Beginners/index.html"><b>Browse all 4 lessons + project →</b></a> (Descriptive Stats, EDA/Correlation, Regression, Classification — S1-S4 overlap noted throughout)</div>
-  <div class="res">🎬 <a href="https://www.youtube.com/user/joshstarmer">StatQuest ML playlist</a> · 🎓 Kaggle Learn: Intro to ML + Intermediate ML · 🎓 Andrew Ng ML Specialization (Coursera — audit free) · 🎬 codebasics ML playlist</div>
-  <label class="task"><input type="checkbox" data-k="f3-1"><span>Descriptive stats, population vs sample, mean/median/mode/variance/SD, percentiles, boxplot</span></label>
-  <label class="task"><input type="checkbox" data-k="f3-2"><span>EDA &amp; cleaning, scatter/covariance/correlation, feature engineering</span></label>
-  <label class="task"><input type="checkbox" data-k="f3-3"><span>Linear → multiple → polynomial regression + evaluation metrics</span></label>
-  <label class="task"><input type="checkbox" data-k="f3-4"><span>Logistic regression · KNN · Naive Bayes</span></label>
-  <div class="proj">One dataset, ALL algorithms — comparison table of every model's performance</div>
-  <label class="task"><input type="checkbox" data-k="f3-5"><span>🏗️ Comparison project on GitHub</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p2)">
+  <h2>📊 Phase 2 — NumPy · Pandas · Matplotlib <a class="hub" href="Phase 2 - NumPy Pandas Matplotlib/index.html">phase hub →</a></h2>
+  <div class="about"><b>The ML Tool Box.</b> Target: Sep 2026. Doubles as CESHK survey-data cleaning skills! Done when Titanic is submitted on Kaggle.</div>
+  <div class="bnline">🇧🇩 NumPy হিসাব, Pandas table, Matplotlib ছবি — data সামলানোর তিন হাতিয়ার।</div>
+  <div class="files">
+    <div class="f"><div class="t">🔢 01 — NumPy Fundamentals</div><div class="d">ndarray, broadcasting, @ — Phase 0's math, now runnable</div><div class="links"><a href="Phase 2 - NumPy Pandas Matplotlib/01 - Lesson - NumPy Fundamentals.html">📽 Slides</a><a class="mut" href="Phase 2 - NumPy Pandas Matplotlib/01 - Lesson - NumPy Fundamentals.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🐼 02 — Pandas Fundamentals</div><div class="d">DataFrames, loc/iloc, duplicates/missing data, GroupBy</div><div class="links"><a href="Phase 2 - NumPy Pandas Matplotlib/02 - Lesson - Pandas Fundamentals.html">📽 Slides</a><a class="mut" href="Phase 2 - NumPy Pandas Matplotlib/02 - Lesson - Pandas Fundamentals.md">📄 md</a></div></div>
+    <div class="f"><div class="t">📊 03 — Matplotlib</div><div class="d">Line, scatter, histogram, bar, pie + which-chart-when</div><div class="links"><a href="Phase 2 - NumPy Pandas Matplotlib/03 - Lesson - Matplotlib.html">📽 Slides</a><a class="mut" href="Phase 2 - NumPy Pandas Matplotlib/03 - Lesson - Matplotlib.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏗️ 04 — Project: Kaggle Titanic<span class="badge proj">PROJECT</span></div><div class="d">Load → clean → visualize → predict → submit + one dummy survey CSV cleaned</div><div class="links"><a href="Phase 2 - NumPy Pandas Matplotlib/04 - Project - Kaggle Titanic.html">📽 Brief</a></div></div>
+    <div class="f"><div class="t">📝 00 — Phase 2 Notes &amp; Progress</div><div class="d">Your own running notes + progress log for this phase</div><div class="links"><a href="Phase 2 - NumPy Pandas Matplotlib/00 - Phase 2 Notes & Progress.html">📽 Open</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p4)">
-  <h2>🌲 Phase 4 — Advanced ML <span class="tag">≈ Month 3</span></h2>
-  <div class="when">Target: Dec 2026 – Jan 2027</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 tree, forest, SVM, clustering — শক্তিশালী model-এর দল</div>
-  <div class="res">📖 <a href="Phase 4 - Advanced ML/index.html"><b>Browse all 3 lessons + projects →</b></a> (Decision Trees/Random Forests, SVM, Clustering — Student Performance project is your research niche)</div>
-  <div class="res">🎬 StatQuest: Decision Trees · Random Forests · SVM (3 parts) · K-means · Hierarchical · DBSCAN · 🎓 <a href="https://scikit-learn.org/stable/tutorial/index.html">scikit-learn tutorials</a> · 🎬 Krish Naik ML playlist</div>
-  <label class="task"><input type="checkbox" data-k="f4-1"><span>Decision Tree: entropy, information gain, depth tuning vs overfitting</span></label>
-  <label class="task"><input type="checkbox" data-k="f4-2"><span>Random Forest ensembles + DT-vs-RF comparison</span></label>
-  <label class="task"><input type="checkbox" data-k="f4-3"><span>SVM: margin, hyperplane, kernels + supervised model comparison</span></label>
-  <label class="task"><input type="checkbox" data-k="f4-4"><span>Clustering: K-Means, Hierarchical, DBSCAN + validation &amp; visualization</span></label>
-  <div class="proj">Student Performance Indicator (👀 education data = my research niche!) · Credit Card Fraud · Phishing Classifier</div>
-  <label class="task"><input type="checkbox" data-k="f4-5"><span>🏗️ All 3 projects on GitHub with READMEs</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p3)">
+  <h2>📈 Phase 3 — ML for Beginners <a class="hub" href="Phase 3 - ML for Beginners/index.html">phase hub →</a></h2>
+  <div class="about"><b>First real models.</b> Target: Oct–Nov 2026 · ⭐ overlaps the research stats ladder — one effort, two payoffs (read the matching Stage-1 module before each lesson!).</div>
+  <div class="bnline">🇧🇩 প্রথম আসল ML model — regression আর classification। প্রতিটা lesson-এর আগে Stage 1-এর মিলিয়ে module পড়ো।</div>
+  <div class="files">
+    <div class="f"><div class="t">📏 01 — Descriptive Statistics</div><div class="d">Population vs sample, mean/median/SD, boxplots (↔ Stage-1 Module 01)</div><div class="links"><a href="Phase 3 - ML for Beginners/01 - Lesson - Descriptive Statistics.html">📽 Slides</a><a class="mut" href="Phase 3 - ML for Beginners/01 - Lesson - Descriptive Statistics.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🔍 02 — EDA, Correlation &amp; Features</div><div class="d">EDA workflow, correlation ≠ causation, one-hot encoding (↔ Module 03)</div><div class="links"><a href="Phase 3 - ML for Beginners/02 - Lesson - EDA Correlation and Feature Engineering.html">📽 Slides</a><a class="mut" href="Phase 3 - ML for Beginners/02 - Lesson - EDA Correlation and Feature Engineering.md">📄 md</a></div></div>
+    <div class="f"><div class="t">📈 03 — Regression</div><div class="d">Linear (worked), multiple, polynomial + MAE/MSE/R² (↔ Module 06)</div><div class="links"><a href="Phase 3 - ML for Beginners/03 - Lesson - Regression.html">📽 Slides</a><a class="mut" href="Phase 3 - ML for Beginners/03 - Lesson - Regression.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🎯 04 — Classification</div><div class="d">Logistic regression, KNN (worked), Naive Bayes (worked) (↔ Module 08)</div><div class="links"><a href="Phase 3 - ML for Beginners/04 - Lesson - Classification.html">📽 Slides</a><a class="mut" href="Phase 3 - ML for Beginners/04 - Lesson - Classification.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏗️ 05 — Project: Model Comparison<span class="badge proj">PROJECT</span></div><div class="d">One dataset, ALL algorithms, one honest comparison table → GitHub</div><div class="links"><a href="Phase 3 - ML for Beginners/05 - Project - Model Comparison.html">📽 Brief</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p5)">
-  <h2>🧠 Phase 5 — Deep Learning (PyTorch) <span class="tag">≈ Month 4</span></h2>
-  <div class="when">Target: Feb–Mar 2027</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 neural network আর PyTorch — deep learning শুরু</div>
-  <div class="res">📖 <a href="Phase 5 - Deep Learning PyTorch/index.html"><b>Browse the phase hub →</b></a> (bridges to the DL folder's lessons + a Training Toolbox deep-dive + the MNIST/Churn/House Price project brief)</div>
-  <div class="res">🎬 <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi">3Blue1Brown — Neural Networks</a> · 🎓 <a href="https://www.learnpytorch.io/">learnpytorch.io</a> (free book + 24h freeCodeCamp video) · 🎓 <a href="https://pytorch.org/tutorials/">PyTorch official tutorials</a> · 🎓 Andrew Ng DL Specialization (audit)</div>
-  <label class="task"><input type="checkbox" data-k="f5-1"><span>Fundamentals: DL vs ML, network types, perceptron, loss, MLP, forward propagation</span></label>
-  <label class="task"><input type="checkbox" data-k="f5-2"><span>Backpropagation — concept, intuition, math (3Blue1Brown twice!)</span></label>
-  <label class="task"><input type="checkbox" data-k="f5-3"><span>PyTorch: tensors, autograd, training pipeline, building networks</span></label>
-  <label class="task"><input type="checkbox" data-k="f5-4"><span>Optimizers (Momentum/AdaGrad/RMSProp/Adam) · vanishing gradients · L1/L2, dropout · batch norm, initialization</span></label>
-  <div class="proj">MNIST digit recognition (≥97%) · Customer Churn · House Price with ANNs</div>
-  <label class="task"><input type="checkbox" data-k="f5-5"><span>🏗️ Projects on GitHub</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p4)">
+  <h2>🌲 Phase 4 — Advanced ML <a class="hub" href="Phase 4 - Advanced ML/index.html">phase hub →</a></h2>
+  <div class="about"><b>Stronger models.</b> Target: Dec 2026 – Jan 2027. The Student Performance project is your research niche (education data!).</div>
+  <div class="bnline">🇧🇩 tree, forest, SVM, clustering — শক্তিশালী model-দের দল।</div>
+  <div class="files">
+    <div class="f"><div class="t">🌲 01 — Decision Trees &amp; Random Forests</div><div class="d">Entropy + information gain worked, bagging, DT-vs-RF</div><div class="links"><a href="Phase 4 - Advanced ML/01 - Lesson - Decision Trees and Random Forests.html">📽 Slides</a><a class="mut" href="Phase 4 - Advanced ML/01 - Lesson - Decision Trees and Random Forests.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🛣️ 02 — SVM</div><div class="d">Margin, support vectors, the kernel trick worked</div><div class="links"><a href="Phase 4 - Advanced ML/02 - Lesson - SVM.html">📽 Slides</a><a class="mut" href="Phase 4 - Advanced ML/02 - Lesson - SVM.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🔮 03 — Clustering</div><div class="d">K-Means worked, hierarchical, DBSCAN, silhouette</div><div class="links"><a href="Phase 4 - Advanced ML/03 - Lesson - Clustering.html">📽 Slides</a><a class="mut" href="Phase 4 - Advanced ML/03 - Lesson - Clustering.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏗️ 04 — 3 Projects: Student · Fraud · Phishing<span class="badge proj">PROJECT</span></div><div class="d">Student Performance Indicator = the education-research niche 👀</div><div class="links"><a href="Phase 4 - Advanced ML/04 - Project - Three Projects.html">📽 Brief</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p6)">
-  <h2>🖼️ Phase 6 — CNN · RNN · Transformers <span class="tag">≈ Month 5</span></h2>
-  <div class="when">Target: Apr–May 2027</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 ছবি চেনা, sequence বোঝা — CNN থেকে Transformer</div>
-  <div class="res">📖 <a href="Phase 6 - CNN RNN Transformers/index.html"><b>Browse the phase hub →</b></a> (bridges to the DL folder's CNN/RNN/Transformer lessons + a PyTorch Data Handling gap-filler + the fine-tuning project brief)</div>
-  <div class="res">🎓 learnpytorch.io ch. 4–7 (vision, transfer learning) · 🎬 StatQuest: RNN · LSTM · Transformers/attention · 📖 <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a> · 🎬 Karpathy — Zero to Hero · 🎓 <a href="https://huggingface.co/learn">Hugging Face course</a> ch. 1–3</div>
-  <label class="task"><input type="checkbox" data-k="f6-1"><span>Activations (Sigmoid→SELU) · hyperparameter tuning · PyTorch data handling</span></label>
-  <label class="task"><input type="checkbox" data-k="f6-2"><span>CNN: foundation, architectures &amp; math, PyTorch, augmentation, pre-trained models</span></label>
-  <label class="task"><input type="checkbox" data-k="f6-3"><span>RNN types, bidirectional, LSTM/GRU architecture</span></label>
-  <label class="task"><input type="checkbox" data-k="f6-4"><span>Transformers: self-attention, scaled dot-product, encoder/decoder, inference</span></label>
-  <div class="proj">Skin Lesion Classification · Tweet Sentiment · Text Generation · Hate Speech with <b>Bangla BERT</b> 🇧🇩</div>
-  <label class="task"><input type="checkbox" data-k="f6-5"><span>🏗️ One vision + one NLP project fine-tuned, on GitHub</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p5)">
+  <h2>🧠 Phase 5 — Deep Learning (PyTorch) <a class="hub" href="Phase 5 - Deep Learning PyTorch/index.html">phase hub →</a></h2>
+  <div class="about"><b>Neural networks begin.</b> Target: Feb–Mar 2027. This phase bridges into the DL Deep-Dive folder's lessons (linked below in track ③).</div>
+  <div class="bnline">🇧🇩 neural network আর PyTorch — deep learning-এর শুরু।</div>
+  <div class="files">
+    <div class="f"><div class="t">🧰 02 — The Training Toolbox</div><div class="d">Optimizer math worked (Momentum→Adam), regularization, batch norm, debugging</div><div class="links"><a href="Phase 5 - Deep Learning PyTorch/02 - Lesson - The Training Toolbox.html">📽 Slides</a><a class="mut" href="Phase 5 - Deep Learning PyTorch/02 - Lesson - The Training Toolbox.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏗️ 01 — Projects: MNIST · Churn · House Price<span class="badge proj">PROJECT</span></div><div class="d">One pipeline, three problems (MNIST ≥97%), honest comparisons</div><div class="links"><a href="Phase 5 - Deep Learning PyTorch/01 - Project - MNIST Churn and House Price.html">📽 Brief</a></div></div>
+    <div class="f"><div class="t">↪ Uses from DL Deep-Dive: Foundations + Backprop</div><div class="d">Lessons 03 &amp; 04 of track ③ below are this phase's core theory</div><div class="links"><a href="Deep Learning (Self-Study)/03 - Lesson - Phase 1 Deep Learning Foundations.html">📽 Foundations</a><a href="Deep Learning (Self-Study)/04 - Lesson - Phase 2 Backpropagation and PyTorch.html">📽 Backprop</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p7)">
-  <h2>✨ Phase 7 — NLP · LLM · Generative AI <span class="tag">≈ Months 6–10 · Track 01</span></h2>
-  <div class="when">Target: Jun–Oct 2027</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 LLM, RAG, নিজের AI app — শেষ coding ধাপ</div>
-  <div class="res">📖 <a href="Phase 7 - NLP LLM Generative AI/index.html"><b>Browse all 4 lessons + capstone →</b></a> (NLP pipeline, Seq2Seq→LLMs, GenAI/RAG, Local LLMs &amp; deployment — ends at the "Chat with my Research Library" capstone)</div>
-  <div class="res">🎓 <a href="https://huggingface.co/learn">Hugging Face NLP course</a> (full) · 🎬 freeCodeCamp LangChain course · 🎓 <a href="https://www.deeplearning.ai/short-courses/">DeepLearning.AI short courses</a> (free) · 📖 <a href="https://python.langchain.com/">LangChain docs</a> · <a href="https://ollama.com/">Ollama</a> · <a href="https://docs.streamlit.io/">Streamlit</a> · 🔑 <a href="https://aistudio.google.com/">Google AI Studio</a> (free Gemini key)</div>
-  <label class="task"><input type="checkbox" data-k="f7-1"><span>NLP pipeline: tokenization, preprocessing, POS/NER, BOW/N-grams, TF-IDF, Word2Vec (Gensim)</span></label>
-  <label class="task"><input type="checkbox" data-k="f7-2"><span>LLM block: Seq2Seq, attention, transformer LMs, applications &amp; deployment</span></label>
-  <label class="task"><input type="checkbox" data-k="f7-3"><span>GenAI: prompting, Gemini API, LangChain chains/agents, embeddings &amp; vector stores, RAG</span></label>
-  <label class="task"><input type="checkbox" data-k="f7-4"><span>Local LLMs (Ollama) + deployment (Streamlit/Gradio)</span></label>
-  <div class="proj">CAPSTONE: "Chat with my research library" — RAG over my literature-matrix PDFs, deployed on Streamlit</div>
-  <label class="task"><input type="checkbox" data-k="f7-5"><span>🏗️ Capstone live</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p6)">
+  <h2>🖼️ Phase 6 — CNN · RNN · Transformers <a class="hub" href="Phase 6 - CNN RNN Transformers/index.html">phase hub →</a></h2>
+  <div class="about"><b>Vision, sequences, attention.</b> Target: Apr–May 2027. Also bridges to DL Deep-Dive lessons 05–07.</div>
+  <div class="bnline">🇧🇩 ছবি চেনা, sequence বোঝা — CNN থেকে Transformer পর্যন্ত।</div>
+  <div class="files">
+    <div class="f"><div class="t">📦 02 — PyTorch Data Handling</div><div class="d">Dataset, DataLoader, transforms, augmentation rules</div><div class="links"><a href="Phase 6 - CNN RNN Transformers/02 - Lesson - PyTorch Data Handling.html">📽 Slides</a><a class="mut" href="Phase 6 - CNN RNN Transformers/02 - Lesson - PyTorch Data Handling.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏗️ 01 — Projects: Vision + NLP Fine-Tune<span class="badge proj">PROJECT</span></div><div class="d">Skin Lesion (ResNet) · Hate Speech with Bangla BERT 🇧🇩</div><div class="links"><a href="Phase 6 - CNN RNN Transformers/01 - Project - Vision and NLP Fine-Tuning.html">📽 Brief</a></div></div>
+    <div class="f"><div class="t">↪ Uses from DL Deep-Dive: CNNs, RNNs, Transformers</div><div class="d">Lessons 05, 06 &amp; 07 of track ③ below are this phase's core theory</div><div class="links"><a href="Deep Learning (Self-Study)/05 - Lesson - Phase 3 Activations and CNNs.html">📽 CNNs</a><a href="Deep Learning (Self-Study)/06 - Lesson - Phase 4 RNN LSTM and GRU.html">📽 RNNs</a><a href="Deep Learning (Self-Study)/07 - Lesson - Phase 5 Transformers and Attention.html">📽 Transformers</a></div></div>
+  </div>
+</div>
 
-<section class="phase" style="--pc:var(--p8)">
-  <h2>🎓 Phase 8 — Thesis Track <span class="tag">≈ Months 6–10 · Track 02</span></h2>
-  <div class="when">Status: ALREADY RUNNING — this is my GCIRAI classes + Researcher Roadmap 😎</div>
-  <div style="color:#4dd6a9;font-size:12.5px;margin:0 0 10px">🇧🇩 research শেখার track — paper লেখা পর্যন্ত</div>
-  <div class="res">Topic formulation, gaps, RQs, literature review, instrument design, EDA, variables, limitations, paper writing — <b>already in my system.</b> Only new bits (dataset licensing, reproducibility, ablation studies) arrive inside Phases 3–6 projects.</div>
-  <label class="task"><input type="checkbox" data-k="f8-1"><span>Reproducibility habits added to projects: train/val/test splits + experiment log + GitHub versioning</span></label>
-  <label class="task"><input type="checkbox" data-k="f8-2"><span>One ablation study run on any Phase 5/6 project</span></label>
-  <div class="bar"><i></i></div>
-</section>
+<div class="sec" style="--sc:var(--p7)">
+  <h2>✨ Phase 7 — NLP · LLM · Generative AI <a class="hub" href="Phase 7 - NLP LLM Generative AI/index.html">phase hub →</a></h2>
+  <div class="about"><b>The final coding phase.</b> Target: Jun–Oct 2027. Ends at the capstone: "Chat with my Research Library" — RAG over your own literature PDFs, deployed.</div>
+  <div class="bnline">🇧🇩 LLM, RAG, নিজের AI app — শেষ coding ধাপ, capstone দিয়ে শেষ। 🏆</div>
+  <div class="files">
+    <div class="f"><div class="t">💬 01 — The NLP Pipeline</div><div class="d">Tokenization → TF-IDF (worked) → Word2Vec</div><div class="links"><a href="Phase 7 - NLP LLM Generative AI/01 - Lesson - The NLP Pipeline.html">📽 Slides</a><a class="mut" href="Phase 7 - NLP LLM Generative AI/01 - Lesson - The NLP Pipeline.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🧩 02 — From Seq2Seq to LLMs</div><div class="d">Attention's origin story → what an LLM actually does</div><div class="links"><a href="Phase 7 - NLP LLM Generative AI/02 - Lesson - From Seq2Seq to LLMs.html">📽 Slides</a><a class="mut" href="Phase 7 - NLP LLM Generative AI/02 - Lesson - From Seq2Seq to LLMs.md">📄 md</a></div></div>
+    <div class="f"><div class="t">✨ 03 — Generative AI &amp; RAG</div><div class="d">Prompting, LangChain, embeddings, the full RAG pipeline</div><div class="links"><a href="Phase 7 - NLP LLM Generative AI/03 - Lesson - Generative AI and RAG.html">📽 Slides</a><a class="mut" href="Phase 7 - NLP LLM Generative AI/03 - Lesson - Generative AI and RAG.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🖥️ 04 — Local LLMs &amp; Deployment</div><div class="d">Ollama, Streamlit, deployment hygiene</div><div class="links"><a href="Phase 7 - NLP LLM Generative AI/04 - Lesson - Local LLMs and Deployment.html">📽 Slides</a><a class="mut" href="Phase 7 - NLP LLM Generative AI/04 - Lesson - Local LLMs and Deployment.md">📄 md</a></div></div>
+    <div class="f proj"><div class="t">🏆 05 — CAPSTONE: Chat with my Research Library<span class="badge proj">CAPSTONE</span></div><div class="d">RAG over research PDFs, 5 stages, deployed on Streamlit</div><div class="links"><a href="Phase 7 - NLP LLM Generative AI/05 - Capstone - Chat with my Research Library.html">📽 Brief</a></div></div>
+  </div>
+</div>
 
-<footer>🐍 Source outline: 00 - AI-ML Course Outline (image to text).md · Pipeline + all links: 01 - Self-Study Roadmap (free resources).md · ticks save in this browser · built 2026-07-14</footer>
+<!-- ================= TRACK 2: STATISTICS ================= -->
+<div class="sec" id="stats" style="--sc:var(--stat)">
+  <h2>📊 Track ② — Statistics (Stage 1: StatQuest, Bangla) <a class="hub" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/index.html">Stage 1 hub →</a></h2>
+  <div class="about"><b>The "why" layer under all the ML.</b> StatQuest's 62-video Statistics Fundamentals playlist, turned into 8 theory modules in English + সহজ বাংলা — read the module, then watch the videos. No coding here. Reading order: <b>Concepts from Zero → START HERE → Module 01 (+ its study pack) → 02 → … → 08</b>.</div>
+  <div class="bnline">🇧🇩 আগে Concepts from Zero (ভিত্তি) → তারপর module ধরে ধরে। এক বৈঠকে এক module। ⭐ Module 02 = CESHK পেপারের প্রাণ।</div>
+  <div class="files">
+    <div class="f hub-card"><div class="t">📄 00 — START HERE (how to use the pack)</div><div class="d">The beginner protocol, the 8-module map, the ⭐ CESHK shortlist</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/00 - START HERE (index).html">📽 Open</a></div></div>
+    <div class="f"><div class="t">🌱 00b — Statistics Concepts from Zero<span class="badge new">NEW</span></div><div class="d">12-chapter deep teaching (EN+BN) from absolute zero + decorated visual book for the browser + README</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/00b - Statistics Concepts from Zero (ধারণা থেকে শুরু)/02 - Visual Book (HTML decorated).html">📽 Visual Book</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/00b - Statistics Concepts from Zero (ধারণা থেকে শুরু)/01 - Deep Teaching Chapter (গভীর ব্যাখ্যা EN+BN).md">📄 Chapter</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/00b - Statistics Concepts from Zero (ধারণা থেকে শুরু)/00 - README (কী আছে এখানে).html">📽 README</a></div></div>
+    <div class="f"><div class="t">1️⃣ Module 01 — Distributions &amp; Describing Data</div><div class="d">Videos 1–8: histograms, distributions, normal curve, mean/median/mode, variance/SD, models</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">🎁 Module 01 — Study Pack (NotebookLM)<span class="badge new">NEW</span></div><div class="d">Mind map (interactive + JSON) · reports EN+BN · infographics EN+BN · গভীর বাংলা ব্যাখ্যা · README</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/Mind Map (Interactive Viewer).html">🧠 Mind Map</a><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/01 - গভীর বাংলা ব্যাখ্যা (In-Depth Explanation).html">📽 গভীর ব্যাখ্যা</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/Report - Study Guide (EN).html">📽 Report EN</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/Report - In-Depth (BN বাংলা).html">📽 Report BN</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/Infographic (EN).png">🖼 Info EN</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/Infographic (BN বাংলা).png">🖼 Info BN</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/Mind Map (EN).json">🗂 JSON</a><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/01 - Distributions & Describing Data/00 - README (কী আছে এখানে).html">📽 README</a></div></div>
+    <div class="f"><div class="t">2️⃣ Module 02 — Hypothesis Testing &amp; p-values ⭐</div><div class="d">Videos 9–17: null hypothesis, p-values, p-hacking, FDR, power — CESHK Analysis engine</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/02 - Hypothesis Testing & p-values.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">3️⃣ Module 03 — Probability, Covariance &amp; Expected Values</div><div class="d">Videos 18–24: covariance, Pearson's correlation, Bayes' theorem, expected values</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/03 - Probability, Covariance & Expected Values.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">4️⃣ Module 04 — Sampling, Standard Error &amp; Bootstrapping</div><div class="d">Videos 25–31: Central Limit Theorem, SD vs SE, sample size, bootstrapping</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/04 - Sampling, Standard Error & Bootstrapping.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">5️⃣ Module 05 — Graphs, Logs &amp; R-squared ⭐</div><div class="d">Videos 32–36: boxplots, logarithms, confidence intervals, R²</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/05 - Graphs, Logs & R-squared.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">6️⃣ Module 06 — Linear &amp; Multiple Regression ⭐</div><div class="d">Videos 37–45: least squares, regression, ANOVA-as-model, design matrices</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/06 - Linear & Multiple Regression.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">7️⃣ Module 07 — Quantiles, t-tests &amp; QQ plots</div><div class="d">Videos 46–53: which t-test, one/two-tailed, quantiles, QQ plots</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/07 - Quantiles, t-tests & QQ plots.html">📽 Module</a></div></div>
+    <div class="f"><div class="t">8️⃣ Module 08 — Maximum Likelihood &amp; Odds</div><div class="d">Videos 54–62: likelihood vs probability, MLE, odds &amp; log(odds), n−1</div><div class="links"><a href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/08 - Maximum Likelihood & Odds.html">📽 Module</a></div></div>
+    <div class="f warn"><div class="t">⚠️ Links-list.md<span class="badge warn">BROKEN LINKS</span></div><div class="d">Old pasted list — several video IDs are wrong. Use the links inside the module files instead (those are verified).</div><div class="links"><a class="mut" href="03 - Stage 1 - StatQuest (Statistics Fundamentals) Bangla/Links-list.md">📄 Open anyway</a></div></div>
+  </div>
+</div>
+
+<!-- ================= TRACK 3: DL DEEP-DIVE ================= -->
+<div class="sec" id="dl" style="--sc:var(--dl)">
+  <h2>🧠 Track ③ — Deep Learning Deep-Dive (Self-Study) <a class="hub" href="Deep Learning (Self-Study)/index.html">DL board →</a></h2>
+  <div class="about"><b>Reference track — slower, deeper, no deadlines.</b> These lessons ARE the theory core of Phases 5–6 (the phase hubs bridge into them). Open any time; nothing is locked.</div>
+  <div class="bnline">🇧🇩 deep learning-এর গভীর, ধীর ট্র্যাক — Phase 5/6-এর প্রাণ। যেকোনো সময় খোলা।</div>
+  <div class="files">
+    <div class="f hub-card"><div class="t">📄 00 — START HERE: Why This Folder</div><div class="d">How the deep-dive relates to the pipeline phases</div><div class="links"><a href="Deep Learning (Self-Study)/00 - START HERE - Why This Folder.html">📽 Open</a></div></div>
+    <div class="f"><div class="t">🗓️ 01 — Beginner Study Plan (Phase by Phase)</div><div class="d">7 phases with done-when checks</div><div class="links"><a href="Deep Learning (Self-Study)/01 - Beginner Study Plan (Phase by Phase).html">📽 Open</a></div></div>
+    <div class="f"><div class="t">📌 02 — Curated Resources (Pinned Links)</div><div class="d">Every external link pinned — no searching needed</div><div class="links"><a href="Deep Learning (Self-Study)/02 - Curated Resources (Pinned Links, No Searching).html">📽 Open</a></div></div>
+    <div class="f"><div class="t">🧠 03 — DL Foundations</div><div class="d">Perceptron, MLP, forward pass worked by hand</div><div class="links"><a href="Deep Learning (Self-Study)/03 - Lesson - Phase 1 Deep Learning Foundations.html">📽 Slides</a><a class="mut" href="Deep Learning (Self-Study)/03 - Lesson - Phase 1 Deep Learning Foundations.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🔄 04 — Backpropagation &amp; PyTorch</div><div class="d">Full worked gradient calculation + autograd</div><div class="links"><a href="Deep Learning (Self-Study)/04 - Lesson - Phase 2 Backpropagation and PyTorch.html">📽 Slides</a><a class="mut" href="Deep Learning (Self-Study)/04 - Lesson - Phase 2 Backpropagation and PyTorch.md">📄 md</a></div></div>
+    <div class="f"><div class="t">👁️ 05 — Activations &amp; CNNs</div><div class="d">Convolution + pooling worked, transfer learning</div><div class="links"><a href="Deep Learning (Self-Study)/05 - Lesson - Phase 3 Activations and CNNs.html">📽 Slides</a><a class="mut" href="Deep Learning (Self-Study)/05 - Lesson - Phase 3 Activations and CNNs.md">📄 md</a></div></div>
+    <div class="f"><div class="t">🔁 06 — RNN, LSTM &amp; GRU</div><div class="d">Worked hidden-state accumulation, gates</div><div class="links"><a href="Deep Learning (Self-Study)/06 - Lesson - Phase 4 RNN LSTM and GRU.html">📽 Slides</a><a class="mut" href="Deep Learning (Self-Study)/06 - Lesson - Phase 4 RNN LSTM and GRU.md">📄 md</a></div></div>
+    <div class="f"><div class="t">✨ 07 — Transformers &amp; Attention</div><div class="d">Self-attention worked on a toy example</div><div class="links"><a href="Deep Learning (Self-Study)/07 - Lesson - Phase 5 Transformers and Attention.html">📽 Slides</a><a class="mut" href="Deep Learning (Self-Study)/07 - Lesson - Phase 5 Transformers and Attention.md">📄 md</a></div></div>
+  </div>
+</div>
+
+<!-- ================= DOCS ================= -->
+<div class="sec" id="docs" style="--sc:var(--doc)">
+  <h2>📄 Plans, Outlines &amp; Source Documents</h2>
+  <div class="about">The planning layer — where the whole pipeline came from and where every free resource lives.</div>
+  <div class="bnline">🇧🇩 পুরো পরিকল্পনার দলিল — কোন resource কোথায়, সব এখানে।</div>
+  <div class="files">
+    <div class="f"><div class="t">📜 00 — AI-ML Course Outline (image to text)</div><div class="d">The original course outline the pipeline was built from</div><div class="links"><a href="00 - AI-ML Course Outline (image to text).html">📽 Open</a></div></div>
+    <div class="f"><div class="t">🗺️ 01 — Self-Study Roadmap (free resources)</div><div class="d">The full pipeline plan: rules, phase details, every free link</div><div class="links"><a href="01 - Self-Study Roadmap (free resources).html">📽 Open</a></div></div>
+    <div class="f"><div class="t">🎓 02 — Research-Level Resources (courses &amp; channels)</div><div class="d">Stanford/MIT layer + paper channels, phase-mapped — board (html) + source (md)</div><div class="links"><a href="02 - Research-Level Resources (courses &amp; channels).html">📽 Board</a><a class="mut" href="02 - Research-Level Resources (courses &amp; channels).md">📄 md</a></div></div>
+  </div>
+</div>
+
+<footer>
+  🧭 Lost? Open the <a href="HUB - All Content.html">Central Hub</a> — it always knows your next lesson. · Progress ticks: <a href="00 - Topic Board (progress checklists).html">Topic Board</a> · Up one level: <a href="../index.html">🗺️ Research Journey Map</a><br>
+  🇧🇩 নিয়ম মনে রাখো: এক সময়ে এক phase · আগে ফাইল পড়ো, পরে ভিডিও · project চললেই phase শেষ। 🚀<br>
+  Master Index rebuilt 2026-07-27 · every file in this folder is linked on this page — নতুন ফাইল বানালে এখানেও যোগ কোরো
+</footer>
 </main>
-
-<script>
-const KEY='aimldl.';
-const boxes=[...document.querySelectorAll('.task input')];
-boxes.forEach(cb=>{
-  cb.checked=localStorage.getItem(KEY+cb.dataset.k)==='1';
-  cb.closest('.task').classList.toggle('done',cb.checked);
-  cb.addEventListener('change',()=>{
-    localStorage.setItem(KEY+cb.dataset.k,cb.checked?'1':'0');
-    cb.closest('.task').classList.toggle('done',cb.checked);
-    bars();
-  });
-});
-function bars(){
-  document.querySelectorAll('.phase').forEach(p=>{
-    const cbs=[...p.querySelectorAll('input')];if(!cbs.length)return;
-    const pct=100*cbs.filter(c=>c.checked).length/cbs.length;
-    p.querySelector('.bar i').style.width=pct+'%';
-  });
-  const pct=Math.round(100*boxes.filter(c=>c.checked).length/boxes.length);
-  document.querySelector('#total .tbar i').style.width=pct+'%';
-  document.getElementById('tpct').textContent=pct+'%';
-}
-bars();
-</script>
 </body>
 </html>

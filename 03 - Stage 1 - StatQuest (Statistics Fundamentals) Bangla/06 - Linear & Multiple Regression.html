@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 — Linear &amp; Multiple Regression (Videos 37–45) ⭐</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 6 — Linear &amp; Multiple Regression (Videos 37–45) <span class="star">⭐</span></h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> Regression = fitting a line (or plane) through data to predict and to test relationships. This is the single most-used tool in applied statistics <em>and</em> the gateway to machine learning — the same "fit a model, measure the error" idea scales all the way up to neural networks. <span class="star">⭐</span> Core for Phase 3/4 and your paper.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> Regression = data-র ভেতর দিয়ে একটা রেখা (বা তল) বসিয়ে ভবিষ্যদ্বাণী করা আর সম্পর্ক যাচাই করা। এটা ব্যবহারিক statistics-এর সবচেয়ে বেশি ব্যবহৃত যন্ত্র <em>এবং</em> machine learning-এর দরজা — একই "model বসাও, ভুল মাপো" ভাবনা neural network পর্যন্ত বড় হয়ে ওঠে। <span class="star">⭐</span> Phase 3/4 আর তোমার পেপারের মূল।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>37. The Essence of Linear Regression</h3>
+<p class="meta">⏱ 32:01 · <a class="watch" href="https://www.youtube.com/watch?v=aFDOzpTeg0s&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=37">▶ watch</a></p>
+<p><strong>Theory:</strong> The big-picture tour: linear regression draws the straight line that best summarizes how one variable depends on another, then uses it to predict and to quantify the relationship's strength and reliability. This video ties together fitting, R², p-values, and confidence — the whole story in one place. Watch it as the anchor for this module.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> পুরো ছবির ভ্রমণ: linear regression সেই সরলরেখা আঁকে যা সবচেয়ে ভালোভাবে দেখায় একটা variable আরেকটার উপর কীভাবে নির্ভর করে, তারপর তা দিয়ে ভবিষ্যদ্বাণী করে ও সম্পর্কের শক্তি-নির্ভরযোগ্যতা মাপে। এই ভিডিও fitting, R², p-value আর confidence একসাথে জোড়ে — পুরো গল্প এক জায়গায়। এই module-এর মূল ভিত্তি হিসেবে দেখো।</p>
+<p class="terms"><strong>Key terms:</strong> <em>linear regression</em> = সরলরৈখিক নির্ভরণ · <em>predict</em> = ভবিষ্যদ্বাণী · <em>relationship strength</em> = সম্পর্কের শক্তি।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>38. The Main Ideas of Fitting a Line to Data (Least Squares)</h3>
+<p class="meta">⏱ 9:22 · <a class="watch" href="https://www.youtube.com/watch?v=PaFPbb66DxQ&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=38">▶ watch</a></p>
+<p><strong>Theory:</strong> How do you pick "the best" line? <strong>Least squares</strong>: measure each point's vertical distance to the line (the residual), square them (so negatives don't cancel and big misses hurt more), add them up, and choose the line that makes that total <strong>smallest</strong>. This "minimize squared error" idea is the beating heart of regression and of ML loss functions.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> "সেরা" রেখা কীভাবে বাছবে? <strong>Least squares</strong>: প্রতিটা বিন্দু থেকে রেখা পর্যন্ত খাড়া দূরত্ব (residual) মাপো, বর্গ করো (যাতে ঋণাত্মক কাটাকাটি না হয় আর বড় ভুল বেশি শাস্তি পায়), সব যোগ করো, আর সেই রেখা বাছো যা এই যোগফল <strong>সবচেয়ে ছোট</strong> করে। এই "বর্গ-ভুল কমাও" ভাবনাই regression আর ML loss function-এর প্রাণ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>least squares</em> = ন্যূনতম বর্গ · <em>residual</em> = রেখা থেকে দূরত্ব/অবশিষ্ট · <em>minimize error</em> = ভুল কমানো। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>39. Lowess and Loess, Clearly Explained</h3>
+<p class="meta">⏱ 10:10 · <a class="watch" href="https://www.youtube.com/watch?v=Vf7oJ6z2LCc&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=39">▶ watch</a></p>
+<p><strong>Theory:</strong> When a relationship is <em>curvy</em>, a single straight line won't do. <strong>LOWESS/LOESS</strong> fits many tiny local lines across the data and stitches them into a smooth flexible curve — no fixed equation needed. Great for <em>seeing</em> trends in messy scatterplots before committing to a formal model.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> সম্পর্ক যখন <em>বাঁকা</em>, তখন একটা সরলরেখা যথেষ্ট নয়। <strong>LOWESS/LOESS</strong> data জুড়ে অনেকগুলো ছোট ছোট স্থানীয় রেখা বসিয়ে সেগুলোকে একটা মসৃণ নমনীয় curve-এ জোড়ে — কোনো নির্দিষ্ট সমীকরণ লাগে না। এলোমেলো scatterplot-এ আনুষ্ঠানিক model বসানোর আগে trend <em>দেখার</em> জন্য দারুণ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>LOWESS/LOESS</em> = স্থানীয় মসৃণ curve · <em>local fit</em> = স্থানীয় বসানো · <em>smoothing</em> = মসৃণকরণ।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>40. Linear Regression, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 27:27 · <a class="watch" href="https://www.youtube.com/watch?v=7ArmBVF2dCs&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=40">▶ watch</a></p>
+<p><strong>Theory:</strong> The full treatment (a.k.a. "General Linear Models"): after fitting the least-squares line, how do you know it's <em>meaningful</em>? You compute R² (how much variation it explains) and a p-value (is that R² more than chance?). This is the classic "fit → evaluate → test significance" workflow you'll repeat in every quantitative analysis.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> পূর্ণ আলোচনা (ওরফে "General Linear Models"): least-squares রেখা বসানোর পর কীভাবে বুঝবে এটা <em>অর্থবহ</em>? R² হিসাব করো (কত ভিন্নতা ব্যাখ্যা করল) আর p-value (এই R² কি কাকতালীয়তার চেয়ে বেশি?)। এই চিরায়ত "বসাও → মূল্যায়ন করো → significance যাচাই করো" ধাপ প্রতিটা পরিমাণগত বিশ্লেষণে বারবার করবে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>general linear model</em> = সাধারণ রৈখিক model · <em>significance of fit</em> = বসানোর তাৎপর্য। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>41. Linear Regression in R, Step-by-Step</h3>
+<p class="meta">⏱ 5:01 · <a class="watch" href="https://www.youtube.com/watch?v=u1cc1r_Y7M0&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=41">▶ watch</a></p>
+<p><strong>Theory:</strong> A hands-on demo running linear regression in the R language and <em>reading the output</em>: the coefficients (slope/intercept), R², and p-values. Even though you'll use Python, seeing which numbers a regression tool reports — and what each means — trains you to interpret any software's output. (Concept &gt; syntax here.)</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> R ভাষায় linear regression চালানো আর <em>ফলাফল পড়া</em>-র হাতে-কলমে demo: coefficient (ঢাল/intercept), R², আর p-value। তুমি Python ব্যবহার করবে ঠিকই, তবু regression যন্ত্র কোন সংখ্যাগুলো দেখায় — আর প্রতিটার মানে কী — তা দেখলে যেকোনো software-এর output বোঝা সহজ হয়। (এখানে ধারণা &gt; syntax।)</p>
+<p class="terms"><strong>Key terms:</strong> <em>coefficient</em> = সহগ (ঢাল/intercept) · <em>output</em> = ফলাফল · <em>interpret</em> = ব্যাখ্যা করা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>42. Multiple Regression, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 5:25 · <a class="watch" href="https://www.youtube.com/watch?v=zITIFTsivN8&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=42">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Multiple regression</strong> predicts an outcome from <em>several</em> inputs at once (e.g. exam score from study hours <em>and</em> attendance <em>and</em> prior grade). Each coefficient tells you that variable's effect <em>while holding the others constant</em> — which lets you separate tangled influences. This is the everyday workhorse of research analysis.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Multiple regression</strong> একসাথে <em>একাধিক</em> input থেকে ফলাফল ভবিষ্যদ্বাণী করে (যেমন পরীক্ষার নম্বর = পড়ার সময় <em>ও</em> উপস্থিতি <em>ও</em> আগের গ্রেড থেকে)। প্রতিটা coefficient ওই variable-এর প্রভাব বলে <em>বাকিগুলো স্থির রেখে</em> — ফলে জট পাকানো প্রভাবগুলো আলাদা করা যায়। এটাই গবেষণা-বিশ্লেষণের প্রতিদিনের প্রধান যন্ত্র।</p>
+<p class="terms"><strong>Key terms:</strong> <em>multiple regression</em> = বহু-চলক নির্ভরণ · <em>holding others constant</em> = বাকিগুলো স্থির রেখে · <em>predictor</em> = ব্যাখ্যাকারী চলক। <span class="star">⭐</span> <span class="bn">CESHK-এর জন্য গুরুত্বপূর্ণ।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>43. Multiple Regression in R, Step-by-Step</h3>
+<p class="meta">⏱ 7:43 · <a class="watch" href="https://www.youtube.com/watch?v=hokALdIst8k&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=43">▶ watch</a></p>
+<p><strong>Theory:</strong> The multi-input version of #41 in R: how to add several predictors, read each one's coefficient and p-value, and compare a simple model against a bigger one to see if the extra variables actually help. Teaches you to <em>justify</em> which variables belong in your final model.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> R-এ #৪১-এর বহু-input সংস্করণ: কীভাবে কয়েকটা predictor যোগ করবে, প্রতিটার coefficient ও p-value পড়বে, আর সরল model-কে বড় model-এর সাথে তুলনা করে দেখবে বাড়তি variable আসলেই সাহায্য করছে কিনা। কোন variable তোমার চূড়ান্ত model-এ থাকবে তা <em>যুক্তি দিয়ে ঠিক করা</em> শেখায়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>model comparison</em> = model তুলনা · <em>added value</em> = বাড়তি variable-এর উপকার।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>44. Using Linear Models for t-tests and ANOVA</h3>
+<p class="meta">⏱ 11:38 · <a class="watch" href="https://www.youtube.com/watch?v=NF5_btOaCig&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=44">▶ watch</a></p>
+<p><strong>Theory:</strong> A unifying "aha": the <strong>t-test</strong> and <strong>ANOVA</strong> (comparing group means) are actually just linear regression with categorical inputs. Seeing them as one framework means you learn <em>one</em> idea instead of three, and you understand why the same p-value machinery applies to all of them.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> একটা একীভূতকারী "আহা": <strong>t-test</strong> আর <strong>ANOVA</strong> (group-গড় তুলনা) আসলে categorical input দিয়ে করা linear regression-ই। এগুলোকে এক কাঠামো হিসেবে দেখলে তিনটার বদলে <em>একটা</em> ধারণা শেখো, আর বোঝো কেন একই p-value যন্ত্র সবগুলোতে খাটে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>t-test</em> = দুই-গড় তুলনা · <em>ANOVA</em> = বহু-গড় তুলনা · <em>categorical input</em> = শ্রেণি-চলক।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>45. Design Matrices For Linear Models</h3>
+<p class="meta">⏱ 14:40 · <a class="watch" href="https://www.youtube.com/watch?v=CqLGvwi-5Pc&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=45">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>design matrix</strong> is the tidy table of 0s, 1s and numbers that encodes your predictors so a computer can fit any linear model — regression, t-test, or ANOVA — with the <em>same</em> math. Understanding it demystifies how software turns "group A vs group B" into equations, and it's the bridge to how ML frameworks represent features.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Design matrix</strong> হলো ০, ১ আর সংখ্যার একটা পরিপাটি টেবিল যা তোমার predictor-গুলোকে এমনভাবে সাজায় যাতে কম্পিউটার <em>একই</em> গণিত দিয়ে যেকোনো linear model — regression, t-test, বা ANOVA — বসাতে পারে। এটা বুঝলে বোঝা যায় software কীভাবে "group A বনাম group B"-কে সমীকরণে বদলায়, আর এটাই ML framework কীভাবে feature সাজায় তার সেতু।</p>
+<p class="terms"><strong>Key terms:</strong> <em>design matrix</em> = নকশা-ম্যাট্রিক্স · <em>encoding</em> = সংখ্যায় রূপান্তর · <em>features</em> = চলক/বৈশিষ্ট্য।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 6 done-when:</strong> you can explain, in Bangla, the least-squares idea, what a coefficient in multiple regression means ("effect holding others constant"), and why a t-test is really regression. Next: <code>07 - Quantiles, t-tests &amp; QQ plots.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

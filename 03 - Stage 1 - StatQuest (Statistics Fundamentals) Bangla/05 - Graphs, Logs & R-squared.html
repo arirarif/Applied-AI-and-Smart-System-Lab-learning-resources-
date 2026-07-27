@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 — Graphs, Logs &amp; R-squared (Videos 32–36) ⭐</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 5 — Graphs, Logs &amp; R-squared (Videos 32–36) <span class="star">⭐</span></h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> How to <em>show</em> data honestly, the log transform that tames huge numbers, confidence intervals, and R² — the number that says "how much did my model explain?" R² and confidence intervals show up in almost every results table you'll ever write.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> data-কে সৎভাবে কীভাবে <em>দেখাবে</em>, log রূপান্তর যা বিশাল সংখ্যাকে সামলায়, confidence interval, আর R² — যে সংখ্যা বলে "আমার model কতটা ব্যাখ্যা করল?" R² আর confidence interval তোমার প্রায় প্রতিটা results-টেবিলে আসবে।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>32. Bar Charts Are Better than Pie Charts</h3>
+<p class="meta">⏱ 1:45 · <a class="watch" href="https://www.youtube.com/watch?v=RiEZ_hEf96A&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=32">▶ watch</a></p>
+<p><strong>Theory:</strong> Human eyes compare <em>lengths</em> (bars) far more accurately than <em>angles/areas</em> (pie slices). So when you want readers to compare quantities, a bar chart communicates truthfully while a pie chart hides small differences. A tiny video with a big design lesson for your paper figures.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> মানুষের চোখ <em>দৈর্ঘ্য</em> (bar) অনেক বেশি নিখুঁতভাবে তুলনা করে, <em>কোণ/ক্ষেত্রফল</em> (pie-এর টুকরো) নয়। তাই পরিমাণ তুলনা করাতে চাইলে bar chart সৎভাবে বোঝায়, pie chart ছোট পার্থক্য লুকিয়ে ফেলে। ছোট ভিডিও, কিন্তু তোমার পেপারের figure-এর জন্য বড় শিক্ষা।</p>
+<p class="terms"><strong>Key terms:</strong> <em>bar chart</em> = দণ্ড-চিত্র · <em>pie chart</em> = বৃত্ত-চিত্র · <em>readability</em> = পাঠযোগ্যতা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>33. Boxplots Are Awesome</h3>
+<p class="meta">⏱ 2:33 · <a class="watch" href="https://www.youtube.com/watch?v=fHLhBnmwUM0&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=33">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>boxplot</strong> squeezes a whole distribution into one compact picture: the box spans the middle 50% (the interquartile range), the line inside is the median, the "whiskers" reach the typical range, and dots beyond are outliers. Perfect for comparing several groups side by side at a glance.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Boxplot</strong> একটা পুরো distribution-কে একটা ছোট্ট ছবিতে ধরে: box মাঝের ৫০% (interquartile range) দেখায়, ভেতরের রেখা median, "whisker"-গুলো স্বাভাবিক পরিসর ছোঁয়, আর তার বাইরের বিন্দুগুলো outlier। একনজরে কয়েকটা group পাশাপাশি তুলনা করার জন্য দারুণ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>boxplot</em> = বাক্স-চিত্র · <em>interquartile range (IQR)</em> = মাঝের ৫০% · <em>whisker</em> = বাহু · <em>outlier</em> = বিচ্ছিন্ন মান।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>34. Logs (Logarithms), Clearly Explained</h3>
+<p class="meta">⏱ 15:37 · <a class="watch" href="https://www.youtube.com/watch?v=VSi0Z04fWj0&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=34">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>logarithm</strong> answers "what power do I raise the base to, to get this number?" Its superpower in statistics: it <em>compresses</em> huge ranges (1 to 1,000,000 becomes 0 to 6) and turns multiplication into addition. That's why log scales tame skewed data, and why log-likelihoods (Module 8) are easier to work with than raw likelihoods.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Logarithm</strong> উত্তর দেয় "base-কে কত ঘাত দিলে এই সংখ্যা পাব?" statistics-এ এর মহাশক্তি: এটা বিশাল পরিসরকে <em>সংকুচিত</em> করে (১ থেকে ১০,০০,০০০ হয়ে যায় ০ থেকে ৬) আর গুণকে যোগে বদলায়। এ কারণেই log scale হেলানো data সামলায়, আর এ কারণেই log-likelihood (Module ৮) কাঁচা likelihood-এর চেয়ে সহজ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>logarithm</em> = লগ (ঘাতের উল্টো) · <em>log scale</em> = লগ মাপনী · <em>compress range</em> = পরিসর সংকোচন।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>35. Confidence Intervals, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 6:42 · <a class="watch" href="https://www.youtube.com/watch?v=TqOeMYtOc1w&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=35">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>confidence interval</strong> is a range around your estimate that likely contains the true value — e.g. "mean score = 72, 95% CI [68, 76]." A 95% CI means: if you repeated the study many times, about 95% of such intervals would capture the truth. It communicates uncertainty far more honestly than a single number, and non-overlapping CIs hint at a real difference.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Confidence interval</strong> হলো তোমার অনুমানের চারপাশে এমন একটা পরিসর যা সম্ভবত আসল মান ধরে রাখে — যেমন "গড় নম্বর = ৭২, ৯৫% CI [৬৮, ৭৬]।" ৯৫% CI মানে: গবেষণাটা বহুবার করলে এমন প্রায় ৯৫% পরিসর সত্যকে ধরত। একটা মাত্র সংখ্যার চেয়ে এটা অনিশ্চয়তা অনেক সৎভাবে বোঝায়, আর দুই CI না-মিললে (overlap না করলে) আসল পার্থক্যের ইঙ্গিত দেয়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>confidence interval (CI)</em> = আস্থা-পরিসর · <em>95% CI</em> = ৯৫% আস্থা · <em>overlap</em> = মিলে যাওয়া। <span class="star">⭐</span> <span class="bn">CESHK results-এ লাগবে।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>36. R-squared, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 11:01 · <a class="watch" href="https://www.youtube.com/watch?v=2AQKmw14mHM&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=36">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>R² (R-squared)</strong> tells you what <em>fraction of the variation</em> in your outcome your model explains, from 0 (explains nothing) to 1 (explains everything). R² = 0.7 means "my predictors account for 70% of the ups and downs; 30% is unexplained." It's the headline goodness-of-fit number for regression — but a high R² still doesn't prove causation.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>R² (R-squared)</strong> বলে তোমার model ফলাফলের <em>ভিন্নতার কত ভাগ</em> ব্যাখ্যা করে, ০ (কিছুই নয়) থেকে ১ (সব) পর্যন্ত। R² = ০.৭ মানে "আমার predictor-গুলো ওঠানামার ৭০% ব্যাখ্যা করে; ৩০% অব্যাখ্যাত।" এটা regression-এর প্রধান "কতটা ভালো মিলল" সংখ্যা — তবে বড় R²-ও কারণ প্রমাণ করে না।</p>
+<p class="terms"><strong>Key terms:</strong> <em>R-squared</em> = ব্যাখ্যাকৃত ভিন্নতার অনুপাত · <em>variation explained</em> = ব্যাখ্যাকৃত ওঠানামা · <em>goodness of fit</em> = কতটা ভালো মিলল। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 5 done-when:</strong> you can explain, in Bangla, what a boxplot shows, what "95% confidence interval" means, and what R² = 0.6 tells you. Next: <code>06 - Linear &amp; Multiple Regression.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 — Sampling, Standard Error &amp; Bootstrapping (Videos 25–31)</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 4 — Sampling, Standard Error &amp; Bootstrapping (Videos 25–31)</h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> Every estimate you make from a sample is a little uncertain. This module explains <em>how much</em> — the Central Limit Theorem, standard error, sample size, and the clever "bootstrap" trick that measures uncertainty using only your own data.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> নমুনা থেকে করা প্রতিটা অনুমানেই একটু অনিশ্চয়তা থাকে। এই module বলে <em>কতটা</em> — Central Limit Theorem, standard error, নমুনার আকার, আর চতুর "bootstrap" কৌশল যা শুধু তোমার নিজের data দিয়েই অনিশ্চয়তা মাপে।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>25. The Central Limit Theorem, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 7:35 · <a class="watch" href="https://www.youtube.com/watch?v=YAlJCEDH2uY&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=25">▶ watch</a></p>
+<p><strong>Theory:</strong> The <strong>Central Limit Theorem (CLT)</strong> is statistics' magic trick: no matter what shape your original data has (skewed, weird, anything), the <em>averages</em> of repeated samples form a <strong>normal distribution</strong>. This is <em>why</em> so many tests assume normality — you're testing means, and means are normal by the CLT. It's the bridge that makes most of statistics work.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Central Limit Theorem (CLT)</strong> হলো statistics-এর জাদু: তোমার মূল data-র আকৃতি যাই হোক (হেলানো, অদ্ভুত, যেকোনো কিছু), বারবার নেওয়া নমুনার <em>গড়গুলো</em> মিলে একটা <strong>normal distribution</strong> তৈরি করে। এ কারণেই এত test normality ধরে নেয় — তুমি তো mean নিয়ে কাজ করছ, আর CLT অনুযায়ী mean normal হয়। এটাই সেই সেতু যা বেশিরভাগ statistics-কে চালায়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>Central Limit Theorem</em> = কেন্দ্রীয় সীমা উপপাদ্য · <em>sampling distribution</em> = গড়ের বণ্টন · <em>normality</em> = normal হওয়া। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>26. The Difference Between Technical and Biological Replicates</h3>
+<p class="meta">⏱ 5:27 · <a class="watch" href="https://www.youtube.com/watch?v=Exk0OoRG0PQ&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=26">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Technical replicates</strong> = measuring the <em>same</em> subject multiple times (checks your instrument's noise). <strong>Biological replicates</strong> = measuring <em>different</em> subjects (checks real variation in the population). Confusing them fakes a bigger sample than you really have — a subtle but serious error. In your world: re-surveying the same student ≠ surveying a new student.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Technical replicate</strong> = <em>একই</em> বিষয়কে বারবার মাপা (যন্ত্রের noise যাচাই)। <strong>Biological replicate</strong> = <em>ভিন্ন ভিন্ন</em> বিষয় মাপা (population-এর আসল ভিন্নতা যাচাই)। দুটো গুলিয়ে ফেললে নমুনা আসলের চেয়ে বড় দেখায় — সূক্ষ্ম কিন্তু গুরুতর ভুল। তোমার ক্ষেত্রে: একই ছাত্রকে আবার survey করা ≠ নতুন ছাত্রকে survey করা।</p>
+<p class="terms"><strong>Key terms:</strong> <em>technical replicate</em> = একই বিষয়ের পুনরাবৃত্তি · <em>biological replicate</em> = ভিন্ন বিষয়ের নমুনা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>27. Sample Size and Effective Sample Size</h3>
+<p class="meta">⏱ 6:33 · <a class="watch" href="https://www.youtube.com/watch?v=67zCIqdeXpo&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=27">▶ watch</a></p>
+<p><strong>Theory:</strong> More data usually means more reliable estimates — but if your measurements are correlated (not truly independent), your <strong>effective sample size</strong> is smaller than the raw count. Ten answers from one chatty person aren't ten independent data points. Knowing your <em>effective</em> n keeps you from overstating confidence.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> বেশি data মানে সাধারণত বেশি নির্ভরযোগ্য অনুমান — কিন্তু তোমার মাপগুলো যদি পরস্পর সম্পর্কিত হয় (সত্যিকারভাবে স্বাধীন না হয়), তাহলে তোমার <strong>effective sample size</strong> কাঁচা সংখ্যার চেয়ে ছোট। এক বাচাল ব্যক্তির দশটা উত্তর দশটা স্বাধীন data নয়। <em>effective</em> n জানলে অতিরিক্ত আত্মবিশ্বাস দেখানো থেকে বাঁচবে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>sample size (n)</em> = নমুনার সংখ্যা · <em>effective sample size</em> = কার্যকর নমুনা · <em>independence</em> = স্বাধীনতা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>28. Standard Deviation vs Standard Error</h3>
+<p class="meta">⏱ 2:52 · <a class="watch" href="https://www.youtube.com/watch?v=A82brFpdr9g&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=28">▶ watch</a></p>
+<p><strong>Theory:</strong> People mix these up constantly. <strong>Standard deviation</strong> describes the spread of the <em>data itself</em>. <strong>Standard error</strong> describes the spread of an <em>estimate</em> (like the mean) — how much your sample mean would jump around if you re-collected data. SE shrinks as sample size grows; SD does not. Different questions, different tools.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> এই দুটো মানুষ সবসময় গুলিয়ে ফেলে। <strong>Standard deviation</strong> <em>data-র নিজের</em> ছড়ানো বর্ণনা করে। <strong>Standard error</strong> একটা <em>অনুমানের</em> (যেমন mean-এর) ছড়ানো বর্ণনা করে — আবার data নিলে তোমার sample mean কতটা লাফাত। নমুনা বড় হলে SE কমে; SD কমে না। আলাদা প্রশ্ন, আলাদা যন্ত্র।</p>
+<p class="terms"><strong>Key terms:</strong> <em>standard deviation</em> = data-র ছড়ানো · <em>standard error</em> = অনুমানের ছড়ানো।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>29. The Standard Error, Clearly Explained</h3>
+<p class="meta">⏱ 11:44 · <a class="watch" href="https://www.youtube.com/watch?v=XNgt7F6FqDU&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=29">▶ watch</a></p>
+<p><strong>Theory:</strong> A deeper look at <strong>standard error</strong>: it's essentially the standard deviation of your <em>sampling distribution</em> (the distribution of sample means from #25). It quantifies "how far off might my estimate be?" and feeds directly into confidence intervals and error bars on graphs. Smaller SE = a more trustworthy estimate.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Standard error</strong>-এর গভীর দেখা: এটা মূলত তোমার <em>sampling distribution</em>-এর (মানে #২৫-এর sample-গড়ের বণ্টনের) standard deviation। এটা মাপে "আমার অনুমান কতটা ভুল হতে পারে?" আর সরাসরি confidence interval ও graph-এর error bar-এ কাজে লাগে। ছোট SE = বেশি বিশ্বাসযোগ্য অনুমান।</p>
+<p class="terms"><strong>Key terms:</strong> <em>standard error</em> = অনুমানের মান বিচ্যুতি · <em>error bar</em> = graph-এর অনিশ্চয়তার দাগ।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>30. Bootstrapping Main Ideas</h3>
+<p class="meta">⏱ 9:27 · <a class="watch" href="https://www.youtube.com/watch?v=Xz0x-8-cgaQ&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=30">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Bootstrapping</strong> measures uncertainty without any formula: repeatedly <em>resample</em> your own dataset (draw values with replacement), recompute your statistic each time, and watch how much it varies. That spread estimates the standard error or confidence interval — even for weird statistics where no neat formula exists. Powerful and intuitive.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Bootstrapping</strong> কোনো সূত্র ছাড়াই অনিশ্চয়তা মাপে: তোমার নিজের dataset থেকে বারবার <em>পুনঃনমুনা</em> নাও (ফেরত-সহ মান তোলো), প্রতিবার তোমার পরিসংখ্যান নতুন করে হিসাব করো, আর দেখো কতটা বদলায়। সেই ছড়ানোই standard error বা confidence interval অনুমান করে — এমনকি এমন অদ্ভুত পরিসংখ্যানের জন্যও যেখানে কোনো সুন্দর সূত্র নেই। শক্তিশালী ও সহজবোধ্য।</p>
+<p class="terms"><strong>Key terms:</strong> <em>bootstrapping</em> = পুনঃনমুনা কৌশল · <em>resample with replacement</em> = ফেরত-সহ নমুনা তোলা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>31. Using Bootstrapping to Calculate p-values</h3>
+<p class="meta">⏱ 8:08 · <a class="watch" href="https://www.youtube.com/watch?v=N4ZQQqyIf6k&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=31">▶ watch</a></p>
+<p><strong>Theory:</strong> You can get a <strong>p-value by bootstrapping</strong> too: simulate the "no effect" world by shuffling/resampling, count how often the simulated result is as extreme as your real one, and that fraction <em>is</em> your p-value. It's a computer-powered alternative to formula-based tests, and it works when assumptions (like normality) don't hold.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Bootstrapping দিয়ে p-value</strong>-ও বের করা যায়: shuffle/resample করে "প্রভাব নেই" জগৎ simulate করো, গোনো simulate-করা ফল কতবার তোমার আসল ফলের মতো চরম হয়, সেই ভগ্নাংশই তোমার p-value। এটা সূত্র-ভিত্তিক test-এর কম্পিউটার-চালিত বিকল্প, আর normality-র মতো শর্ত না মানলেও কাজ করে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>simulation</em> = অনুকরণ · <em>shuffle</em> = এলোমেলো সাজানো · <em>empirical p-value</em> = গণনা-ভিত্তিক p-value।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 4 done-when:</strong> you can explain, in Bangla, why the CLT lets us assume normality, the SD-vs-SE difference, and the one-line idea of bootstrapping. Next: <code>05 - Graphs, Logs &amp; R-squared.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

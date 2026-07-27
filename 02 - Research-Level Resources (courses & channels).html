@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 9 Stages of Becoming an AI Researcher — Resource Board</title>
+<style>
+:root{
+  --bg:#0b0e1a; --panel:#131830; --panel2:#0f1428; --ink:#e8ecff; --dim:#98a2c8; --line:#252b4d;
+  --gold:#ffd166; --teal:#34d399; --red:#f87171; --blue:#60a5fa; --amber:#fbbf24; --purple:#c084fc;
+  --pink:#f472b6; --sky:#38bdf8; --orange:#fb923c; --lime:#a3e635; --green:#4ade80;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 80px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0b0e1aee,#0b0e1acc);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 22px}
+.hrow{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.htitle{font-size:1.05rem;font-weight:800}
+.htitle .bn{color:var(--dim);font-weight:600;font-size:.8rem;display:block}
+.pbar{flex:1;min-width:180px;height:10px;background:var(--panel);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.pfill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .4s}
+.pcount{font-size:.85rem;color:var(--dim);font-weight:700;white-space:nowrap}
+
+/* hero */
+.hero{padding:44px 0 8px;text-align:center}
+.hero h1{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:900;background:linear-gradient(90deg,var(--gold),var(--pink),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);margin-top:10px;max-width:760px;margin-left:auto;margin-right:auto}
+.hero .quote{margin:18px auto 0;max-width:820px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px;text-align:left;font-size:.95rem}
+.prio{margin:14px auto 0;max-width:820px;font-size:.85rem;color:var(--dim)}
+.prio b{color:var(--red)}
+
+/* stage cards */
+.stage{margin-top:38px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0006}
+.sbar{height:5px;width:100%}
+.shead{display:flex;align-items:center;gap:16px;padding:20px 24px 6px;flex-wrap:wrap}
+.snum{font-size:2rem;font-weight:900;width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0b0e1a}
+.stitles{flex:1;min-width:220px}
+.skicker{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.sname{font-size:1.3rem;font-weight:850}
+.schan{font-size:.9rem;color:var(--dim);font-weight:600}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.9rem}
+.sdone{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--dim);cursor:pointer;user-select:none;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+.sdone input{accent-color:var(--teal);width:16px;height:16px;cursor:pointer}
+.sbody{padding:10px 24px 24px}
+.purpose{margin:10px 0 4px;font-size:1rem}
+.purpose b{font-weight:850}
+.note{color:var(--dim);font-size:.9rem;margin-bottom:6px}
+.lbl{font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 8px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:.85rem;font-weight:600}
+.chip.skip{border-color:#5b2330;color:#f1a3b0;background:#2a1420;text-decoration:line-through;text-decoration-thickness:1px}
+.outcome{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.outcome .lbl{margin-top:0}
+.outcome blockquote{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:8px 0;color:var(--ink);font-style:italic}
+.outcome p{font-size:.95rem}
+.yt{margin-top:18px;border:1px dashed #3a4170;border-radius:14px;padding:14px 16px;background:#0d1226}
+.yt .lbl{margin-top:0;color:var(--sky)}
+.ytrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ytbtn{display:inline-flex;align-items:center;gap:8px;background:#1a2142;border:1px solid #2e3768;border-radius:10px;padding:8px 14px;font-size:.86rem;font-weight:700;text-decoration:none;transition:.15s}
+.ytbtn:hover{background:#232c58;border-color:var(--sky);transform:translateY(-1px)}
+.ytbtn .dur{font-size:.72rem;font-weight:800;background:#0b0e1a;border-radius:6px;padding:2px 7px;color:var(--gold)}
+.ytbtn .play{color:#ff5b5b}
+.ytnote{font-size:.75rem;color:var(--dim);margin-top:8px}
+
+/* fork banner */
+.fork{margin-top:38px;text-align:center;color:var(--dim);font-weight:800;letter-spacing:2px;font-size:.85rem;text-transform:uppercase}
+.fork span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 18px}
+
+/* table */
+.tblwrap{margin-top:46px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;overflow-x:auto}
+.tblwrap h2{font-size:1.25rem;font-weight:850;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th{color:var(--dim);text-transform:uppercase;font-size:.72rem;letter-spacing:1.5px;text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td.stcol{font-weight:900;color:var(--gold)}
+
+/* suggestion */
+.sugg{margin-top:38px;background:linear-gradient(135deg,#1c1530,#131830);border:1px solid #3d2e63;border-left:5px solid var(--purple);border-radius:18px;padding:24px}
+.sugg h2{font-size:1.15rem;font-weight:850;margin-bottom:10px}
+.sugg p{font-size:.96rem;margin-bottom:10px}
+.sugg p:last-child{margin-bottom:0}
+
+footer{margin-top:50px;text-align:center;color:var(--dim);font-size:.8rem;border-top:1px solid var(--line);padding-top:20px}
+footer a{color:var(--sky)}
+@media(max-width:640px){.shead{gap:10px}.snum{width:46px;height:46px;font-size:1.5rem}}
+</style>
+</head>
+<body>
+
+<header><div class="hrow">
+  <div class="htitle">🎓 9 Stages → AI Researcher<span class="bn">গবেষক হওয়ার ৯ ধাপ — টিক দিলে সেভ থাকবে</span></div>
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  <div class="pcount" id="pcount">0 / 10 done</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="hero">
+  <h1>Different Stages of Becoming a Researcher</h1>
+  <p class="sub">Companion board to <b>02 - Research-Level Resources (courses &amp; channels).md</b> — same content, same order, now with every real YouTube playlist linked and timed.</p>
+  <div class="quote">If your <b>ultimate goal is to become an AI researcher and get into a strong funded PhD</b>, then don't think of these as "10 YouTube channels." Think of them as <b>different stages of becoming a researcher</b>. Each has a specific purpose.</div>
+  <p class="prio">⏳ Reminder from the priority check: <b>CESHK first (due Oct 15)</b> — this board is a menu with scheduled entry points, not a today-list. Active now: Stage 1 (inside the pipeline) + Stage 9 (5 min/week).</p>
+</div>
+
+<!-- ═══════════ STAGE 1 ═══════════ -->
+<section class="stage" data-stage="s1">
+  <div class="sbar" style="background:var(--green)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--green)">①</div>
+    <div class="stitles">
+      <div class="skicker">Stage 1 · Build the Mathematical Intuition</div>
+      <div class="sname">StatQuest <span style="font-size:.8rem;color:var(--dim)">(First)</span></div>
+      <div class="schan">Josh Starmer · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose"><b>Purpose:</b> Learn <b>why</b> machine learning algorithms work.</p>
+    <p class="note">Don't worry about coding yet.</p>
+    <div class="lbl">What to watch</div>
+    <div class="chips"><span class="chip">Statistics</span><span class="chip">Probability</span><span class="chip">Linear Regression</span><span class="chip">Logistic Regression</span><span class="chip">Decision Trees</span><span class="chip">Random Forest</span><span class="chip">SVM</span><span class="chip">KNN</span><span class="chip">Naive Bayes</span><span class="chip">PCA</span><span class="chip">Clustering</span><span class="chip">Neural Network basics</span></div>
+    <div class="lbl">Skip</div>
+    <div class="chips"><span class="chip skip">Bioinformatics</span><span class="chip skip">R Programming</span><span class="chip skip">Genomics</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>After finishing StatQuest you'll understand things like:</p>
+      <blockquote>Why does gradient descent work?</blockquote>
+      <blockquote>Why is cross entropy used?</blockquote>
+      <blockquote>What is overfitting?</blockquote>
+      <blockquote>Why PCA reduces dimensions?</blockquote>
+      <p>Most beginners never understand these concepts deeply.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual playlists</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9" target="_blank"><span class="play">▶</span> Statistics Fundamentals <span class="dur">≈ 8 h</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF" target="_blank"><span class="play">▶</span> Machine Learning playlist <span class="dur">69 videos · ≈ 15 h</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/@statquest" target="_blank">🏠 Channel: @statquest</a>
+        <a class="ytbtn" href="https://statquest.org/video-index/" target="_blank">🗂 Full video index (statquest.org)</a>
+      </div>
+      <p class="ytnote">Videos are 8–20 min each — perfect one-concept-per-sitting size. BAM! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 2 ═══════════ -->
+<section class="stage" data-stage="s2">
+  <div class="sbar" style="background:var(--red)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--red)">②</div>
+    <div class="stitles">
+      <div class="skicker">Stage 2 · Learn Machine Learning Properly</div>
+      <div class="sname">Stanford CS229</div>
+      <div class="schan">Andrew Ng · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">This is where machine learning becomes <b>mathematical</b>.</p>
+    <p class="note">StatQuest gave intuition. CS229 gives the mathematics.</p>
+    <div class="lbl">Watch the entire lecture series — Topics</div>
+    <div class="chips"><span class="chip">Linear Algebra review</span><span class="chip">Probability review</span><span class="chip">Linear Regression</span><span class="chip">Logistic Regression</span><span class="chip">Generative Learning</span><span class="chip">Naive Bayes</span><span class="chip">SVM</span><span class="chip">Kernel Methods</span><span class="chip">Decision Trees</span><span class="chip">Ensemble Learning</span><span class="chip">PCA</span><span class="chip">ICA</span><span class="chip">EM Algorithm</span><span class="chip">Gaussian Mixture Models</span><span class="chip">Reinforcement Learning</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll understand the derivations and optimization behind classical ML algorithms.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual course</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" target="_blank"><span class="play">▶</span> CS229 Full Course (Autumn 2018) <span class="dur">20 lectures · ≈ 27 h</span></a>
+        <a class="ytbtn" href="https://cs229.stanford.edu/" target="_blank">🏛 Course site + lecture notes (cs229.stanford.edu)</a>
+      </div>
+      <p class="ytnote">Each lecture ≈ 80 min. The famous CS229 lecture notes (free PDFs on the course site) are half the value — read them alongside.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 3 ═══════════ -->
+<section class="stage" data-stage="s3">
+  <div class="sbar" style="background:var(--blue)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--blue)">③</div>
+    <div class="stitles">
+      <div class="skicker">Stage 3 · Learn Deep Learning</div>
+      <div class="sname">MIT 6.S191</div>
+      <div class="schan">Alexander Amini &amp; team · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">Now move into neural networks.</p>
+    <div class="lbl">Watch everything — Topics</div>
+    <div class="chips"><span class="chip">Neural Networks</span><span class="chip">CNN</span><span class="chip">RNN</span><span class="chip">LSTM</span><span class="chip">GAN</span><span class="chip">Reinforcement Learning</span><span class="chip">Diffusion Models</span><span class="chip">Ethics</span><span class="chip">Intro to LLMs</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll understand the foundations of deep learning before specializing.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual course</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI" target="_blank"><span class="play">▶</span> 6.S191 lecture playlist (updated every year) <span class="dur">≈ 10 lectures/yr · ≈ 8–10 h</span></a>
+        <a class="ytbtn" href="https://introtodeeplearning.com/" target="_blank">🏛 Slides + software labs (introtodeeplearning.com)</a>
+      </div>
+      <p class="ytnote">Watch the latest year's run — the playlist keeps all editions; each lecture ≈ 45–60 min. The Colab labs on the site are the practical half.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 4 ═══════════ -->
+<section class="stage" data-stage="s4">
+  <div class="sbar" style="background:var(--amber)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--amber)">④</div>
+    <div class="stitles">
+      <div class="skicker">Stage 4 · Learn PyTorch by Building Models</div>
+      <div class="sname">Aladdin Persson</div>
+      <div class="schan">YouTube · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">This is where theory meets code.</p>
+    <div class="lbl">Watch</div>
+    <div class="chips"><span class="chip">PyTorch playlist</span><span class="chip">CNN implementation</span><span class="chip">RNN</span><span class="chip">LSTM</span><span class="chip">ResNet</span><span class="chip">U-Net</span><span class="chip">GAN</span><span class="chip">Diffusion</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll be comfortable implementing research models.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual playlists</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLhhyoLH6IjfxeoooqP9rhU3HJIAVAJ3Vz" target="_blank"><span class="play">▶</span> PyTorch Tutorials (basics → ResNet/EfficientNet) <span class="dur">70+ videos</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/@AladdinPersson" target="_blank">🏠 Channel: @AladdinPersson (GANs, U-Net, more playlists)</a>
+        <a class="ytbtn" href="https://github.com/aladdinpersson/Machine-Learning-Collection" target="_blank">💻 All code: Machine-Learning-Collection (GitHub)</a>
+      </div>
+      <p class="ytnote">Every video's code lives in his GitHub repo — type it yourself, don't copy-paste.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 5 ═══════════ -->
+<section class="stage" data-stage="s5">
+  <div class="sbar" style="background:var(--purple)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--purple)">⑤</div>
+    <div class="stitles">
+      <div class="skicker">Stage 5 · Implement Famous Papers</div>
+      <div class="sname">Umar Jamil</div>
+      <div class="schan">YouTube · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">Now don't just use libraries—build models yourself.</p>
+    <div class="lbl">Watch</div>
+    <div class="chips"><span class="chip">Transformer from scratch</span><span class="chip">GPT from scratch</span><span class="chip">BERT</span><span class="chip">Llama</span><span class="chip">Attention mechanism</span><span class="chip">Diffusion</span><span class="chip">Tokenizer</span><span class="chip">Positional Encoding</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll understand the architecture of modern AI systems.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual videos (his famous from-scratch marathons)</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/@umarjamilai/videos" target="_blank">🏠 Channel: @umarjamilai</a>
+        <a class="ytbtn" href="https://umarjamil.org/videos" target="_blank">🗂 Full video list (umarjamil.org/videos)</a>
+        <a class="ytbtn" href="https://www.youtube.com/@umarjamilai/search?query=attention%20is%20all%20you%20need" target="_blank"><span class="play">▶</span> "Attention Is All You Need" explained <span class="dur">≈ 1 h</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/@umarjamilai/search?query=coding%20a%20transformer%20from%20scratch" target="_blank"><span class="play">▶</span> Coding a Transformer from scratch <span class="dur">≈ 3 h</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/@umarjamilai/search?query=llama" target="_blank"><span class="play">▶</span> LLaMA explained + LLaMA 2 from scratch <span class="dur">≈ 1 h + ≈ 3 h</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/@umarjamilai/search?query=bert" target="_blank"><span class="play">▶</span> BERT explained <span class="dur">≈ 1 h</span></a>
+        <a class="ytbtn" href="https://www.youtube.com/@umarjamilai/search?query=stable%20diffusion" target="_blank"><span class="play">▶</span> Coding Stable Diffusion from scratch <span class="dur">≈ 5 h</span></a>
+        <a class="ytbtn" href="https://github.com/hkproj" target="_blank">💻 All code: github.com/hkproj (pytorch-transformer, pytorch-llama, pytorch-stable-diffusion)</a>
+      </div>
+      <p class="ytnote">These are long single videos, not playlists — one video = one paper, implemented line by line.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fork"><span>⬇ Stage 6 is a FORK — pick your specialization ⬇</span></div>
+
+<!-- ═══════════ STAGE 6A ═══════════ -->
+<section class="stage" data-stage="s6a">
+  <div class="sbar" style="background:var(--pink)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--pink)">⑥</div>
+    <div class="stitles">
+      <div class="skicker">Stage 6A · Specialize in Computer Vision</div>
+      <div class="sname">Stanford CS231n</div>
+      <div class="schan">Fei-Fei Li · Justin Johnson · Serena Yeung · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">If you're interested in images, medical imaging, robotics, autonomous driving, etc.</p>
+    <div class="lbl">Watch the full course</div>
+    <div class="chips"><span class="chip">CNN</span><span class="chip">ResNet</span><span class="chip">Detection</span><span class="chip">Segmentation</span><span class="chip">Vision Transformers</span><span class="chip">Self-Supervised Learning</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll have graduate-level knowledge of computer vision.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual course</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk" target="_blank"><span class="play">▶</span> CS231n Spring 2017 playlist <span class="dur">16 lectures · ≈ 19 h</span></a>
+        <a class="ytbtn" href="https://cs231n.stanford.edu/" target="_blank">🏛 Course site + assignments (cs231n.stanford.edu)</a>
+        <a class="ytbtn" href="https://cs231n.github.io/" target="_blank">📖 The famous course notes (cs231n.github.io)</a>
+      </div>
+      <p class="ytnote">2017 is the classic recorded run; newer topics (ViT, self-supervised) are covered in the current course notes/slides on the site.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 6B ═══════════ -->
+<section class="stage" data-stage="s6b">
+  <div class="sbar" style="background:var(--sky)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--sky)">⑦</div>
+    <div class="stitles">
+      <div class="skicker">Stage 6B · Specialize in NLP &amp; LLMs</div>
+      <div class="sname">Stanford CS224N</div>
+      <div class="schan">Christopher Manning · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">If you're interested in ChatGPT, translation, search, or language models.</p>
+    <div class="lbl">Watch</div>
+    <div class="chips"><span class="chip">Word Embeddings</span><span class="chip">Attention</span><span class="chip">Transformer</span><span class="chip">BERT</span><span class="chip">GPT</span><span class="chip">Retrieval</span><span class="chip">RAG</span><span class="chip">LLMs</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll understand modern NLP at a graduate level.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual course</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ" target="_blank"><span class="play">▶</span> CS224N Winter 2021 playlist <span class="dur">≈ 20 lectures · ≈ 24 h</span></a>
+        <a class="ytbtn" href="https://web.stanford.edu/class/cs224n/" target="_blank">🏛 Course site + assignments (web.stanford.edu/class/cs224n)</a>
+      </div>
+      <p class="ytnote">Includes guest lectures (low-resource MT, BERT, scaling LLMs). Lecture 9 — Self-Attention &amp; Transformers — is the one everyone rewatches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 7 ═══════════ -->
+<section class="stage" data-stage="s7">
+  <div class="sbar" style="background:var(--orange)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--orange)">⑧</div>
+    <div class="stitles">
+      <div class="skicker">Stage 7 · Learn Practical LLM Engineering</div>
+      <div class="sname">DeepLearning.AI</div>
+      <div class="schan">Founded by Andrew Ng · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">This is not about theory—it's about using modern AI tools.</p>
+    <div class="lbl">Watch</div>
+    <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">AI Agents</span><span class="chip">RAG</span><span class="chip">MCP</span><span class="chip">Production LLMs</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll know how companies build AI applications.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual resources</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/@Deeplearningai" target="_blank">🏠 Channel: @Deeplearningai</a>
+        <a class="ytbtn" href="https://www.deeplearning.ai/short-courses/" target="_blank">🎓 Free short courses (deeplearning.ai/short-courses) <span class="dur">1–2 h each</span></a>
+      </div>
+      <p class="ytnote">The short courses (not just the channel) are the real product — free, hands-on, always updated with the newest tools.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 8 ═══════════ -->
+<section class="stage" data-stage="s8">
+  <div class="sbar" style="background:var(--lime)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--lime)">⑨</div>
+    <div class="stitles">
+      <div class="skicker">Stage 8 · Read Research Papers</div>
+      <div class="sname">Yannic Kilcher</div>
+      <div class="schan">YouTube · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">Now start following new papers.</p>
+    <div class="lbl">Watch explanations of</div>
+    <div class="chips"><span class="chip">NeurIPS</span><span class="chip">ICML</span><span class="chip">ICLR</span><span class="chip">CVPR</span><span class="chip">ICCV</span><span class="chip">ACL</span><span class="chip">EMNLP</span></div>
+    <p class="note" style="margin-top:10px">Don't try to watch everything. Pick papers related to your research interests.</p>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll learn how to read, critique, and think about research.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual channel</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/@YannicKilcher" target="_blank">🏠 Channel: @YannicKilcher <span class="dur">paper videos ≈ 30–60 min</span></a>
+      </div>
+      <p class="ytnote">Best used per-paper: read the paper yourself first (3-pass method), then watch his breakdown and compare notes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 9 ═══════════ -->
+<section class="stage" data-stage="s9">
+  <div class="sbar" style="background:var(--teal)"></div>
+  <div class="shead">
+    <div class="snum" style="background:var(--teal)">⑩</div>
+    <div class="stitles">
+      <div class="skicker">Stage 9 · Stay Updated</div>
+      <div class="sname">Two Minute Papers</div>
+      <div class="schan">Károly Zsolnai-Fehér · <span class="stars">★★★★★</span></div>
+    </div>
+    <label class="sdone"><input type="checkbox"> Stage done</label>
+  </div>
+  <div class="sbody">
+    <p class="purpose">This isn't for learning fundamentals. It's for staying current.</p>
+    <div class="lbl">Watch a few videos each week to see</div>
+    <div class="chips"><span class="chip">New LLMs</span><span class="chip">New image models</span><span class="chip">Robotics</span><span class="chip">Computer Vision</span><span class="chip">Multimodal AI</span></div>
+    <div class="outcome">
+      <div class="lbl">Outcome</div>
+      <p>You'll know what's happening in AI without reading every paper yourself.</p>
+    </div>
+    <div class="yt">
+      <div class="lbl">📺 The actual channel</div>
+      <div class="ytrow">
+        <a class="ytbtn" href="https://www.youtube.com/@TwoMinutePapers" target="_blank">🏠 Channel: @TwoMinutePapers <span class="dur">≈ 5–8 min/video</span></a>
+      </div>
+      <p class="ytnote">⭐ The only stage that starts TODAY — one video with your tea. "What a time to be alive!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TABLE ═══════════ -->
+<div class="tblwrap">
+  <h2>Here's the roadmap in one table</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Resource</th><th>Goal</th></tr></thead>
+    <tbody>
+      <tr><td class="stcol">1</td><td>StatQuest</td><td>Statistics &amp; ML intuition</td></tr>
+      <tr><td class="stcol">2</td><td>Stanford CS229</td><td>Classical ML theory</td></tr>
+      <tr><td class="stcol">3</td><td>MIT 6.S191</td><td>Deep learning foundations</td></tr>
+      <tr><td class="stcol">4</td><td>Aladdin Persson</td><td>PyTorch &amp; implementation</td></tr>
+      <tr><td class="stcol">5</td><td>Umar Jamil</td><td>Build modern models from scratch</td></tr>
+      <tr><td class="stcol">6</td><td>Stanford CS231n</td><td>Computer Vision specialization</td></tr>
+      <tr><td class="stcol">6</td><td>Stanford CS224N</td><td>NLP/LLM specialization</td></tr>
+      <tr><td class="stcol">7</td><td>DeepLearning.AI</td><td>LLM engineering &amp; AI applications</td></tr>
+      <tr><td class="stcol">8</td><td>Yannic Kilcher</td><td>Research paper understanding</td></tr>
+      <tr><td class="stcol">9</td><td>Two Minute Papers</td><td>Keep up with the latest research</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════ SUGGESTION ═══════════ -->
+<div class="sugg">
+  <h2>💜 One suggestion for your situation</h2>
+  <p>Because you've shared that your long-term objective is <b>publishing strong papers and earning a funded PhD</b>, I'd make one small adjustment to this roadmap: <b>don't rush into LLM engineering (LangChain, AI agents, etc.)</b>. Those skills are valuable for industry, but they won't strengthen your research foundation as much as mathematics, classical ML, deep learning, and paper implementation.</p>
+  <p>If you spend the next 12–18 months mastering <b>StatQuest → CS229 → MIT 6.S191 → PyTorch → one specialization (CS231n or CS224N)</b> while simultaneously working on research projects, you'll build a much stronger profile for research than someone who only knows how to assemble AI applications.</p>
+</div>
+
+<footer>
+  Total core path ≈ <b>85–100 hours of video</b> (StatQuest ≈23h · CS229 ≈27h · 6.S191 ≈9h · one specialization ≈19–24h) + implementation time on top.<br>
+  Durations marked ≈ are estimates from playlist sizes · links verified 2026-07-19 · phase-mapped plan: <a href="02 - Research-Level Resources (courses &amp; channels).md">02 - Research-Level Resources (courses &amp; channels).md</a> · ticks save in this browser
+</footer>
+
+</div>
+
+<script>
+const KEY='researchStages9-v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const boxes=[...document.querySelectorAll('.stage')];
+function refresh(){
+  const done=boxes.filter(s=>s.querySelector('input').checked).length;
+  document.getElementById('pfill').style.width=(done/boxes.length*100)+'%';
+  document.getElementById('pcount').textContent=done+' / '+boxes.length+' done';
+}
+boxes.forEach(s=>{
+  const id=s.dataset.stage, cb=s.querySelector('input');
+  cb.checked=!!state[id];
+  cb.addEventListener('change',()=>{state[id]=cb.checked;localStorage.setItem(KEY,JSON.stringify(state));refresh();});
+});
+refresh();
+</script>
+</body>
+</html>

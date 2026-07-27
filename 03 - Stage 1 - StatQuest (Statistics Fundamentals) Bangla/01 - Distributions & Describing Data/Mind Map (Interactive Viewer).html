@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Map — Module 01: Distributions &amp; Describing Data</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --dim:#8b949e;
+    --accent:#f2cc60; --bn:#7ee787;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; padding:28px 18px 60px;}
+  .wrap{max-width:900px; margin:0 auto;}
+  h1{font-size:1.45rem; margin-bottom:4px;}
+  h1 .chip{display:inline-block; background:var(--accent); color:#1a1a1a; font-size:.7rem; font-weight:700; border-radius:999px; padding:3px 10px; vertical-align:middle; margin-right:8px;}
+  .sub{color:var(--dim); font-size:.85rem; margin-bottom:18px;}
+  .controls{margin-bottom:14px; display:flex; gap:8px;}
+  .controls button{background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 14px; cursor:pointer; font-size:.8rem;}
+  .controls button:hover{border-color:var(--accent);}
+  .root{background:linear-gradient(135deg,#2d2308,#161b22); border:1px solid var(--accent); border-radius:12px; padding:14px 18px; font-weight:700; font-size:1.05rem; margin-bottom:14px;}
+  details{border-left:2px solid var(--line); margin:6px 0 6px 10px; padding-left:14px;}
+  details.top{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:10px 14px; margin:10px 0;}
+  summary{cursor:pointer; font-weight:600; padding:4px 0; list-style:none;}
+  summary::before{content:"▸ "; color:var(--accent);}
+  details[open] > summary::before{content:"▾ ";}
+  details.top > summary{font-size:1rem;}
+  .bn{display:block; color:var(--bn); font-size:.82rem; font-weight:400; margin:2px 0 4px 18px;}
+  .leaf{color:var(--dim); font-size:.88rem; padding:3px 0 3px 4px;}
+  .leaf::before{content:"• "; color:var(--accent);}
+  .mid > summary{font-size:.92rem; color:var(--text);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="chip">MODULE 01</span>Mind Map — Distributions &amp; Describing Data</h1>
+  <div class="sub">NotebookLM mind map · ৮টা ভিডিও · সবুজ লাইন = সহজ বাংলায় · ক্লিক করে খোলো-বন্ধ করো · JSON: <code>Mind Map (EN).json</code></div>
+  <div class="controls">
+    <button onclick="setAll(true)">সব খোলো (Expand all)</button>
+    <button onclick="setAll(false)">সব বন্ধ (Collapse all)</button>
+  </div>
+  <div class="root">🧠 Statistics Fundamentals (StatQuest) — Module 01</div>
+  <div id="tree"></div>
+</div>
+<script>
+const DATA = {"name":"Statistics Fundamentals (StatQuest)","children":[{"name":"Histograms","children":[{"name":"Definition","children":[{"name":"Dividing range into bins"},{"name":"Stacking measurements in bins"}]},{"name":"Usage","children":[{"name":"Predict probability of future measurements"},{"name":"Justify distribution choice"}]},{"name":"Bin Width","children":[{"name":"Too narrow: no insight"},{"name":"Too wide: loses detail"},{"name":"Trial and error required"}]}]},{"name":"Probability Distributions","children":[{"name":"Core Concept","children":[{"name":"Shows how probabilities are distributed"},{"name":"High parts: more likely"},{"name":"Low parts: less likely"}]},{"name":"Histogram vs. Curve","children":[{"name":"Curve is a continuous approximation"},{"name":"Curves allow calculus/precise calculation"},{"name":"Curves handle missing data bins"}]}]},{"name":"Normal Distribution","children":[{"name":"Characteristics","children":[{"name":"Bell-shaped curve"},{"name":"Symmetrical"},{"name":"Gaussian distribution"}]},{"name":"Defining Parameters","children":[{"name":"Mean: centers the curve"},{"name":"Standard Deviation: determines width and height"}]},{"name":"Rules","children":[{"name":"95% fall within +/- 2 Standard Deviations"}]}]},{"name":"Mean, Median, and Mode","children":[{"name":"Normal Distribution Property","children":[{"name":"All three are identical when distribution is normal"}]}]},{"name":"Exponential Distribution","children":[{"name":"Purpose","children":[{"name":"Estimating time between two events"}]},{"name":"Defining Parameter","children":[{"name":"Rate (e.g., 0.1)"}]}]},{"name":"Population and Estimated Parameters","children":[{"name":"Definitions","children":[{"name":"Population: every possible unit"},{"name":"Sample: small subset of population"}]},{"name":"Symbols","children":[{"name":"Mu (μ): population mean"},{"name":"X-bar: estimated/sample mean"},{"name":"Sigma (σ): population standard deviation"}]},{"name":"Confidence","children":[{"name":"More data increases accuracy"},{"name":"Quantified via p-values and confidence intervals"}]},{"name":"Reproducibility","children":[{"name":"Estimates help predict future experiment results"}]}]},{"name":"Calculating Mean, Variance, and SD","children":[{"name":"Mean Calculation","children":[{"name":"Sum of measurements / number of measurements"}]},{"name":"Variance (Spread)","children":[{"name":"Calculation: Average of squared differences"},{"name":"Population Variance: Divide by n"},{"name":"Estimated Variance: Divide by n - 1 (compensates for sample mean)"},{"name":"Squaring: ensures all terms are positive"}]},{"name":"Standard Deviation","children":[{"name":"Square root of variance"},{"name":"Returns to original units (not squared)"},{"name":"Plottable on data graphs"}]}]},{"name":"Statistical Models","children":[{"name":"Purpose","children":[{"name":"Explore relationships between variables"},{"name":"Make predictions for unmeasured data"}]},{"name":"Form","children":[{"name":"Mathematical equations (e.g., lines)"},{"name":"Approximations of real data"}]},{"name":"Complexity","children":[{"name":"Simple: single variable"},{"name":"Complex: multiple genes/variables"}]}]}]};
+
+// সহজ বাংলায় — one line per top branch
+const BN = {
+  "Histograms":"সংখ্যাগুলোকে সমান ভাগে (bin) ভাগ করে bar-ছবি — data-র আকৃতি দেখার প্রথম উপায়।",
+  "Probability Distributions":"অসীম data-র মসৃণ curve — কোন মান কতটা সম্ভব তা বলে; curve-এর নিচের ক্ষেত্রফল = সম্ভাবনা।",
+  "Normal Distribution":"ঘণ্টা-আকৃতির বিখ্যাত curve — mean আর SD, এই ২টা সংখ্যাতেই পুরো বর্ণনা।",
+  "Mean, Median, and Mode":"'সাধারণ মান' বলার ৩ উপায় — normal distribution হলে তিনটাই এক বিন্দুতে।",
+  "Exponential Distribution":"দুই ঘটনার মাঝের অপেক্ষার সময়ের distribution — ছোট অপেক্ষা বেশি, বড় অপেক্ষা বিরল।",
+  "Population and Estimated Parameters":"পুরো দল (population)-এর আসল সংখ্যা কখনো জানা যায় না — sample থেকে estimate করি।",
+  "Calculating Mean, Variance, and SD":"কেন্দ্র (mean) আর ছড়ানো (variance→SD) হিসাবের ধাপ — sample হলে n−1 দিয়ে ভাগ।",
+  "Statistical Models":"বাস্তবতার সরল গাণিতিক রূপ — 'সব model ভুল, কিন্তু কিছু model কাজের'। ML-এর বীজ।"
+};
+
+function render(node, depth){
+  if(!node.children || !node.children.length){
+    return `<div class="leaf">${node.name}</div>`;
+  }
+  const cls = depth===0 ? "top" : "mid";
+  const bn = depth===0 && BN[node.name] ? `<span class="bn">🇧🇩 ${BN[node.name]}</span>` : "";
+  return `<details class="${cls}" ${depth===0?"open":""}><summary>${node.name}${bn}</summary>` +
+         node.children.map(c=>render(c, depth+1)).join("") + `</details>`;
+}
+document.getElementById("tree").innerHTML = DATA.children.map(c=>render(c,0)).join("");
+function setAll(open){ document.querySelectorAll("details").forEach(d=>d.open=open); }
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 — Hypothesis Testing &amp; p-values (Videos 9–17) ⭐</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 2 — Hypothesis Testing &amp; p-values (Videos 9–17) <span class="star">⭐</span></h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> This is the engine of research statistics — how you decide whether a result is <em>real</em> or just <em>luck</em>. Every "our method significantly improved scores" sentence in a paper rests on this module. <span class="star">⭐</span> <strong>Most important module for your CESHK paper's Analysis section.</strong></p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> এটাই গবেষণা-statistics-এর ইঞ্জিন — কোনো ফলাফল <em>সত্যিই আসল</em> নাকি শুধু <em>ভাগ্য</em>, তা কীভাবে ঠিক করবে। পেপারে "আমাদের পদ্ধতি নম্বর উল্লেখযোগ্যভাবে বাড়িয়েছে" — এই বাক্যটা এই module-এর উপরেই দাঁড়ায়। <span class="star">⭐</span> <strong>CESHK পেপারের Analysis অংশের জন্য সবচেয়ে জরুরি।</strong></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>9. Hypothesis Testing and The Null Hypothesis <span class="star">⭐</span></h3>
+<p class="meta">⏱ 14:41 · <a class="watch" href="https://www.youtube.com/watch?v=0oc49DyA3hU&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=9">▶ watch</a></p>
+<p><strong>Theory:</strong> You start by <em>assuming nothing interesting is happening</em> — that's the <strong>null hypothesis</strong> (e.g. "the new teaching app makes no difference"). You then check whether your data is <em>so surprising</em> under that assumption that you can reject it. You never "prove" your idea; you gather enough evidence to reject the boring explanation. This backwards logic is the heart of scientific testing.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> শুরুতে ধরে নাও <em>কিছুই বিশেষ ঘটছে না</em> — এটাই <strong>null hypothesis</strong> (যেমন "নতুন শিক্ষা-app কোনো পার্থক্য করে না")। তারপর দেখো তোমার data ওই ধারণার আওতায় <em>এতটাই অবাক করা</em> কিনা যে ওটা বাতিল করা যায়। তুমি কখনো নিজের ধারণা "প্রমাণ" করো না; বরং যথেষ্ট প্রমাণ জোগাড় করে একঘেয়ে ব্যাখ্যাটা বাতিল করো। এই উল্টো যুক্তিটাই বৈজ্ঞানিক পরীক্ষার মূল।</p>
+<p class="terms"><strong>Key terms:</strong> <em>null hypothesis</em> = শূন্য ধারণা ("পার্থক্য নেই") · <em>reject</em> = বাতিল করা · <em>evidence</em> = প্রমাণ।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>10. Alternative Hypotheses: Main Ideas</h3>
+<p class="meta">⏱ 9:50 · <a class="watch" href="https://www.youtube.com/watch?v=5koKb5B_YWo&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=10">▶ watch</a></p>
+<p><strong>Theory:</strong> The <strong>alternative hypothesis</strong> is the interesting claim you actually suspect ("the app <em>does</em> help"). It's the mirror of the null. Being clear about it <em>before</em> you look at data decides whether your test is one-sided (only bigger) or two-sided (different in either direction) — and stops you from moving the goalposts after seeing results.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Alternative hypothesis</strong> হলো তোমার আসল সন্দেহ/দাবি ("app আসলেই সাহায্য করে")। এটা null-এর উল্টো ছবি। data দেখার <em>আগেই</em> এটা স্পষ্ট করলে ঠিক হয় test এক-দিকের (শুধু বেশি) নাকি দুই-দিকের (যেকোনো দিকে আলাদা) — আর ফল দেখে পরে গোলপোস্ট সরানো আটকায়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>alternative hypothesis</em> = বিকল্প ধারণা · <em>one-sided/two-sided</em> = এক-দিক/দুই-দিক।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>11. p-values: What they are and how to interpret them <span class="star">⭐</span></h3>
+<p class="meta">⏱ 11:21 · <a class="watch" href="https://www.youtube.com/watch?v=vemZtEM63GY&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=11">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>p-value</strong> is the probability of seeing a result <em>as extreme as yours</em> <strong>if the null hypothesis were true</strong>. Small p (commonly &lt; 0.05) means "this would be very unlikely by chance alone" → reject the null. A p-value is <strong>not</strong> the probability your hypothesis is true, and <strong>not</strong> the size of the effect — just how surprising the data is under "nothing is happening."</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>p-value</strong> হলো — <em>null hypothesis সত্য হলে</em> তোমার মতো বা তার চেয়ে চরম ফল আসার সম্ভাবনা। ছোট p (সাধারণত &lt; ০.০৫) মানে "শুধু কাকতালীয়ভাবে এটা হওয়া খুবই অসম্ভব" → null বাতিল। মনে রেখো: p-value তোমার ধারণা সত্য হওয়ার সম্ভাবনা <strong>নয়</strong>, আর প্রভাবের আকারও <strong>নয়</strong> — শুধু "কিছুই ঘটছে না" ধরলে data কতটা অবাক করা তা।</p>
+<p class="terms"><strong>Key terms:</strong> <em>p-value</em> = কাকতালীয়তার সম্ভাবনা · <em>significance threshold</em> = সীমা (0.05) · <em>reject null</em> = null বাতিল। <span class="star">⭐⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>12. Fisher's Exact Test and the Hypergeometric Distribution</h3>
+<p class="meta">⏱ 5:15 · <a class="watch" href="https://www.youtube.com/watch?v=udyAvvaMjfM&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=12">▶ watch</a></p>
+<p><strong>Theory:</strong> When your data is a small 2×2 count table (e.g. pass/fail × app/no-app) and samples are tiny, big-sample tests aren't safe. <strong>Fisher's Exact Test</strong> computes the exact probability of your table (and more extreme ones) directly using counting math (the hypergeometric distribution) — no approximation. Ideal for small categorical studies.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> যখন তোমার data একটা ছোট ২×২ গণনা-টেবিল (যেমন পাস/ফেল × app/app নেই) আর নমুনা খুব কম, তখন বড়-নমুনার test নিরাপদ নয়। <strong>Fisher's Exact Test</strong> সরাসরি গুনে তোমার টেবিল (ও তার চেয়ে চরম টেবিলগুলোর) সঠিক সম্ভাবনা বের করে — কোনো আন্দাজ ছাড়া। ছোট categorical গবেষণার জন্য আদর্শ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>2×2 table</em> = গণনা টেবিল · <em>exact test</em> = সঠিক (আন্দাজবিহীন) পরীক্ষা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>13. How to calculate p-values</h3>
+<p class="meta">⏱ 25:15 · <a class="watch" href="https://www.youtube.com/watch?v=JQc3yx0-Q9E&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=13">▶ watch</a></p>
+<p><strong>Theory:</strong> The mechanics: pick a distribution that models "chance," find where your observation lands on it, and add up the probability in the tail(s) <em>at least as extreme</em> as your result. Works for discrete (counting) and continuous (bell-curve) cases. Understanding this removes the "p-value is magic" feeling — it's just area under a curve.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> কৌশলটা: "কাকতালীয়তা"-কে মডেল করে এমন একটা distribution বেছে নাও, তোমার observation সেখানে কোথায় পড়ে দেখো, তারপর তোমার ফলের <em>সমান বা তার চেয়ে চরম</em> লেজের (tail) সম্ভাবনা যোগ করো। discrete (গণনা) ও continuous (bell-curve) — দুই ক্ষেত্রেই চলে। এটা বুঝলে "p-value একটা জাদু" ভাবটা চলে যায় — এটা শুধু curve-এর নিচের ক্ষেত্রফল।</p>
+<p class="terms"><strong>Key terms:</strong> <em>tail</em> = লেজ (চরম অংশ) · <em>extreme</em> = চরম · <em>area</em> = ক্ষেত্রফল।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>14. p-hacking: What it is and how to avoid it <span class="star">⭐</span></h3>
+<p class="meta">⏱ 13:45 · <a class="watch" href="https://www.youtube.com/watch?v=HDCOUXE3HMM&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=14">▶ watch</a></p>
+<p><strong>Theory:</strong> If you test many things and only report the ones with p &lt; 0.05, you'll find "significant" results that are pure luck — that's <strong>p-hacking</strong>. Fixes: decide your test <em>before</em> collecting data, correct for multiple comparisons, and report everything you tried. Crucial research-integrity skill — reviewers look for exactly this.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> অনেক কিছু test করে শুধু যেগুলোর p &lt; ০.০৫ সেগুলো রিপোর্ট করলে তুমি এমন "significant" ফল পাবে যা আসলে নিছক ভাগ্য — এটাই <strong>p-hacking</strong>। সমাধান: data নেওয়ার <em>আগেই</em> test ঠিক করো, একাধিক তুলনার জন্য সংশোধন করো, আর যা যা চেষ্টা করেছ সব রিপোর্ট করো। গবেষণার সততার জন্য অত্যন্ত জরুরি — reviewer ঠিক এটাই খোঁজে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>p-hacking</em> = p নিয়ে কারচুপি · <em>multiple comparisons</em> = একাধিক তুলনা · <em>pre-register</em> = আগে ঠিক করা। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>15. False Discovery Rates (FDR), Clearly Explained</h3>
+<p class="meta">⏱ 18:27 · <a class="watch" href="https://www.youtube.com/watch?v=L3nlGfSyHV0&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=15">▶ watch</a></p>
+<p><strong>Theory:</strong> When you run hundreds of tests, some will look "significant" by chance. The <strong>False Discovery Rate</strong> controls the <em>proportion of your "discoveries" that are actually false alarms</em>. Methods like Benjamini-Hochberg adjust your p-values so that, say, only 5% of the things you flag are wrong. Essential whenever you test many hypotheses at once.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> শত শত test চালালে কিছু "significant" আসবেই শুধু কাকতালীয়ভাবে। <strong>False Discovery Rate</strong> নিয়ন্ত্রণ করে <em>তোমার "আবিষ্কারগুলোর" মধ্যে কতটা আসলে ভুল সংকেত</em>। Benjamini-Hochberg-এর মতো পদ্ধতি p-value সংশোধন করে যাতে, ধরো, তুমি যা flag করেছ তার মাত্র ৫% ভুল হয়। একসাথে অনেক hypothesis test করলে অপরিহার্য।</p>
+<p class="terms"><strong>Key terms:</strong> <em>false discovery</em> = ভুল আবিষ্কার · <em>correction</em> = সংশোধন।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>16. Statistical Power, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 8:19 · <a class="watch" href="https://www.youtube.com/watch?v=Rsc5znwR5FA&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=16">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Power</strong> is the probability your test will <em>detect</em> a real effect when one truly exists. Low power = you might miss a genuine effect (a false negative). Power grows with bigger sample size, larger true effect, and lower noise. Before running a study, you want enough power (usually ≥ 80%) so a "no effect" result is trustworthy.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Power</strong> হলো — সত্যিকারের প্রভাব থাকলে তোমার test সেটা <em>ধরতে</em> পারার সম্ভাবনা। কম power = আসল প্রভাব মিস করতে পারো (false negative)। নমুনা বড় হলে, আসল প্রভাব বড় হলে, আর noise কম হলে power বাড়ে। গবেষণা শুরুর আগে যথেষ্ট power (সাধারণত ≥ ৮০%) চাও, যাতে "প্রভাব নেই" ফলটাও বিশ্বাসযোগ্য হয়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>power</em> = শনাক্ত করার ক্ষমতা · <em>false negative</em> = আসল জিনিস মিস করা। <span class="star">⭐</span> <span class="bn">CESHK sample-size পরিকল্পনায় কাজে লাগে।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>17. Power Analysis, Clearly Explained <span class="star">⭐</span></h3>
+<p class="meta">⏱ 16:45 · <a class="watch" href="https://www.youtube.com/watch?v=VX_M3tIyiYk&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=17">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Power analysis</strong> works backwards: given the effect size you hope to detect and the power you want (e.g. 80%), it tells you <em>how many participants you need</em>. Doing this <em>before</em> data collection prevents the disaster of an underpowered study that can't conclude anything. Directly useful for planning your paper's survey/experiment size.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Power analysis</strong> উল্টো দিক থেকে কাজ করে: তুমি যে প্রভাব ধরতে চাও আর যে power চাও (যেমন ৮০%) — এর ভিত্তিতে বলে দেয় <em>কতজন অংশগ্রহণকারী লাগবে</em>। data নেওয়ার <em>আগে</em> এটা করলে দুর্বল-power গবেষণার বিপর্যয় এড়ানো যায়, যেটা কিছুই সিদ্ধান্তে আনতে পারে না। তোমার পেপারের survey/experiment-এর আকার ঠিক করতে সরাসরি কাজে লাগে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>power analysis</em> = কতজন লাগবে হিসাব · <em>effect size</em> = প্রভাবের আকার · <em>sample size</em> = নমুনার সংখ্যা। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 2 done-when:</strong> you can explain to a friend, in Bangla, what the null hypothesis and a p-value mean, and why p-hacking is cheating. Next: <code>03 - Probability, Covariance &amp; Expected Values.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

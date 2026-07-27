@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 7 — Quantiles, t-tests &amp; QQ plots (Videos 46–53)</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 7 — Quantiles, t-tests &amp; QQ plots (Videos 46–53)</h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> Practical tools you reach for constantly: cutting data into quantiles, checking whether data is really normal (QQ plots), and picking the <em>right</em> t-test with the <em>right</em> threshold. These are the "which button do I press?" answers for real analysis.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> যেসব হাতিয়ার বারবার লাগবে: data-কে quantile-এ ভাগ করা, data সত্যিই normal কিনা যাচাই (QQ plot), আর <em>সঠিক</em> threshold-সহ <em>সঠিক</em> t-test বাছা। বাস্তব বিশ্লেষণে "কোন বোতাম চাপব?" — তার উত্তর এগুলোতেই।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>46. Sampling from a Distribution, Clearly Explained</h3>
+<p class="meta">⏱ 3:49 · <a class="watch" href="https://www.youtube.com/watch?v=XLCWeSVzHUU&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=46">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Sampling from a distribution</strong> means asking a computer to generate fake-but-realistic values that follow a chosen shape (normal, exponential, etc.). It's how you run simulations, test methods, and do bootstrapping — you create data whose "truth" you already know, then check whether your analysis recovers it.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Sampling from a distribution</strong> মানে কম্পিউটারকে বলা একটা বেছে-নেওয়া আকৃতি (normal, exponential ইত্যাদি) অনুসরণ করে নকল-কিন্তু-বাস্তবসম্মত মান তৈরি করতে। এভাবেই simulation চালাও, পদ্ধতি যাচাই করো, আর bootstrapping করো — তুমি এমন data বানাও যার "সত্য" আগে থেকেই জানো, তারপর দেখো তোমার বিশ্লেষণ সেটা ফিরে পায় কিনা।</p>
+<p class="terms"><strong>Key terms:</strong> <em>sampling</em> = নমুনা তৈরি/তোলা · <em>simulation</em> = অনুকরণ · <em>generate data</em> = data বানানো।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>47. Bam! Clearly Explained</h3>
+<p class="meta">⏱ 2:49 · <a class="watch" href="https://www.youtube.com/watch?v=i4iUvjsGCMc&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=47">▶ watch</a></p>
+<p><strong>Theory:</strong> A short, fun StatQuest culture video explaining Josh Starmer's catchphrases ("Bam!", "Double Bam!") and the teaching philosophy — celebrate small wins, keep learning light. Not technical, but a nice morale reset between heavy topics. Watch when you need a smile.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> ছোট, মজার একটা StatQuest সংস্কৃতির ভিডিও — Josh Starmer-এর বিখ্যাত কথা ("Bam!", "Double Bam!") আর শেখানোর দর্শন ব্যাখ্যা করে — ছোট জয় উদযাপন করো, শেখাকে হালকা রাখো। প্রযুক্তিগত নয়, তবে ভারী বিষয়ের মাঝে মন হালকা করার সুন্দর বিরতি। মন খারাপ থাকলে দেখো।</p>
+<p class="terms"><strong>Key terms:</strong> <em>(culture / motivation — কোনো কঠিন শব্দ নেই)</em>।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>48. StatQuickie: Thresholds for Significance</h3>
+<p class="meta">⏱ 6:40 · <a class="watch" href="https://www.youtube.com/watch?v=KEofcJ1tfkI&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=48">▶ watch</a></p>
+<p><strong>Theory:</strong> Why is 0.05 the famous cutoff — and why is it <em>arbitrary</em>? This quickie explains that the significance threshold (<strong>alpha</strong>) is a choice about how much false-positive risk you'll accept, not a law of nature. Stricter fields use 0.01 or smaller. You should <em>set alpha before</em> looking at results.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> ০.০৫ কেন বিখ্যাত সীমা — আর কেন এটা <em>খেয়ালখুশির</em>? এই quickie বলে significance threshold (<strong>alpha</strong>) হলো তুমি কতটা false-positive ঝুঁকি মানবে তার একটা পছন্দ, প্রকৃতির কোনো নিয়ম নয়। কঠোর ক্ষেত্রগুলো ০.০১ বা আরও ছোট ব্যবহার করে। ফল দেখার <em>আগেই</em> alpha ঠিক করা উচিত।</p>
+<p class="terms"><strong>Key terms:</strong> <em>alpha (α)</em> = তাৎপর্যের সীমা · <em>false positive</em> = মিথ্যা-সংকেত · <em>arbitrary</em> = খেয়ালখুশি/নিয়মহীন।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>49. StatQuickie: Which t-test to Use</h3>
+<p class="meta">⏱ 5:10 · <a class="watch" href="https://www.youtube.com/watch?v=nnBJeb_I-q8&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=49">▶ watch</a></p>
+<p><strong>Theory:</strong> A decision guide: use a <strong>one-sample</strong> t-test to compare a group to a fixed number, a <strong>paired</strong> t-test for before/after on the <em>same</em> subjects, and an <strong>independent (two-sample)</strong> t-test for two <em>different</em> groups. Choosing wrong invalidates your p-value, so this 5-minute map is worth memorizing.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> একটা সিদ্ধান্ত-নির্দেশিকা: একটা group-কে নির্দিষ্ট সংখ্যার সাথে তুলনায় <strong>one-sample</strong> t-test, <em>একই</em> বিষয়ের আগে/পরে তুলনায় <strong>paired</strong> t-test, আর দুইটা <em>ভিন্ন</em> group-এর জন্য <strong>independent (two-sample)</strong> t-test। ভুল বাছলে p-value অকেজো হয়, তাই এই ৫ মিনিটের মানচিত্র মুখস্থ রাখার মতো।</p>
+<p class="terms"><strong>Key terms:</strong> <em>one-sample</em> = এক-নমুনা · <em>paired</em> = জোড়া (একই বিষয়) · <em>independent</em> = স্বাধীন (ভিন্ন group)।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>50. One or Two Tailed P-Values</h3>
+<p class="meta">⏱ 7:06 · <a class="watch" href="https://www.youtube.com/watch?v=bsZGt-caXO4&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=50">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>two-tailed</strong> test asks "is there <em>any</em> difference?" (either direction); a <strong>one-tailed</strong> test asks "is it <em>specifically bigger</em> (or smaller)?" One-tailed is easier to reach significance but only valid if you committed to the direction <em>beforehand</em> — using it just to sneak under 0.05 is a form of p-hacking.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Two-tailed</strong> test জিজ্ঞেস করে "<em>কোনো</em> পার্থক্য আছে কি?" (যেকোনো দিকে); <strong>one-tailed</strong> test জিজ্ঞেস করে "এটা কি <em>বিশেষভাবে বড়</em> (বা ছোট)?" One-tailed-এ significance সহজে পাওয়া যায়, কিন্তু তা কেবল বৈধ যদি তুমি দিকটা <em>আগে থেকেই</em> ঠিক করে থাকো — শুধু ০.০৫-এর নিচে ঢোকার জন্য এটা ব্যবহার করা এক ধরনের p-hacking।</p>
+<p class="terms"><strong>Key terms:</strong> <em>two-tailed</em> = দুই-লেজ · <em>one-tailed</em> = এক-লেজ · <em>direction</em> = দিক।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>51. Quantiles and Percentiles, Clearly Explained</h3>
+<p class="meta">⏱ 6:30 · <a class="watch" href="https://www.youtube.com/watch?v=IFKQLDmRK0Y&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=51">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Quantiles</strong> cut sorted data into equal-sized chunks; <strong>percentiles</strong> are quantiles out of 100. "You scored in the 90th percentile" = you did better than 90% of people. Quartiles (25/50/75%) power the boxplot. These are how you describe <em>position</em> within a distribution.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Quantile</strong> সাজানো data-কে সমান ভাগে কাটে; <strong>percentile</strong> হলো ১০০-র মধ্যে quantile। "তুমি ৯০তম percentile-এ" = তুমি ৯০% মানুষের চেয়ে ভালো করেছ। Quartile (২৫/৫০/৭৫%) boxplot চালায়। distribution-এর ভেতর <em>অবস্থান</em> বর্ণনা করার উপায় এগুলো।</p>
+<p class="terms"><strong>Key terms:</strong> <em>quantile</em> = সমভাগ · <em>percentile</em> = শতমক · <em>quartile</em> = চতুর্থক।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>52. Quantile-Quantile (QQ) Plots, Clearly Explained</h3>
+<p class="meta">⏱ 6:56 · <a class="watch" href="https://www.youtube.com/watch?v=okjYjClSjOg&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=52">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>QQ plot</strong> checks whether your data follows a distribution (usually the normal). It plots your data's quantiles against the ideal ones; if the points hug a straight diagonal line, your data <em>is</em> roughly that distribution. Bends at the ends reveal skew or heavy tails. It's the standard visual normality check before running tests that assume it.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>QQ plot</strong> যাচাই করে তোমার data কোনো distribution (সাধারণত normal) মেনে চলে কিনা। এটা তোমার data-র quantile-কে আদর্শ quantile-এর বিপরীতে আঁকে; বিন্দুগুলো একটা সরল কোনাকুনি রেখা ঘেঁষে থাকলে তোমার data প্রায় সেই distribution। প্রান্তে বাঁক থাকলে skew বা ভারী-লেজ বোঝায়। normality ধরে নেয় এমন test চালানোর আগে এটাই মানক দৃশ্য-যাচাই।</p>
+<p class="terms"><strong>Key terms:</strong> <em>QQ plot</em> = quantile-quantile চিত্র · <em>normality check</em> = normal কিনা যাচাই · <em>diagonal line</em> = কোনাকুনি রেখা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>53. Quantile Normalization, Clearly Explained</h3>
+<p class="meta">⏱ 4:52 · <a class="watch" href="https://www.youtube.com/watch?v=ecjN6Xpv6SE&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=53">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Quantile normalization</strong> forces several datasets to share the <em>same</em> distribution so they can be compared fairly — useful when different batches or machines produce systematically different scales. It re-ranks and re-maps values so batch effects don't masquerade as real differences. Common in genomics, but the idea (remove technical bias before comparing) is universal.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Quantile normalization</strong> কয়েকটা dataset-কে <em>একই</em> distribution ভাগ করতে বাধ্য করে যাতে ন্যায্যভাবে তুলনা করা যায় — যখন আলাদা batch বা যন্ত্র নিয়মমাফিক আলাদা মাপ তৈরি করে তখন কাজে লাগে। এটা মান পুনঃক্রম ও পুনঃসংযোজন করে যাতে batch-effect আসল পার্থক্যের ছদ্মবেশ না ধরে। genomics-এ প্রচলিত, তবে ধারণাটা (তুলনার আগে প্রযুক্তিগত পক্ষপাত সরাও) সর্বজনীন।</p>
+<p class="terms"><strong>Key terms:</strong> <em>normalization</em> = সমমানকরণ · <em>batch effect</em> = দল-প্রভাব/যন্ত্র-পার্থক্য।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 7 done-when:</strong> you can, in Bangla, pick the right t-test for a given situation, explain what a QQ plot checks, and say what "80th percentile" means. Next: <code>08 - Maximum Likelihood &amp; Odds.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

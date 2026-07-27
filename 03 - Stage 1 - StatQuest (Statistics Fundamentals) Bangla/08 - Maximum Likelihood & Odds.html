@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 8 — Maximum Likelihood &amp; Odds (Videos 54–62)</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 8 — Maximum Likelihood &amp; Odds (Videos 54–62)</h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> The grand finale — <strong>Maximum Likelihood Estimation (MLE)</strong>, the principle behind <em>how almost every model's parameters are found</em> (including logistic regression and neural networks), plus <strong>odds and log(odds)</strong>, the language of logistic regression. Master this and you've reached the doorstep of machine learning.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> মহাসমাপ্তি — <strong>Maximum Likelihood Estimation (MLE)</strong>, যে নীতি দিয়ে <em>প্রায় প্রতিটা model-এর parameter খুঁজে বের করা হয়</em> (logistic regression আর neural network সহ), আর <strong>odds ও log(odds)</strong>, logistic regression-এর ভাষা। এটা রপ্ত করলে তুমি machine learning-এর দরজায় পৌঁছে গেছ।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>54. In Statistics, Probability is not Likelihood</h3>
+<p class="meta">⏱ 5:01 · <a class="watch" href="https://www.youtube.com/watch?v=pYxNSUDSFH4&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=54">▶ watch</a></p>
+<p><strong>Theory:</strong> A crucial distinction people blur. <strong>Probability</strong> fixes the model and asks "how likely is <em>this data</em>?" <strong>Likelihood</strong> fixes the data (what you actually observed) and asks "how well does <em>this model/parameter</em> explain it?" MLE lives entirely in the second world: given the data, find the parameter with the highest likelihood.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> একটা জরুরি পার্থক্য যা মানুষ গুলিয়ে ফেলে। <strong>Probability</strong> model স্থির রেখে জিজ্ঞেস করে "<em>এই data</em> কতটা সম্ভব?" <strong>Likelihood</strong> data স্থির রেখে (যা তুমি আসলে দেখেছ) জিজ্ঞেস করে "<em>এই model/parameter</em> কতটা ভালো ব্যাখ্যা করে?" MLE পুরোপুরি এই দ্বিতীয় জগতে থাকে: data দেওয়া আছে, সবচেয়ে বেশি likelihood-এর parameter খোঁজো।</p>
+<p class="terms"><strong>Key terms:</strong> <em>probability</em> = সম্ভাবনা (data-র) · <em>likelihood</em> = সম্ভাব্যতা (parameter-এর) · <em>fixed data</em> = স্থির data।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>55. Maximum Likelihood, Clearly Explained</h3>
+<p class="meta">⏱ 6:12 · <a class="watch" href="https://www.youtube.com/watch?v=XepXtl9YKwc&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=55">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Maximum Likelihood Estimation</strong> is the master recipe for fitting models: try every possible parameter value, compute how likely your observed data is under each, and pick the value that makes the data <em>most</em> likely. Almost every model you'll meet — logistic regression, GMMs, neural networks — is trained by (a version of) maximizing likelihood.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Maximum Likelihood Estimation</strong> হলো model বসানোর প্রধান রেসিপি: প্রতিটা সম্ভাব্য parameter মান চেষ্টা করো, প্রতিটার আওতায় তোমার দেখা data কতটা সম্ভব হিসাব করো, আর সেই মান বাছো যা data-কে <em>সবচেয়ে</em> সম্ভব করে। তুমি যত model দেখবে — logistic regression, GMM, neural network — প্রায় সবই (কোনো না কোনো রূপে) likelihood সর্বোচ্চ করে প্রশিক্ষিত।</p>
+<p class="terms"><strong>Key terms:</strong> <em>MLE</em> = সর্বোচ্চ সম্ভাব্যতা অনুমান · <em>maximize</em> = সর্বোচ্চ করা · <em>best parameter</em> = সেরা parameter। <span class="star">⭐</span> <span class="bn">ML-এর ভিত্তি।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>56. Maximum Likelihood for the Exponential Distribution</h3>
+<p class="meta">⏱ 9:39 · <a class="watch" href="https://www.youtube.com/watch?v=p3T-_LMrvBc&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=56">▶ watch</a></p>
+<p><strong>Theory:</strong> A worked example: given waiting-time data, MLE derives the single best <strong>rate</strong> parameter for an exponential distribution — and it turns out to be simply 1/(the average). Seeing MLE produce a clean, intuitive answer on a concrete case builds trust in the method before the harder ones.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> একটা কষে-দেখানো উদাহরণ: অপেক্ষার-সময়ের data দিয়ে MLE একটা exponential distribution-এর সেরা <strong>rate</strong> parameter বের করে — আর দেখা যায় সেটা কেবল ১/(গড়)। একটা বাস্তব ক্ষেত্রে MLE একটা পরিষ্কার, সহজবোধ্য উত্তর দিচ্ছে দেখলে কঠিন উদাহরণের আগেই পদ্ধতিটার উপর আস্থা জন্মে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>rate parameter</em> = হার-parameter · <em>worked example</em> = কষে-দেখানো উদাহরণ।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>57. Maximum Likelihood for the Binomial Distribution</h3>
+<p class="meta">⏱ 11:24 · <a class="watch" href="https://www.youtube.com/watch?v=4KKV9yZCoM4&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=57">▶ watch</a></p>
+<p><strong>Theory:</strong> MLE applied to yes/no data: given that 7 of 10 students passed, what's the best estimate of the pass <em>probability</em>? MLE's answer is the obvious 7/10 — but the video shows <em>why</em> that intuitive fraction is provably optimal. This is exactly the math under logistic regression's coefficients.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> হ্যাঁ/না data-তে MLE: ১০ জনের মধ্যে ৭ জন পাস করলে পাসের <em>সম্ভাবনার</em> সেরা অনুমান কী? MLE-র উত্তর স্পষ্ট ৭/১০ — কিন্তু ভিডিও দেখায় <em>কেন</em> এই সহজবোধ্য ভগ্নাংশটা প্রমাণসাপেক্ষে সর্বোত্তম। এটাই logistic regression-এর coefficient-এর নিচের গণিত।</p>
+<p class="terms"><strong>Key terms:</strong> <em>binomial MLE</em> = binomial-এর সর্বোচ্চ সম্ভাব্যতা · <em>optimal estimate</em> = সর্বোত্তম অনুমান।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>58. Maximum Likelihood for the Normal Distribution</h3>
+<p class="meta">⏱ 19:50 · <a class="watch" href="https://www.youtube.com/watch?v=Dn6b9fCIUpM&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=58">▶ watch</a></p>
+<p><strong>Theory:</strong> MLE for the bell curve: from data, it finds the best <strong>mean</strong> and <strong>standard deviation</strong>. Beautifully, the MLE for the mean is just the sample average, and the MLE for the variance is the average squared deviation. This closes the loop — the summary numbers from Module 1 <em>are</em> maximum-likelihood estimates.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> bell curve-এর জন্য MLE: data থেকে এটা সেরা <strong>mean</strong> আর <strong>standard deviation</strong> খুঁজে বের করে। সুন্দরভাবে, mean-এর MLE হলো নিছক sample গড়, আর variance-এর MLE হলো গড় বর্গ-বিচ্যুতি। এটা বৃত্ত সম্পূর্ণ করে — Module ১-এর সারসংক্ষেপ সংখ্যাগুলোই আসলে maximum-likelihood অনুমান।</p>
+<p class="terms"><strong>Key terms:</strong> <em>normal MLE</em> = normal-এর সর্বোচ্চ সম্ভাব্যতা · <em>sample average</em> = নমুনা-গড়।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>59. Odds and Log(Odds), Clearly Explained</h3>
+<p class="meta">⏱ 11:31 · <a class="watch" href="https://www.youtube.com/watch?v=ARfXDSkQf1Y&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=59">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Odds</strong> = probability of something happening ÷ probability of it not happening (3-to-1 means 3 wins per 1 loss). Taking the <strong>log of the odds</strong> makes them symmetric around zero and turns the lopsided 0-to-∞ scale into a clean −∞-to-+∞ line. Log(odds) is the exact quantity logistic regression predicts — this is the direct on-ramp to classification.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Odds</strong> = কিছু ঘটার সম্ভাবনা ÷ না-ঘটার সম্ভাবনা (৩-এর-বিপরীতে-১ মানে প্রতি ১ হারে ৩ জয়)। <strong>Odds-এর log</strong> নিলে সেগুলো শূন্যের চারপাশে সমান হয়ে যায় আর একদিকে-হেলানো ০-থেকে-∞ মাপনীকে একটা পরিষ্কার −∞-থেকে-+∞ রেখায় বদলায়। Log(odds)-ই ঠিক সেই রাশি যা logistic regression ভবিষ্যদ্বাণী করে — এটাই classification-এর সরাসরি প্রবেশপথ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>odds</em> = অনুকূল/প্রতিকূল অনুপাত · <em>log(odds)</em> = odds-এর লগ · <em>logit</em> = log(odds)-এর নাম। <span class="star">⭐</span> <span class="bn">logistic regression-এর ভিত্তি।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>60. Odds Ratios and Log(Odds Ratios), Clearly Explained</h3>
+<p class="meta">⏱ 16:20 · <a class="watch" href="https://www.youtube.com/watch?v=8nm0G-1uJzA&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=60">▶ watch</a></p>
+<p><strong>Theory:</strong> An <strong>odds ratio</strong> compares the odds in two groups (e.g. odds of passing <em>with</em> the app vs <em>without</em>). Ratio &gt; 1 means the first group has higher odds; = 1 means no effect. The <strong>log odds ratio</strong> makes it symmetric and is what regression coefficients report. This is <em>the</em> effect-size measure you'll read in most quantitative education/medical papers.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Odds ratio</strong> দুই group-এর odds তুলনা করে (যেমন app <em>সহ</em> পাসের odds বনাম app <em>ছাড়া</em>)। অনুপাত &gt; ১ মানে প্রথম group-এর odds বেশি; = ১ মানে কোনো প্রভাব নেই। <strong>Log odds ratio</strong> এটাকে সমান করে আর regression coefficient এটাই রিপোর্ট করে। বেশিরভাগ পরিমাণগত শিক্ষা/চিকিৎসা পেপারে তুমি <em>এই</em> effect-size মাপটাই পড়বে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>odds ratio</em> = odds-এর অনুপাত · <em>effect size</em> = প্রভাবের আকার · <em>no effect (=1)</em> = প্রভাব নেই।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>61. Frank Starmer, Clearly Explained (How my pop influenced StatQuest)</h3>
+<p class="meta">⏱ 6:28 · <a class="watch" href="https://www.youtube.com/watch?v=6fWk_lQ_K5A&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=61">▶ watch</a></p>
+<p><strong>Theory:</strong> A personal, non-technical video where Josh Starmer tells the story of his father, a scientist, and how that shaped StatQuest's clear, patient teaching style. Optional and heart-warming — a reminder that great explanation is a craft you can learn, which is exactly the skill you're building for your own research communication.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> একটা ব্যক্তিগত, অ-প্রযুক্তিগত ভিডিও যেখানে Josh Starmer তাঁর বিজ্ঞানী বাবার গল্প বলেন, আর তা কীভাবে StatQuest-এর পরিষ্কার, ধৈর্যশীল শেখানোর ধরন গড়ে দিল। ঐচ্ছিক ও হৃদয়ছোঁয়া — মনে করিয়ে দেয় যে সুন্দর ব্যাখ্যা একটা শেখার-যোগ্য দক্ষতা, ঠিক যেটা তুমি নিজের গবেষণা-যোগাযোগের জন্য গড়ছ।</p>
+<p class="terms"><strong>Key terms:</strong> <em>(inspiration / story — কোনো কঠিন শব্দ নেই)</em>।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>62. Why Dividing By N Underestimates the Variance</h3>
+<p class="meta">⏱ 17:15 · <a class="watch" href="https://www.youtube.com/watch?v=sHRBg6BhKjI&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=62">▶ watch</a></p>
+<p><strong>Theory:</strong> A subtle but important closer: when estimating variance from a <em>sample</em>, dividing by n gives a number that's slightly <em>too small</em>, because you used the sample mean (not the true mean). Dividing by <strong>n−1</strong> instead corrects this bias (Bessel's correction). It explains the mysterious "n−1" you'll see in every stats formula and software.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> একটা সূক্ষ্ম কিন্তু গুরুত্বপূর্ণ সমাপ্তি: একটা <em>sample</em> থেকে variance অনুমানের সময় n দিয়ে ভাগ করলে সংখ্যাটা একটু <em>বেশি ছোট</em> আসে, কারণ তুমি sample-গড় ব্যবহার করেছ (আসল গড় নয়)। বদলে <strong>n−1</strong> দিয়ে ভাগ করলে এই পক্ষপাত সংশোধন হয় (Bessel's correction)। প্রতিটা stats সূত্র ও software-এ দেখা রহস্যময় "n−1"-এর ব্যাখ্যা এটাই।</p>
+<p class="terms"><strong>Key terms:</strong> <em>bias</em> = পক্ষপাত/হেলান · <em>n−1</em> = বেসেল সংশোধন · <em>unbiased estimate</em> = নিরপেক্ষ অনুমান।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 8 done-when:</strong> you can explain, in Bangla, the difference between probability and likelihood, the one-line idea of MLE, and what an odds ratio &gt; 1 means. 🎉 <strong>That completes all 62 videos — you've finished Stage 1.</strong> Next stop on the roadmap: Stage 2 (CS229), from Feb 2027.</p>
+<p class="bn">🇧🇩 <strong>অভিনন্দন!</strong> ৬২টা ভিডিওর থিওরি শেষ — Stage 1 সম্পূর্ণ। roadmap-এর পরের ধাপ: Stage 2 (CS229), ফেব্রুয়ারি ২০২৭ থেকে। 🚀</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

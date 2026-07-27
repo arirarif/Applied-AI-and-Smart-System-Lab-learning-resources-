@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧱 Statistics Concepts from Zero — ধারণা থেকে শুরু (Visual Book)</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#121a30; --card2:#0f1628; --line:#26314f;
+    --text:#e2e8f0; --dim:#94a3b8;
+    --amber:#fbbf24; --teal:#2dd4bf; --green:#4ade80; --pink:#f472b6; --red:#f87171; --blue:#60a5fa; --violet:#c4b5fd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI','Nirmala UI',system-ui,sans-serif;line-height:1.75;font-size:17px}
+  /* progress bar */
+  #pbar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--amber),var(--pink));width:0%;z-index:99;transition:width .1s}
+  header{padding:64px 20px 30px;text-align:center;background:radial-gradient(ellipse at top,#1a2342 0%,var(--bg) 70%)}
+  header .chip{display:inline-block;background:#2a1f0a;color:var(--amber);border:1px solid var(--amber);padding:4px 16px;border-radius:999px;font-size:13px;letter-spacing:1px;margin-bottom:16px}
+  header h1{font-size:clamp(26px,5vw,44px);line-height:1.25}
+  header h1 span{background:linear-gradient(90deg,var(--amber),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--dim);max-width:760px;margin:14px auto 0}
+  .wrap{max-width:900px;margin:0 auto;padding:20px}
+  /* TOC */
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:26px 0 10px}
+  .toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--text);text-decoration:none;font-size:14px;transition:.2s}
+  .toc a:hover{border-color:var(--amber);transform:translateY(-2px)}
+  .toc a b{color:var(--amber);margin-right:6px}
+  /* chapters */
+  section.ch{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px;margin:36px 0;scroll-margin-top:20px}
+  .chnum{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
+  .chnum .n{background:linear-gradient(135deg,var(--amber),var(--pink));color:#0b1020;font-weight:800;border-radius:10px;padding:2px 13px;font-size:15px}
+  .chnum .t{color:var(--dim);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  section.ch h2{font-size:clamp(21px,3.4vw,29px);margin-bottom:4px}
+  section.ch h2 em{color:var(--teal);font-style:normal;font-size:.75em;display:block;font-weight:600}
+  section.ch h3{color:var(--amber);margin:28px 0 10px;font-size:19px}
+  p.en{margin:12px 0;color:var(--text)}
+  /* Bangla block */
+  .bn{background:#0d2117;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0;color:#d7f5e3}
+  .bn::before{content:"🇧🇩 সহজ বাংলায়";display:block;font-size:12px;letter-spacing:1px;color:var(--green);font-weight:700;margin-bottom:6px}
+  /* boxes */
+  .key{background:linear-gradient(135deg,#241c05,#2a1207);border:1px solid var(--amber);border-radius:14px;padding:18px 20px;margin:18px 0;font-size:18px}
+  .key::before{content:"🔑 KEY IDEA · মূল কথা";display:block;font-size:12px;letter-spacing:2px;color:var(--amber);font-weight:800;margin-bottom:8px}
+  .warn{background:#2a0f13;border:1px solid var(--red);border-radius:14px;padding:16px 20px;margin:18px 0}
+  .warn::before{content:"⚠️ CAREFUL · সাবধান";display:block;font-size:12px;letter-spacing:2px;color:var(--red);font-weight:800;margin-bottom:8px}
+  .doit{background:#101d33;border:1px dashed var(--blue);border-radius:14px;padding:16px 20px;margin:18px 0}
+  .doit::before{content:"🖊️ DO THIS YOURSELF · নিজে করো";display:block;font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:800;margin-bottom:8px}
+  pre.data{background:#080d1a;border:1px solid var(--line);border-radius:12px;padding:14px 18px;overflow-x:auto;font-size:15px;color:var(--violet);margin:12px 0;font-family:Consolas,monospace;line-height:1.6}
+  /* tables */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+  th{background:#1b2440;color:var(--amber);padding:10px 12px;text-align:left;border:1px solid var(--line)}
+  td{padding:9px 12px;border:1px solid var(--line);color:var(--text)}
+  tr:nth-child(even) td{background:var(--card2)}
+  /* CSS charts */
+  .chart{background:#080d1a;border:1px solid var(--line);border-radius:14px;padding:22px 18px 10px;margin:16px 0}
+  .chart .cap{color:var(--dim);font-size:13px;text-align:center;margin-top:10px;padding-bottom:8px}
+  .bars{display:flex;align-items:flex-end;justify-content:center;height:180px}
+  .bars.gap{gap:26px}
+  .bars.nogap{gap:0}
+  .bcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bcol .bar{width:52px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--teal),#0f766e);display:flex;align-items:flex-start;justify-content:center;color:#04211c;font-weight:800;font-size:13px;padding-top:3px}
+  .bars.nogap .bcol .bar{width:64px;border-radius:0;background:linear-gradient(180deg,var(--amber),#b45309);border-right:1px solid #0b1020;color:#241800}
+  .bars.nogap .bcol:first-child .bar{border-radius:6px 0 0 0}
+  .bars.nogap .bcol:last-child .bar{border-radius:0 6px 0 0;border-right:none}
+  .bcol .lbl{color:var(--dim);font-size:12px;margin-top:6px;white-space:nowrap}
+  /* scatter */
+  .scatter{position:relative;height:240px;margin:8px 10px 26px 34px;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+  .scatter .dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px rgba(244,114,182,.7);transform:translate(-50%,50%)}
+  .scatter .axx{position:absolute;bottom:-24px;right:0;color:var(--dim);font-size:12px}
+  .scatter .axy{position:absolute;top:-4px;left:6px;color:var(--dim);font-size:12px}
+  /* boxplot */
+  .boxplot{position:relative;height:110px;margin:10px 6px}
+  .boxplot .track{position:absolute;top:44px;left:0;right:0;height:2px;background:var(--line)}
+  .boxplot .whisk{position:absolute;top:30px;height:30px;border-left:2px solid var(--blue)}
+  .boxplot .hline{position:absolute;top:44px;height:2px;background:var(--blue)}
+  .boxplot .box{position:absolute;top:22px;height:46px;background:#123047;border:2px solid var(--blue);border-radius:6px}
+  .boxplot .med{position:absolute;top:22px;height:46px;width:3px;background:var(--amber)}
+  .boxplot .tick{position:absolute;top:78px;color:var(--dim);font-size:12px;transform:translateX(-50%)}
+  .boxplot .out{position:absolute;top:41px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+  svg.curve{display:block;margin:0 auto}
+  .shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+  .shape{background:#080d1a;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .shape .nm{color:var(--amber);font-weight:700;font-size:14px;margin-top:6px}
+  .shape .ds{color:var(--dim);font-size:12.5px}
+  /* journey */
+  .journey{margin:14px 0}
+  .jstep{display:flex;gap:14px;margin:0}
+  .jstep .rail{display:flex;flex-direction:column;align-items:center}
+  .jstep .icon{background:#1b2440;border:2px solid var(--teal);border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .jstep .rail .line{width:2px;flex:1;background:var(--line);min-height:22px}
+  .jstep .body{padding:2px 0 22px}
+  .jstep .body b{color:var(--teal)}
+  .jstep .body small{color:var(--dim)}
+  details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+  summary{cursor:pointer;color:var(--amber);font-weight:700}
+  ol.quiz li{margin:10px 0 10px 20px}
+  #top{position:fixed;bottom:24px;right:24px;background:var(--amber);color:#0b1020;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;display:none;z-index:98;font-weight:800}
+  footer{text-align:center;color:var(--dim);padding:30px 20px 50px;font-size:14px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<header>
+  <div class="chip">MODULE 00b · READ BEFORE MODULE 01</div>
+  <h1>🧱 Statistics Concepts <span>from Zero</span><br>ধারণা থেকে শুরু</h1>
+  <p>A deep, end-to-end visual book for a complete beginner — English + বাংলা together. No hard math. We build every concept by hand: data → charts → histogram → distribution → center &amp; spread → sample vs population.</p>
+  <p style="color:var(--green)">🇧🇩 একদম শূন্য থেকে, গল্প দিয়ে, হাতে-কলমে — ২–৩ বৈঠকে পড়ো (~২.৫ ঘণ্টা)।</p>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+  <a href="#c1"><b>1</b> What is statistics?</a>
+  <a href="#c2"><b>2</b> Data &amp; variables</a>
+  <a href="#c3"><b>3</b> Why draw pictures?</a>
+  <a href="#c4"><b>4</b> Bar chart (by hand)</a>
+  <a href="#c5"><b>5</b> Histogram demystified</a>
+  <a href="#c6"><b>6</b> Distribution = shape</a>
+  <a href="#c7"><b>7</b> Center: mean·median·mode</a>
+  <a href="#c8"><b>8</b> Spread: variance &amp; SD</a>
+  <a href="#c9"><b>9</b> Scatter plots</a>
+  <a href="#c10"><b>10</b> Boxplot</a>
+  <a href="#c11"><b>11</b> Population vs sample</a>
+  <a href="#c12"><b>12</b> The full journey</a>
+  <a href="#quiz"><b>✅</b> Final self-check</a>
+  <a href="#next"><b>🎯</b> What's next</a>
+</div>
+
+<!-- ============ CHAPTER 1 ============ -->
+<section class="ch" id="c1">
+  <div class="chnum"><span class="n">Chapter 1</span><span class="t">the beginning</span></div>
+  <h2>What is statistics, really? <em>পরিসংখ্যান আসলে কী?</em></h2>
+
+  <h3>The story that starts everything</h3>
+  <p class="en">Imagine you are in your university canteen. Your friend claims: <i>"Students in our department barely study — nobody studies more than 1 hour a day."</i> You disagree. How do you settle this — not with louder voices, but with <b>evidence</b>? You do the obvious thing: <b>go ask people</b>. You ask 20 students, "How many hours do you study daily?" and write down 20 answers:</p>
+  <pre class="data">2, 3, 1, 2, 4, 2, 3, 2, 1, 5, 2, 3, 2, 6, 3, 2, 1, 3, 2, 4</pre>
+  <p class="en">Congratulations — you just did the first half of statistics. Those 20 numbers are <b>data</b>. Data is nothing mysterious: it is simply <b>recorded answers to a question you asked the world</b>.</p>
+  <div class="bn">কল্পনা করো, ক্যান্টিনে তোমার বন্ধু দাবি করল — "আমাদের ডিপার্টমেন্টের কেউ দিনে ১ ঘণ্টার বেশি পড়ে না।" তর্কটা মীমাংসা হবে গলার জোরে না — <b>প্রমাণ</b> দিয়ে। তুমি ২০ জনকে জিজ্ঞেস করে উত্তরগুলো খাতায় লিখলে। ব্যস — এই ২০টা সংখ্যাই <b>ডেটা</b>। ডেটা মানে হলো: <b>পৃথিবীকে একটা প্রশ্ন করেছ, আর উত্তরগুলো লিখে রেখেছ।</b> এতটুকুই।</div>
+
+  <h3>But raw data is useless by itself</h3>
+  <p class="en">Can your friend look at that list and instantly know who is right? No. A list of raw numbers is like a bag of uncooked rice — ingredients present, but nobody can eat it. <b>Statistics is the cooking.</b> It turns raw numbers into a clear, honest sentence: <i>"17 of 20 students study MORE than 1 hour; the typical student studies about 2.5 hours. The claim is wrong."</i> Twenty confusing numbers became one sentence a human can act on. That transformation — <b>data → understanding</b> — is the entire job of statistics. Everything else (charts, p-values, regression) is just different cooking tools.</p>
+  <div class="bn">কাঁচা ডেটা চালের বস্তার মতো — উপকরণ আছে, খাওয়া যায় না। <b>পরিসংখ্যান হলো রান্নাটা।</b> কাঁচা সংখ্যা থেকে বানায় একটা সৎ বাক্য: <i>"২০ জনের ১৭ জনই ১ ঘণ্টার বেশি পড়ে; সাধারণ ছাত্র ~২.৫ ঘণ্টা পড়ে; দাবিটা ভুল।"</i> ২০টা এলোমেলো সংখ্যা → একটা বোঝার মতো বাক্য। এই রূপান্তরই — <b>ডেটা থেকে বোঝা</b> — পরিসংখ্যানের পুরো কাজ। বাকি সব (চার্ট, p-value, regression) ভিন্ন ভিন্ন খাবারের ভিন্ন ভিন্ন রান্নার হাতিয়ার।</div>
+
+  <h3>The two halves of statistics</h3>
+  <table>
+    <tr><th>Half</th><th>Question it answers</th><th>Example</th></tr>
+    <tr><td><b style="color:var(--teal)">Descriptive</b><br>বর্ণনামূলক</td><td>"What does <b>MY</b> data look like?"</td><td>average of the 20 students you actually asked — no guessing, no risk</td></tr>
+    <tr><td><b style="color:var(--pink)">Inferential</b><br>অনুমানভিত্তিক</td><td>"What can I conclude about <b>EVERYONE</b> from my small sample?"</td><td>guessing about ALL Bangladeshi students from those 20 — a careful jump, with risk</td></tr>
+  </table>
+  <p class="en">Charts, averages, histograms live in the <b>descriptive</b> half. The entire second half of StatQuest (p-values, confidence intervals, tests) is about <b>how to make the inferential jump carefully and honestly</b>.</p>
+  <div class="bn">তুমি কোন অর্ধেকে দাঁড়িয়ে আছ জানলেই অর্ধেক কনফিউশন শেষ। <b>Descriptive</b> = যাদের জিজ্ঞেস করেছ শুধু তাদের বর্ণনা (ঝুঁকি নেই)। <b>Inferential</b> = যাদের করোনি, তাদের নিয়ে <b>সাবধানী অনুমান</b> (লাফ = ঝুঁকি)। StatQuest-এর দ্বিতীয় অর্ধেক শেখায় লাফটা সততার সাথে দেওয়ার নিয়ম।</div>
+
+  <div class="warn"><b>The most common beginner mistake:</b> trying to learn Half 2 before Half 1 is solid. If histograms confuse you, p-values feel impossible — not because you're weak, but because the ladder is missing bottom rungs. This book builds the bottom rungs.<br>🇧🇩 হিস্টোগ্রাম না বুঝে p-value শিখতে গেলে অসম্ভব লাগবে — তুমি দুর্বল বলে না, মইয়ের নিচের ধাপ নেই বলে। এই বইটা সেই ধাপগুলোই বানাচ্ছে।</div>
+</section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section class="ch" id="c2">
+  <div class="chnum"><span class="n">Chapter 2</span><span class="t">the raw material</span></div>
+  <h2>Data and variables <em>ডেটা ও ভেরিয়েবল: কাঁচামাল</em></h2>
+
+  <h3>What exactly is a "variable"?</h3>
+  <p class="en">Imagine your survey notebook also recorded each student's department, gender and CGPA:</p>
+  <pre class="data">Student | Dept | Gender | Study hrs | CGPA
+--------|------|--------|-----------|-----
+Rahim   | CSE  |   M    |     2     | 3.42
+Karima  | EEE  |   F    |     3     | 3.71
+Joy     | CSE  |   M    |     1     | 2.95</pre>
+  <p class="en">Each <b>row</b> = one person (an "observation"). Each <b>column</b> = a <b>variable</b>. Why that name? Because its value <b>varies</b> from row to row. If a column were identical for everyone it would tell us nothing — <b>the variation is exactly where the information lives</b>. All of statistics is the study of how and why things vary.</p>
+  <div class="bn">প্রতিটা <b>সারি</b> = একজন মানুষ, প্রতিটা <b>কলাম</b> = একটা <b>ভেরিয়েবল (চলক)</b>। নাম "ভেরিয়েবল" কারণ মান মানুষ-থেকে-মানুষে <b>বদলায়</b>। সবার মান এক হলে সেটা কিছুই বলত না — <b>তথ্য লুকিয়ে থাকে ঠিক ওই বদলানোর মধ্যেই।</b> পুরো পরিসংখ্যান আসলে "জিনিস কেন আর কতটা বদলায়" — সেটারই পড়াশোনা।</div>
+
+  <h3>The ONE distinction that rules everything</h3>
+  <div class="key">Ask of ANY variable: <b>is this a LABEL or an AMOUNT?</b> This decides which chart and which math are allowed.<br>🇧🇩 সোনালি প্রশ্ন: এটা কি <b>নাম/দল</b> নাকি <b>পরিমাণ</b>? এই এক প্রশ্নেই অর্ধেক চার্ট-কনফিউশন শেষ।</div>
+  <table>
+    <tr><th>Family</th><th>Value is…</th><th>Examples</th><th>Math allowed</th></tr>
+    <tr><td><b style="color:var(--teal)">Categorical</b> শ্রেণিগত</td><td>a <b>label</b> putting the person in a group</td><td>blood group, department, district, yes/no</td><td>only <b>counting</b>: how many per group?</td></tr>
+    <tr><td><b style="color:var(--pink)">Numerical</b> সংখ্যাগত</td><td>an <b>amount</b> on a number line</td><td>height, marks, income, age</td><td>add, average, measure spread — everything</td></tr>
+  </table>
+  <p class="en">"What is the average department?" is nonsense — you can't add CSE + EEE. But "average study hours = 2.5" means something real. Numerical data splits once more:</p>
+  <table>
+    <tr><th>Kind</th><th>How it behaves</th><th>Example</th></tr>
+    <tr><td><b>Discrete</b> বিচ্ছিন্ন</td><td>jumps in whole steps — you <b>count</b> it</td><td>siblings: 0, 1, 2… never 2.5</td></tr>
+    <tr><td><b>Continuous</b> অবিচ্ছিন্ন</td><td>any value in a range — you <b>measure</b> it</td><td>height: 165 cm, 165.2, 165.24…</td></tr>
+  </table>
+  <p class="en">Why care? Because <b>histograms were invented specifically for continuous data</b> — that fact (Chapter 5) is the key that finally unlocks them.</p>
+  <div class="bn"><b>Categorical</b> = লেবেল (রক্তের গ্রুপ, জেলা) → একমাত্র অংক হলো দলে-দলে <b>গোনা</b>। <b>Numerical</b> = পরিমাণ (উচ্চতা, মার্কস) → যোগ-গড়-ছড়ানো সব চলে। Numerical আবার দুই রকম: <b>Discrete (বিচ্ছিন্ন)</b> = পুরো ধাপে লাফায়, গোনা যায় (ভাইবোন ০,১,২ — কখনো ২.৫ না); <b>Continuous (অবিচ্ছিন্ন)</b> = রেঞ্জের যেকোনো মান, মাপতে হয় (উচ্চতা ১৬৫.২৪ সেমি)। মনে রেখো: <b>হিস্টোগ্রাম আবিষ্কারই হয়েছে continuous ডেটার জন্য</b> — এটাই হিস্টোগ্রাম বোঝার চাবি।</div>
+
+  <div class="doit">Classify: categorical or numerical? If numerical — discrete or continuous?<br>
+  ১) mobile operator (GP/Robi/BL) &nbsp;২) monthly mobile bill (৳) &nbsp;৩) number of SIMs you own &nbsp;৪) daily Facebook time &nbsp;৫) tea drinker? (yes/no)
+  <details><summary>Answers · উত্তর</summary>1) categorical &nbsp;2) numerical–continuous &nbsp;3) numerical–discrete &nbsp;4) numerical–continuous &nbsp;5) categorical</details></div>
+
+  <h3>🔎 Go deeper — the full picture of variables <span style="color:var(--dim);font-size:.75em;font-weight:400">(click any box to open · যেটা দরকার সেটায় ক্লিক করো)</span></h3>
+
+  <details>
+    <summary>📏 Level up: the 4 measurement scales (nominal · ordinal · interval · ratio)</summary>
+    <p class="en">Statisticians split "label vs amount" even finer into <b>four scales</b> (Stevens, 1946 — the classification every stats textbook uses). Each level up unlocks more math:</p>
+    <table>
+      <tr><th>Scale</th><th>What it is</th><th>Example</th><th>Math unlocked</th></tr>
+      <tr><td><b style="color:var(--teal)">Nominal</b> নামসূচক</td><td>pure labels, <b>no order</b></td><td>blood group (A/B/O), department, district</td><td>count only</td></tr>
+      <tr><td><b style="color:var(--teal)">Ordinal</b> ক্রমসূচক</td><td>labels <b>with an order</b>, but gaps unequal/unknown</td><td>grades A+ &gt; A &gt; A−, satisfaction 1–5, economic class</td><td>count + rank (median)</td></tr>
+      <tr><td><b style="color:var(--pink)">Interval</b> ব্যবধানিক</td><td>equal steps, but <b>zero is arbitrary</b> (0 ≠ "nothing")</td><td>temperature °C — 0°C is not "no heat"</td><td>add, subtract, average</td></tr>
+      <tr><td><b style="color:var(--pink)">Ratio</b> অনুপাতিক</td><td>equal steps <b>+ a true zero</b> (0 = really nothing)</td><td>height, income, study hours — ৳0 = no money</td><td>everything, including "twice as much"</td></tr>
+    </table>
+    <p class="en">The famous trap: <b>40°C is NOT "twice as hot" as 20°C</b> — Celsius zero is arbitrary, so ratios are meaningless (interval). But a 40 kg sack <b>is</b> exactly twice a 20 kg sack — weight has a true zero (ratio). That's the whole difference between the top two scales.</p>
+    <div class="bn">Label/amount ভাগটাকেই আরও মিহি করে ৪ ধাপে ভাগ করা হয়: <b>Nominal</b> = শুধু নাম, কোনো ক্রম নেই (রক্তের গ্রুপ)। <b>Ordinal</b> = ক্রম আছে কিন্তু ফাঁকগুলো সমান না (A+ &gt; A &gt; A−; A+ আর A-এর দূরত্ব ≠ A আর A−-এর দূরত্ব)। <b>Interval</b> = ধাপ সমান কিন্তু শূন্য মানে "কিছু নেই" নয় (০°C মানে তাপ নেই না!) — তাই ৪০°C-কে ২০°C-এর "দ্বিগুণ গরম" বলা যায় না। <b>Ratio</b> = ধাপ সমান + আসল শূন্য আছে (৳০ = সত্যিই টাকা নেই) — তাই "দ্বিগুণ" বলা যায়। যত উপরের ধাপ, তত বেশি অংক করা বৈধ।</div>
+  </details>
+
+  <details>
+    <summary>⚠️ Numbers that are secretly LABELS (the classic beginner trap)</summary>
+    <p class="en">Just because something is written in digits does <b>not</b> make it numerical. Ask: <i>would averaging it mean anything?</i></p>
+    <table>
+      <tr><th>Looks numerical…</th><th>Actually is</th><th>Why</th></tr>
+      <tr><td>mobile number 017…</td><td>nominal label</td><td>"average phone number" is gibberish — digits are just a name</td></tr>
+      <tr><td>roll number, NID, postal code</td><td>nominal label</td><td>roll 42 is not "twice the student" roll 21 is</td></tr>
+      <tr><td>cricket jersey number 7</td><td>nominal label</td><td>jersey 10 isn't "more" than jersey 7 — it identifies, not measures</td></tr>
+      <tr><td>survey coding: male=1, female=2</td><td>nominal label in disguise</td><td>SPSS will happily compute "mean gender = 1.4" — it means <b>nothing</b></td></tr>
+    </table>
+    <div class="warn">The software never stops you. SPSS/Excel/Python will compute the average of phone numbers without complaint — <b>knowing which math is legal is YOUR job, not the computer's.</b> This single skill prevents the most embarrassing table in a thesis.<br>🇧🇩 সফটওয়্যার কখনো বাধা দেবে না — ফোন নম্বরের গড়ও দিব্যি বের করে দেবে! কোন অংক বৈধ সেটা জানা <b>তোমার</b> দায়িত্ব, কম্পিউটারের না। survey-তে male=1, female=2 কোড করলে "গড় লিঙ্গ = ১.৪" জাতীয় অর্থহীন টেবিল থিসিসে ঢুকে যাওয়া — নতুনদের সবচেয়ে কমন লজ্জার ভুল।</div>
+  </details>
+
+  <details>
+    <summary>📋 The Likert scale — the researcher's favorite variable (তোমার CESHK survey-র প্রাণ)</summary>
+    <p class="en">Your CESHK questionnaire will be full of items like: <i>"AI tools help me understand lectures better"</i> — Strongly disagree (1) · Disagree (2) · Neutral (3) · Agree (4) · Strongly agree (5). This is a <b>Likert item</b>, and it's technically <b>ordinal</b>: the distance from 1→2 is not provably equal to 4→5.</p>
+    <p class="en">So why does every published paper report means of Likert data? The accepted practice: a <b>single item</b> → treat as ordinal (report median, mode, % per category). A <b>composite score</b> (average of 4–10 related items measuring one construct, e.g. "perceived usefulness") → behaves close enough to interval that means, SDs, t-tests and regression are standard — this is exactly what TAM/UTAUT papers (your theory framework!) do.</p>
+    <div class="bn"><b>Likert scale</b> = "একমত/দ্বিমত"-এর ১–৫ সিঁড়ি — তোমার CESHK প্রশ্নপত্রের প্রায় সব প্রশ্ন এই জাতের হবে। টেকনিক্যালি এটা <b>ordinal</b> (১→২ আর ৪→৫-এর ফাঁক সমান — প্রমাণ নেই)। তবু গবেষণাপত্রে গড় (mean) দেখা যায় কেন? নিয়মটা এই: <b>একটা মাত্র প্রশ্ন</b> হলে median/শতাংশ রিপোর্ট করো; কিন্তু <b>একই ধারণার ৪–১০টা প্রশ্নের গড়</b> (composite score, যেমন "perceived usefulness") হলে সেটা প্রায় interval-এর মতো আচরণ করে — তখন mean, SD, t-test, regression সব চালানোই প্রকাশিত গবেষণার স্বাভাবিক রীতি। TAM/UTAUT পেপারগুলো (তোমার theory framework!) ঠিক এটাই করে।</div>
+  </details>
+
+  <details>
+    <summary>🤔 Borderline cases that confuse everyone (age? money? marks?)</summary>
+    <table>
+      <tr><th>Variable</th><th>Verdict</th><th>The reasoning</th></tr>
+      <tr><td>Age</td><td>continuous (measured), usually <i>reported</i> discrete</td><td>time flows continuously — you are 21.37 years old right now; we just round to "21"</td></tr>
+      <tr><td>Money (৳)</td><td>technically discrete, <b>treated</b> continuous</td><td>it jumps in 1-poisha steps, but the steps are so tiny and values so many that continuous tools work perfectly</td></tr>
+      <tr><td>Exam marks (0–100)</td><td>discrete, treated continuous</td><td>many possible values → histogram &amp; mean behave fine</td></tr>
+      <tr><td>Number of Facebook friends</td><td>discrete, treated continuous</td><td>counts, but ranges over thousands — treat like a measurement</td></tr>
+      <tr><td>Shoe size (৩৯, ৪০, ৪১…)</td><td>discrete steps that only <i>look</i> equal</td><td>closer to ordinal — the physical gap between sizes isn't constant</td></tr>
+    </table>
+    <div class="key">Working rule of thumb: <b>if a numerical variable can take MANY different values, you may safely use continuous tools</b> (histograms, means, SD). If it takes only a few values (0–5 siblings), respect its discreteness — use a bar chart.<br>🇧🇩 কাজ চালানোর নিয়ম: সংখ্যাগত ভেরিয়েবলের <b>সম্ভাব্য মান অনেক হলে</b> continuous-এর যন্ত্রপাতি (histogram, mean, SD) নির্ভয়ে চালাও; মান অল্প কয়টা হলে (ভাইবোন ০–৫) discrete-ই রাখো — bar chart-ই সঠিক।</div>
+  </details>
+
+  <details>
+    <summary>🧪 One more hat variables wear: independent vs dependent (Class 04-এর সাথে সংযোগ)</summary>
+    <p class="en">The categorical/numerical question asks <i>what a variable IS</i>. A second, separate question asks <i>what ROLE it plays</i> in your study:</p>
+    <table>
+      <tr><th>Role</th><th>Meaning</th><th>In your CESHK study</th></tr>
+      <tr><td><b>Independent variable (IV)</b> স্বাধীন চলক</td><td>the suspected <b>cause</b> — what you change or compare</td><td>use of AI-adaptive tools (yes/no, or hours)</td></tr>
+      <tr><td><b>Dependent variable (DV)</b> নির্ভরশীল চলক</td><td>the suspected <b>effect</b> — what you measure as outcome</td><td>engagement score, exam performance</td></tr>
+    </table>
+    <p class="en">Both classifications apply at once: "AI-tool hours" is <i>numerical–continuous</i> <b>and</b> the <i>IV</i>; "engagement score" is <i>numerical</i> <b>and</b> the <i>DV</i>. Type decides <b>which chart/test</b>; role decides <b>which variable goes on which axis</b> (IV → x, DV → y).</p>
+    <div class="bn">একই ভেরিয়েবলের দুটো আলাদা পরিচয়: <b>সে কী</b> (categorical/numerical — কোন chart/অংক বৈধ) আর <b>সে কী ভূমিকায়</b> (IV = সন্দেহভাজন কারণ, DV = মাপা ফলাফল)। তোমার CESHK-তে: AI-tool ব্যবহার = IV, engagement/রেজাল্ট = DV। Class 04-এ এটাই শিখেছিলে — graph আঁকার সময় IV যায় x-অক্ষে, DV যায় y-অক্ষে।</div>
+  </details>
+
+  <details>
+    <summary>🖊️ Extra practice — 10 more (Bangladesh edition) · আরও ১০টা নিজে করো</summary>
+    <p class="en">Classify each: categorical (nominal/ordinal) or numerical (discrete/continuous)?</p>
+    <ol class="quiz">
+      <li>Blood group (A+, B−, O+…)</li>
+      <li>Result grade (A+, A, A−, B…)</li>
+      <li>Monthly family income (৳)</li>
+      <li>Today's temperature in Dhaka (°C)</li>
+      <li>Number of children in a family</li>
+      <li>NID number</li>
+      <li>Service satisfaction (খুব খারাপ → খুব ভালো, ১–৫)</li>
+      <li>Rickshaw fare of your last ride (৳)</li>
+      <li>Shakib's jersey number (75)</li>
+      <li>Time you took to solve one math problem (minutes)</li>
+    </ol>
+    <details><summary>Answers · উত্তর</summary>
+      1) categorical–nominal &nbsp;2) categorical–<b>ordinal</b> (ordered!) &nbsp;3) numerical–continuous (ratio) &nbsp;4) numerical–continuous (<b>interval</b> — no true zero) &nbsp;5) numerical–discrete &nbsp;6) categorical–nominal (<b>digits ≠ number!</b>) &nbsp;7) categorical–ordinal (Likert) &nbsp;8) numerical — discrete steps but treated continuous &nbsp;9) categorical–nominal (label in digits) &nbsp;10) numerical–continuous (ratio)
+      <div class="bn">৬ আর ৯ নম্বরে আটকে থাকলে আবার পড়ো "Numbers that are secretly LABELS" — অঙ্কে লেখা মানেই সংখ্যাগত না; প্রশ্ন একটাই: <b>গড় করলে কি কোনো মানে দাঁড়ায়?</b></div>
+    </details>
+  </details>
+</section>
+
+<!-- ============ CHAPTER 3 ============ -->
+<section class="ch" id="c3">
+  <div class="chnum"><span class="n">Chapter 3</span><span class="t">seeing beats reading</span></div>
+  <h2>Why we draw pictures at all <em>ছবি কেন আঁকি</em></h2>
+
+  <h3>An honest experiment on your own brain</h3>
+  <p class="en">Final exam marks of 20 students. Stare for 10 seconds and answer: <i>where do most students score? any unusual students?</i></p>
+  <pre class="data">58, 62, 45, 71, 66, 59, 63, 88, 61, 55, 64, 67, 60, 52, 69, 91, 57, 65, 38, 63</pre>
+  <p class="en">Hard, right? Your eyes jump around; nothing sticks. Now the SAME 20 numbers as a picture:</p>
+  <div class="chart">
+    <div class="bars nogap">
+      <div class="bcol"><div class="bar" style="height:22px">1</div><div class="lbl">30s</div></div>
+      <div class="bcol"><div class="bar" style="height:22px">1</div><div class="lbl">40s</div></div>
+      <div class="bcol"><div class="bar" style="height:110px">5</div><div class="lbl">50s</div></div>
+      <div class="bcol"><div class="bar" style="height:176px">8</div><div class="lbl">60s</div></div>
+      <div class="bcol"><div class="bar" style="height:66px">3</div><div class="lbl">70s</div></div>
+      <div class="bcol"><div class="bar" style="height:22px">1</div><div class="lbl">80s</div></div>
+      <div class="bcol"><div class="bar" style="height:22px">1</div><div class="lbl">90s</div></div>
+    </div>
+    <div class="cap">Same 20 marks, as a picture — one second, and the story is visible</div>
+  </div>
+  <p class="en">Instantly: most students in the 60s, a solid group in the 50s, one struggling near 38, two stars at 88–91. <b>The data didn't change — only the presentation — and your brain did the analysis without effort.</b></p>
+  <div class="bn">লিস্টটা ১০ সেকেন্ড দেখেও কিছু ধরা যায় না — চোখ লাফায়, কিছু আটকায় না। অথচ <b>একই ২০টা সংখ্যা</b> ছবি হওয়ামাত্র ১ সেকেন্ডে ধরা যায়: বেশিরভাগ ৬০-এর ঘরে, একজন ৩৮-এ, দুই তারকা ৮৮–৯১-এ। <b>ডেটা বদলায়নি — শুধু উপস্থাপনা — আর মস্তিষ্ক বিনা পরিশ্রমে বিশ্লেষণ করে ফেলল।</b></div>
+
+  <h3>Why does the trick work?</h3>
+  <p class="en">Evolution. For millions of years our eyes trained to spot <b>shapes and patterns</b> instantly (tiger stripes in grass, ripe fruit among leaves) — but reading <b>symbol lists</b> is a few thousand years old, slow, one item at a time. A chart converts slow "reading" into fast "seeing".</p>
+  <div class="key">A chart is not decoration — <b>a chart is a thinking tool</b>. A researcher's FIRST act on new data is to plot it. Seeing comes before computing.<br>🇧🇩 চার্ট সাজসজ্জা না — <b>চিন্তার যন্ত্র</b>। গবেষক নতুন ডেটা পেলে প্রথম কাজ প্লট করা। হিসাব পরে — দেখা আগে।</div>
+
+  <h3>Anatomy of every chart · প্রতিটা চার্টের শরীর</h3>
+  <p class="en">Every chart shares one skeleton: the <b>X-axis</b> (horizontal) shows WHAT you're looking at — categories or the number line; the <b>Y-axis</b> (vertical) shows HOW MANY / HOW MUCH. And the 3-question reading protocol:</p>
+  <table>
+    <tr><th>#</th><th>Ask</th><th>বাংলায়</th></tr>
+    <tr><td>1</td><td>What is on the X-axis?</td><td>X-axis-এ কী?</td></tr>
+    <tr><td>2</td><td>What is on the Y-axis?</td><td>Y-axis-এ কী?</td></tr>
+    <tr><td>3</td><td><b>So what does ONE bar/dot mean?</b></td><td><b>তাহলে একটা বার/ডট মানে কী?</b></td></tr>
+  </table>
+  <p class="en">Answer all three and you have read the chart. Most chart confusion is just skipping question 3.</p>
+  <div class="bn">নতুন চার্ট দেখলেই পরপর তিন প্রশ্ন: X-এ কী? Y-এ কী? <b>একটা বার/ডট মানে কী?</b> — তিনটার উত্তর দিলেই চার্ট পড়া শেষ। বেশিরভাগ কনফিউশন ৩ নম্বর প্রশ্ন স্কিপ করার ফল।</div>
+</section>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section class="ch" id="c4">
+  <div class="chnum"><span class="n">Chapter 4</span><span class="t">categorical data's chart</span></div>
+  <h2>The bar chart, built by hand <em>বার চার্ট, হাতে বানাই</em></h2>
+
+  <p class="en">A bar chart answers exactly one question: <b>"how many in each GROUP?"</b> — the natural chart for categorical data, since counting per group is the only math labels allow. Let's build one. You ask 20 classmates: <i>"Which field do you want to work in?"</i></p>
+  <pre class="data">AI, Web, AI, Networking, AI, Web, AI, Others, Web, AI,
+Networking, AI, Web, AI, Networking, Others, AI, Web, Networking, Others</pre>
+  <p class="en"><b>Step 1 — Tally.</b> Go through once, tick per answer. The result is a <b>frequency table</b> — "frequency" is simply the statistician's word for <b>count</b>:</p>
+  <pre class="data">AI:         |||| |||   → 8
+Web:        ||||       → 5
+Networking: ||||       → 4
+Others:     |||        → 3     (check: 8+5+4+3 = 20 ✓)</pre>
+  <p class="en"><b>Step 2 — Draw.</b> One bar per category, height = frequency. Note the <b>GAPS</b> between bars:</p>
+  <div class="chart">
+    <div class="bars gap">
+      <div class="bcol"><div class="bar" style="height:176px">8</div><div class="lbl">AI</div></div>
+      <div class="bcol"><div class="bar" style="height:110px">5</div><div class="lbl">Web</div></div>
+      <div class="bcol"><div class="bar" style="height:88px">4</div><div class="lbl">Networking</div></div>
+      <div class="bcol"><div class="bar" style="height:66px">3</div><div class="lbl">Others</div></div>
+    </div>
+    <div class="cap">Bar chart: separate labels → bars have gaps, and you may reorder them freely</div>
+  </div>
+  <p class="en">The story jumps out: AI dominates your class's ambitions. That's all a bar chart is.</p>
+  <div class="bn">বার চার্টের প্রশ্ন একটাই: <b>"কোন দলে কতজন?"</b> বানানোর ধাপ দুইটা — <b>ট্যালি</b> (দাগ কেটে গোনা → frequency table; frequency মানে স্রেফ "কতবার এসেছে") আর <b>আঁকা</b> (প্রতি দলে এক বার, উচ্চতা = সংখ্যা)। গল্পটা লাফিয়ে বের হয়: ক্লাসের স্বপ্নে AI-এর রাজত্ব।</div>
+
+  <table>
+    <tr><th>Two small but important facts</th><th>🇧🇩</th></tr>
+    <tr><td><b>Bars have GAPS</b> — AI and Web are separate labels; nothing exists "between" them. The gap visually says: separate boxes. (This becomes the key difference from histograms.)</td><td>বারের মাঝে <b>ফাঁক</b> — লেবেলদের "মাঝখানে" কিছু নেই, "সাড়ে-AI" হয় না। ফাঁকটাই বলে: আলাদা বাক্স।</td></tr>
+    <tr><td><b>Bars are reorderable</b> — alphabetical, biggest-first, any order stays truthful, because labels have no natural order.</td><td>বার <b>যেভাবে খুশি সাজানো যায়</b> — লেবেলের প্রাকৃতিক ক্রম নেই।</td></tr>
+  </table>
+
+  <h3>A quick word on pie charts</h3>
+  <p class="en">A pie shows the same table as slices — angle = share of 100%. Honest truth (StatQuest #32 is literally titled <i>"Bar Charts Are Better than Pie Charts"</i>): <b>eyes compare bar heights accurately but slice angles poorly</b> — 26% vs 24% slices look identical. Know pies exist; when YOU present, use bars.</p>
+  <div class="bn">পাই চার্ট = একই টেবিল বৃত্তের টুকরোয় (কোণ = শতাংশ)। কিন্তু চোখ কোণ তুলনায় কাঁচা — ২৬% আর ২৪% আলাদা করা যায় না; বার হলে এক পলকে হয়। তাই: পাই চিনে রাখো, নিজে দেখাতে হলে বার-ই দাও।</div>
+</section>
+
+<!-- ============ CHAPTER 5 ============ -->
+<section class="ch" id="c5">
+  <div class="chnum"><span class="n">Chapter 5</span><span class="t">⭐ the most important chapter</span></div>
+  <h2>The histogram, finally demystified <em>হিস্টোগ্রাম, অবশেষে রহস্যভেদ</em></h2>
+
+  <p class="en">You said histograms confuse you — so we build one by hand, slowly. This is the most important chapter here, because <b>the histogram is the gateway to "distributions", and distributions are the gateway to all of StatQuest.</b></p>
+
+  <h3>The problem a histogram solves</h3>
+  <p class="en">Try making a "bar chart" of 20 students' heights (cm):</p>
+  <pre class="data">152, 155, 157, 158, 160, 160, 161, 162, 163, 163,
+164, 165, 165, 166, 167, 168, 170, 172, 175, 178</pre>
+  <p class="en">Bar-chart thinking says: one bar per distinct value. But almost every height appears only ONCE — you'd get ~17 bars of height 1, a flat useless fence. Worse: height is <b>continuous</b> — measured precisely enough, NO two people are equal (163.21 vs 163.24 cm), so every bar would ALWAYS have height exactly 1. <b>Bar-chart thinking completely breaks on continuous data.</b></p>
+  <div class="bn">উচ্চতার "বার চার্ট" বানাতে গেলে প্রায় প্রতিটা মান <b>একবারই</b> আসে — পাবে ১-উচ্চতার ~১৭টা কাঠির অকেজো বেড়া। আরো গভীরে: উচ্চতা <b>continuous</b> — যথেষ্ট নিখুঁত মাপলে কোনো দুজন মানুষ সমান না, তাই প্রতি বারের উচ্চতা চিরকাল ঠিক ১-ই হবে। <b>Continuous ডেটায় বার-চার্টের চিন্তা পুরো ভেঙে পড়ে।</b></div>
+
+  <h3>The clever fix: bins (খোপ)</h3>
+  <p class="en">The beautiful idea: <b>stop asking "how many at each exact value" — ask "how many in each RANGE."</b> Chop the number line into equal-width intervals called <b>bins</b>, and count who falls in each. Bins of 5 cm (convention: each bin includes its left edge, excludes its right — 160 goes in 160–165):</p>
+  <pre class="data">150–155 : 152                                → 1
+155–160 : 155, 157, 158                      → 3
+160–165 : 160, 160, 161, 162, 163, 163, 164  → 7
+165–170 : 165, 165, 166, 167, 168            → 5
+170–175 : 170, 172                           → 2
+175–180 : 175, 178                           → 2   (sum = 20 ✓)</pre>
+  <div class="chart">
+    <div class="bars nogap">
+      <div class="bcol"><div class="bar" style="height:25px">1</div><div class="lbl">150–155</div></div>
+      <div class="bcol"><div class="bar" style="height:75px">3</div><div class="lbl">155–160</div></div>
+      <div class="bcol"><div class="bar" style="height:175px">7</div><div class="lbl">160–165</div></div>
+      <div class="bcol"><div class="bar" style="height:125px">5</div><div class="lbl">165–170</div></div>
+      <div class="bcol"><div class="bar" style="height:50px">2</div><div class="lbl">170–175</div></div>
+      <div class="bcol"><div class="bar" style="height:50px">2</div><div class="lbl">175–180</div></div>
+    </div>
+    <div class="cap">THE histogram: one bar per bin, height = count, bars TOUCH (one continuous number line)</div>
+  </div>
+  <p class="en">Look what it shows instantly: heights <b>cluster</b> around 160–170 (the <b>peak</b>) and thin out toward the ends (the <b>tails</b>). This overall pattern — where values are common, where rare — is the <b>SHAPE</b> of the data. <b>A histogram has exactly one job: show you the shape.</b></p>
+  <div class="bn">সমাধান: <b>bin (খোপ)</b> — "নিখুঁত মানে কতজন" বাদ, "রেঞ্জে কতজন" ধরো। সংখ্যারেখা সমান খোপে কাটো, গোনো, প্রতি খোপে বার আঁকো — বারগুলো <b>গায়ে-গায়ে</b>। ছবিটা সাথে সাথে দেখায়: ১৬০–১৭০-এ <b>ভিড়</b> (চূড়া/peak), দুই প্রান্তে পাতলা (লেজ/tail)। কোথায় ভিড়, কোথায় বিরল — এই প্যাটার্নের নাম ডেটার <b>আকৃতি (SHAPE)</b>। <b>হিস্টোগ্রামের একটাই কাজ: আকৃতি দেখানো।</b></div>
+
+  <h3>Why the bars touch — the detail that separates the two charts</h3>
+  <p class="en">Bar chart: X-axis holds <b>separate labels</b>; nothing exists between "AI" and "Web", so gaps honestly show separation. Histogram: X-axis is <b>one continuous number line</b>; bin 160–165 ends exactly where 165–170 begins — no "no man's land" where a height could hide, so touching bars honestly show continuity. <b>Gaps (or their absence) are not style — they are information.</b> Also: histogram bins have a fixed order — 150 before 155, always; never reorderable.</p>
+  <table>
+    <tr><th></th><th>BAR CHART</th><th>HISTOGRAM</th></tr>
+    <tr><td>Data type</td><td>categorical (labels)</td><td>numerical (continuous)</td></tr>
+    <tr><td>X-axis</td><td>separate groups</td><td>one number line, chopped into bins</td></tr>
+    <tr><td>Gaps between bars</td><td><b style="color:var(--teal)">YES</b></td><td><b style="color:var(--amber)">NO — bins touch</b></td></tr>
+    <tr><td>Bars reorderable?</td><td>yes</td><td>never</td></tr>
+    <tr><td>Question answered</td><td>how many per group?</td><td>what SHAPE is my data?</td></tr>
+  </table>
+  <div class="bn">বার চার্টের X-axis-এ <b>আলাদা লেবেল</b> — মাঝে কিছু নেই, তাই ফাঁক। হিস্টোগ্রামের X-axis <b>একটানা সংখ্যারেখা</b> — ১৬০–১৬৫ যেখানে শেষ, ১৬৫–১৭০ ঠিক সেখানেই শুরু, মাঝে লুকানোর জায়গা নেই — তাই বার লাগানো। <b>ফাঁক থাকা/না-থাকা স্টাইল না — তথ্য।</b> আর হিস্টোগ্রামের খোপের ক্রম কখনো বদলানো যায় না।</div>
+
+  <h3>Last skill: bin width matters</h3>
+  <p class="en">1 cm bins → almost every bar height 1 → pure noise, no shape. 30 cm bins → one giant bar → everything mashed, no shape either. <b>Too narrow shows noise; too wide hides everything.</b> There's no single "correct" width — statisticians try a few and keep the one that reveals the shape best. So remember: someone <i>chose</i> those bins; the data is the truth, the histogram is a <b>view</b> of the truth.</p>
+  <div class="bn">১ সেমি খোপ → শুধু নয়েজ; ৩০ সেমি → সব চাপা। <b>বেশি সরু = নয়েজ, বেশি চওড়া = সব লুকায়।</b> একটামাত্র "সঠিক" চওড়া নেই — কয়েকটা চেষ্টা করে যেটায় আকৃতি পরিষ্কার সেটা রাখা হয়। ডেটা = সত্য; হিস্টোগ্রাম = সত্যের একটা <b>দৃশ্য</b>।</div>
+</section>
+
+<!-- ============ CHAPTER 6 ============ -->
+<section class="ch" id="c6">
+  <div class="chnum"><span class="n">Chapter 6</span><span class="t">the big unlock</span></div>
+  <h2>Distribution: the word that unlocks StatQuest <em>ডিস্ট্রিবিউশন: যে শব্দ সব খুলে দেয়</em></h2>
+
+  <div class="key">A <b>distribution</b> is simply <b>the shape a histogram makes</b>. That's it. That is the entire meaning of the scary word. Read it twice.<br>🇧🇩 <b>Distribution মানে স্রেফ — হিস্টোগ্রাম যে আকৃতি বানায়, সেই আকৃতিটা। ব্যস।</b> দুইবার পড়ো।</div>
+  <p class="en">When a statistician asks <i>"how is height distributed?"</i> they are literally asking: <i>"if I made a histogram of heights, what shape would I see? Where is the crowd? Where is it empty?"</i> Our Chapter-5 histogram already answered: crowded 160–170, thin at the ends. You've been doing distributions without knowing the name.</p>
+  <div class="bn">"উচ্চতা কীভাবে distributed?" মানে আসলে: "হিস্টোগ্রাম বানালে কী আকৃতি দেখব? ভিড় কোথায়? ফাঁকা কোথায়?" — Chapter 5-এই তুমি উত্তরটা দিয়ে ফেলেছ। মানে নাম না জেনেই এতক্ষণ distribution নিয়েই কাজ করছিলে।</div>
+
+  <h3>From blocky bars to a smooth curve</h3>
+  <p class="en">Thought experiment: 20 people + 5 cm bins = blocky. 200 people → afford 2 cm bins → smoother staircase. 20,000 people, 0.5 cm bins → smoother still. Push to the limit — <b>infinite people, infinitely thin bins</b> — the staircase melts into a perfectly smooth curve. That ideal curve is what textbooks draw as "the distribution".</p>
+  <div class="chart" style="text-align:center">
+    <svg class="curve" width="620" height="150" viewBox="0 0 620 150" style="max-width:100%">
+      <g><rect x="15" y="95" width="22" height="35" fill="#b45309"/><rect x="37" y="60" width="22" height="70" fill="#f59e0b"/><rect x="59" y="40" width="22" height="90" fill="#fbbf24"/><rect x="81" y="60" width="22" height="70" fill="#f59e0b"/><rect x="103" y="95" width="22" height="35" fill="#b45309"/><text x="70" y="145" fill="#94a3b8" font-size="12" text-anchor="middle">20 people</text></g>
+      <text x="180" y="80" fill="#94a3b8" font-size="22">→</text>
+      <g><rect x="215" y="110" width="10" height="20" fill="#b45309"/><rect x="225" y="90" width="10" height="40" fill="#d97706"/><rect x="235" y="65" width="10" height="65" fill="#f59e0b"/><rect x="245" y="45" width="10" height="85" fill="#fbbf24"/><rect x="255" y="38" width="10" height="92" fill="#fbbf24"/><rect x="265" y="45" width="10" height="85" fill="#fbbf24"/><rect x="275" y="65" width="10" height="65" fill="#f59e0b"/><rect x="285" y="90" width="10" height="40" fill="#d97706"/><rect x="295" y="110" width="10" height="20" fill="#b45309"/><text x="260" y="145" fill="#94a3b8" font-size="12" text-anchor="middle">20,000 people</text></g>
+      <text x="360" y="80" fill="#94a3b8" font-size="22">→</text>
+      <g><path d="M 400 130 C 450 128, 460 30, 500 30 C 540 30, 550 128, 600 130" stroke="#f472b6" stroke-width="3.5" fill="none"/><text x="500" y="145" fill="#94a3b8" font-size="12" text-anchor="middle">∞ — the idealized smooth curve</text></g>
+    </svg>
+    <div class="cap">More data + thinner bins → the histogram "grows up" into a smooth curve = the distribution</div>
+  </div>
+  <div class="bn">২০ জন → খোপ-খোপ। ২০,০০০ জন, সরু খোপ → মসৃণ সিঁড়ি। <b>অসীম মানুষ, অসীম সরু খোপ</b> → সিঁড়ি গলে নিখুঁত মসৃণ রেখা। বইয়ের "the distribution" রেখাটা এটাই। StatQuest-এ মসৃণ রেখা দেখলেই মনে মনে অনুবাদ করো: <b>"এটা অসীম মানুষের হিস্টোগ্রাম।"</b> রেখা = হিস্টোগ্রামের প্রাপ্তবয়স্ক রূপ।</div>
+
+  <h3>The famous shapes · বিখ্যাত আকৃতিগুলো</h3>
+  <div class="shapes">
+    <div class="shape"><svg width="150" height="70" viewBox="0 0 150 70"><path d="M 5 65 C 40 63, 45 8, 75 8 C 105 8, 110 63, 145 65" stroke="#2dd4bf" stroke-width="3" fill="none"/></svg><div class="nm">Normal — "the bell" ঘণ্টা</div><div class="ds">symmetric, one middle peak. Heights, marks, errors. Why so common → CLT, video #25</div></div>
+    <div class="shape"><svg width="150" height="70" viewBox="0 0 150 70"><path d="M 5 65 C 15 10, 30 8, 45 20 C 70 40, 100 58, 145 63" stroke="#fbbf24" stroke-width="3" fill="none"/></svg><div class="nm">Skewed বাঁকা</div><div class="ds">one long tail. Income: most modest, few enormous → long right tail</div></div>
+    <div class="shape"><svg width="150" height="70" viewBox="0 0 150 70"><path d="M 10 25 L 140 25 M 10 25 L 10 65 M 140 25 L 140 65" stroke="#60a5fa" stroke-width="3" fill="none"/></svg><div class="nm">Uniform সমান</div><div class="ds">every value equally common — flat. A fair die's outcomes</div></div>
+    <div class="shape"><svg width="150" height="70" viewBox="0 0 150 70"><path d="M 5 65 C 25 60, 30 15, 45 15 C 60 15, 62 45, 75 45 C 88 45, 90 12, 105 12 C 120 12, 128 60, 145 65" stroke="#f472b6" stroke-width="3" fill="none"/></svg><div class="nm">Bimodal দুই-চূড়া</div><div class="ds">TWO peaks = detective's clue: two different groups mixed in one dataset!</div></div>
+  </div>
+  <div class="bn"><b>Normal ("ঘণ্টা")</b>: প্রতিসম, মাঝে এক চূড়া — উচ্চতা, মার্কস, মাপার ভুল (কেন এত কমন → #25, Central Limit Theorem)। <b>Skewed (বাঁকা)</b>: এক লেজ লম্বা — আয়: বেশিরভাগ অল্প, অল্প কিছু মানুষ বিশাল → ডান লেজ টানা। <b>Uniform (সমান)</b>: সব মান সমান — ন্যায্য ছক্কা। <b>Bimodal (দুই-চূড়া)</b>: গোয়েন্দার সূত্র — <b>এক ডেটায় দুই দল মিশে গেছে</b> (বড় + বাচ্চাদের উচ্চতা একসাথে)। দুই চূড়া দেখলেই ভাবো: "ভেতরে কোন দুই দল লুকিয়ে?"</div>
+
+  <h3>Why researchers are obsessed with shape</h3>
+  <p class="en">Because <b>shape lets you predict</b>. Know that marks make a bell centered at 65 → before meeting a random student you can say: "probably near 65, almost surely not 5 or 100." Prediction-from-shape is the bridge from <i>describing</i> to <i>inferring</i> — the whole playlist walks across it. That's why every StatQuest video starts by drawing a distribution.</p>
+  <div class="bn">কারণ <b>আকৃতি জানলে ভবিষ্যদ্বাণী করা যায়</b>: মার্কস ৬৫-কেন্দ্রিক ঘণ্টা জানা থাকলে অচেনা ছাত্র সম্পর্কেও বলা যায় — "সম্ভবত ৬৫-এর কাছে; ৫ বা ১০০ প্রায় অসম্ভব।" আকৃতি-থেকে-ভবিষ্যদ্বাণী = <i>বর্ণনা</i> থেকে <i>অনুমানে</i> যাওয়ার সেতু — পুরো প্লেলিস্ট এই সেতুই পার হয়। এজন্যই প্রতিটা ভিডিও একটা distribution এঁকে শুরু।</div>
+</section>
+
+<!-- ============ CHAPTER 7 ============ -->
+<section class="ch" id="c7">
+  <div class="chnum"><span class="n">Chapter 7</span><span class="t">compressing the shape · part 1</span></div>
+  <h2>Center: where is the crowd? <em>কেন্দ্র: ভিড়টা কোথায়?</em></h2>
+
+  <p class="en">A histogram is a full picture, but often you must compress it into ONE number — to report, compare, calculate. First compression: <b>where is the CENTER of the shape?</b> Statistics gives three answers; each is honest in a different situation.</p>
+  <div class="bn">হিস্টোগ্রাম পূর্ণ ছবি — কিন্তু প্রায়ই <b>একটা সংখ্যায়</b> চাপতে হয়। প্রথম সংকোচন: <b>আকৃতির কেন্দ্র কোথায়?</b> তিনটা উত্তর আছে, তিনটাই ভিন্ন পরিস্থিতিতে সৎ।</div>
+
+  <h3>Mean (গড়) — the balance point</h3>
+  <p class="en">Add all, divide by count. Study hours: sum 51 ÷ 20 = <b>2.55 hrs</b>. Physical intuition: cut the histogram from wood — the mean is where it <b>balances on your fingertip</b>, a see-saw pivot. Every value pulls on it, and far values pull HARD (a heavy kid far from the pivot tilts the see-saw strongly). Keep that image.</p>
+  <div class="bn"><b>Mean = ভারসাম্যের বিন্দু।</b> সব যোগ ÷ কতজন = ৫১/২০ = ২.৫৫ ঘণ্টা। হিস্টোগ্রাম কাঠে কেটে আঙুলে দাঁড় করালে যেখানে ব্যালেন্স হয় — সেটাই গড় (ঢেঁকির কেন্দ্র)। প্রতিটা মান টানে, আর <b>দূরের মান জোরে টানে</b> — ছবিটা মনে রেখো, একটু পরেই কাজে লাগবে।</div>
+
+  <h3>Median (মধ্যমা) — the middle person</h3>
+  <p class="en">Sort smallest → largest; the median is the middle person's value — half below, half above. 20 people → average the middle two (#10, #11):</p>
+  <pre class="data">1,1,1,2,2,2,2,2,2,[2  3],3,3,3,3,4,4,5,6   →  median = (2+3)/2 = 2.5</pre>
+  <div class="bn"><b>Median = মাঝখানের মানুষ।</b> ছোট→বড় লাইনে দাঁড় করাও; মাঝের জনের মান (জোড় সংখ্যক হলে মাঝের দুজনের গড়)। অর্ধেক নিচে, অর্ধেক উপরে।</div>
+
+  <h3>Mode (প্রচুরক) — the most common value</h3>
+  <p class="en">The value appearing most often — <b>the tallest histogram bar</b>. "2" appears 8 times → mode = 2. For categorical data the mode is the only possible "center" (most common blood group).</p>
+  <div class="bn"><b>Mode = সবচেয়ে কমন মান</b> = হিস্টোগ্রামের সবচেয়ে লম্বা বার। Categorical ডেটায় mode-ই একমাত্র সম্ভব কেন্দ্র।</div>
+
+  <h3>Why THREE? The village and the millionaire</h3>
+  <p class="en">A village has 10 earners: nine earn ৳20,000/month, one businessman earns ৳20,00,000. Compute:</p>
+  <div class="vs">
+    <div class="chart" style="padding:16px"><b style="color:var(--red)">Mean</b> = (9×20,000 + 20,00,000) ÷ 10 = <b>৳2,18,000</b><br><small style="color:var(--dim)">…a number that describes NOBODY in the village</small></div>
+    <div class="chart" style="padding:16px"><b style="color:var(--green)">Median</b> = middle of the sorted line = <b>৳20,000</b><br><small style="color:var(--dim)">…the truth of the typical villager</small></div>
+  </div>
+  <p class="en">A journalist writes: <i>"the average villager earns over 2 lakh!"</i> — mathematically correct, completely misleading. The millionaire, sitting far out on the see-saw, dragged the balance point to a place where no actual person lives. The median calmly ignored him and told the truth.</p>
+  <div class="key">Symmetric data → mean ≈ median, use either. <b>Skewed data (income, house prices — long tail) → the mean gets dragged toward the tail and lies → trust the MEDIAN.</b> This is why reports say "median household income".<br>🇧🇩 প্রতিসম ডেটায় দুটো একই কথা বলে। <b>বাঁকা ডেটায় mean লেজের দিকে টেনে গিয়ে মিথ্যা বলে — তখন median-কে বিশ্বাস করো।</b></div>
+  <div class="bn">গ্রামে ৯ জনের আয় ২০ হাজার, ১ জনের ২০ লাখ। Mean = ২,১৮,০০০ — গ্রামের <b>কেউই</b> এর ধারেকাছে আয় করে না! কোটিপতি ঢেঁকির দূরে বসে ভারসাম্য-বিন্দু টেনে নিয়ে গেছে এমন জায়গায় যেখানে কোনো বাস্তব মানুষ নেই। Median শান্তভাবে তাকে উপেক্ষা করে সত্যিটা বলেছে: ২০,০০০। সাংবাদিক "গড় আয় ২ লাখ+" লিখলে অংক ঠিক, কিন্তু পুরো বিভ্রান্তিকর — এজন্যই খবরে "median income" বলে।</div>
+</section>
+
+<!-- ============ CHAPTER 8 ============ -->
+<section class="ch" id="c8">
+  <div class="chnum"><span class="n">Chapter 8</span><span class="t">compressing the shape · part 2</span></div>
+  <h2>Spread: how scattered? <em>ছড়ানো: কতটা এলোমেলো?</em></h2>
+
+  <h3>Why center alone is dangerously incomplete</h3>
+  <p class="en">Two classes, both mean = 60:</p>
+  <div class="vs">
+    <div class="chart">
+      <div class="bars nogap" style="height:130px">
+        <div class="bcol"><div class="bar" style="height:30px;width:34px"></div><div class="lbl">58</div></div>
+        <div class="bcol"><div class="bar" style="height:60px;width:34px"></div><div class="lbl">59</div></div>
+        <div class="bcol"><div class="bar" style="height:120px;width:34px"></div><div class="lbl">60</div></div>
+        <div class="bcol"><div class="bar" style="height:60px;width:34px"></div><div class="lbl">61</div></div>
+        <div class="bcol"><div class="bar" style="height:30px;width:34px"></div><div class="lbl">62</div></div>
+      </div>
+      <div class="cap"><b>Class A</b> — mean 60, everyone near 60: consistent</div>
+    </div>
+    <div class="chart">
+      <div class="bars nogap" style="height:130px">
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">20</div></div>
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">35</div></div>
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">50</div></div>
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">60</div></div>
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">70</div></div>
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">85</div></div>
+        <div class="bcol"><div class="bar" style="height:35px;width:26px"></div><div class="lbl">100</div></div>
+      </div>
+      <div class="cap"><b>Class B</b> — mean 60, marks everywhere: chaos</div>
+    </div>
+  </div>
+  <p class="en">Same center — utterly different realities. Class B mixes brilliant and failing students; its teacher's job is far harder. Report only "mean = 60" and you hide the whole story. <b>A center without a spread is half a description.</b></p>
+  <div class="bn">দুই ক্লাসেরই গড় ৬০ — কিন্তু A-তে সবাই ৫৮–৬২ (ধারাবাহিক), B-তে ২০ থেকে ১০০ (একই ছাদে তুখোড় আর ফেল)। শুধু "গড় ৬০" বললে পুরো গল্প চাপা পড়ে। <b>ছড়ানো ছাড়া কেন্দ্র = অর্ধেক বর্ণনা।</b></div>
+
+  <h3>Building the spread measure by hand</h3>
+  <p class="en">We want one number answering: <b>"how far do values typically sit from the mean?"</b> Dataset: <code>2, 4, 4, 4, 5, 5, 7, 9</code>, mean = 5.</p>
+  <table>
+    <tr><th>Attempt</th><th>What we do</th><th>Result</th></tr>
+    <tr><td><b>1.</b> Average the deviations (value − mean)</td><td>−3, −1, −1, −1, 0, 0, +2, +4 → average</td><td><b style="color:var(--red)">0 — always!</b> The mean is the balance point: negative pulls exactly cancel positive pulls. Self-destructs.</td></tr>
+    <tr><td><b>2.</b> SQUARE deviations first (kills minus signs), then average</td><td>9, 1, 1, 1, 0, 0, 4, 16 → sum 32 ÷ 8</td><td><b>4</b> = the <b>VARIANCE</b> (ভেদাঙ্ক) — works, but its unit is "marks²", which nobody can picture</td></tr>
+    <tr><td><b>3.</b> Un-square at the end: take √</td><td>√4</td><td><b style="color:var(--green)">2</b> = the <b>STANDARD DEVIATION (SD)</b> — back in plain units. "Values typically sit ~2 from the mean."</td></tr>
+  </table>
+  <pre class="data">the pipeline:  deviations → square → average → square-root
+                            (variance = 4)     (SD = 2)</pre>
+  <div class="bn">চাওয়া: "মানগুলো গড় থেকে সাধারণত কত দূরে?" <b>চেষ্টা ১</b> — দূরত্বের গড়: যোগফল <b>সবসময় শূন্য</b> (গড় ভারসাম্য-বিন্দু বলে ঋণাত্মক-ধনাত্মক টান কাটাকাটি) — ব্যর্থ। <b>চেষ্টা ২</b> — আগে বর্গ (মাইনাস মরে): গড় = ৪ = <b>variance</b>, কিন্তু একক "মার্কস²" — কল্পনা করা যায় না। <b>চেষ্টা ৩</b> — শেষে বর্গমূল: √৪ = ২ = <b>SD</b> — একক স্বাভাবিক। পড়ো: "মানগুলো গড় থেকে সাধারণত ২ দূরে।"</div>
+
+  <h3>How to FEEL standard deviation</h3>
+  <table>
+    <tr><th>SD</th><th>Histogram looks</th><th>Meaning</th></tr>
+    <tr><td><b>Small</b> ছোট</td><td>narrow &amp; tall সরু-লম্বা</td><td>everyone similar — consistent, predictable (Class A: SD ≈ 1.4)</td></tr>
+    <tr><td><b>Large</b> বড়</td><td>wide &amp; flat চওড়া-চ্যাপ্টা</td><td>values everywhere — scattered, unpredictable (Class B: SD ≈ 26)</td></tr>
+    <tr><td><b>Zero</b> শূন্য</td><td>a single spike</td><td>literally everyone identical</td></tr>
+  </table>
+  <p class="en">"Class A: mean 60, SD 1.4" vs "Class B: mean 60, SD 26" — now the <b>two-number summary (center + spread)</b> tells the story the mean alone hid. From today, when you see a mean reported without an SD, let a small alarm ring. <i>(Tiny flag for later: video #62 explains why samples divide by n−1 instead of n — a detail whose day will come; the concept matters now.)</i></p>
+  <div class="bn">আজ থেকে SD ছাড়া শুধু গড় দেখলেই মাথায় ছোট্ট অ্যালার্ম বাজবে। কেন্দ্র + ছড়ানো — এই দুই সংখ্যাই পুরো গল্প বলে। (ছোট পতাকা: sample-এ n−১ দিয়ে ভাগ কেন — #62 ভিডিওর গল্প, পরে আসবে।)</div>
+</section>
+
+<!-- ============ CHAPTER 9 ============ -->
+<section class="ch" id="c9">
+  <div class="chnum"><span class="n">Chapter 9</span><span class="t">two variables together</span></div>
+  <h2>Scatter plots &amp; relationships <em>স্ক্যাটার প্লট ও সম্পর্ক</em></h2>
+
+  <p class="en">Every chart so far looked at ONE variable. But research questions usually concern <b>relationships between TWO</b>: does more study bring higher marks? does Facebook time hurt CGPA? (Notice — your CESHK research questions have exactly this two-variable shape.)</p>
+  <div class="bn">গবেষণার প্রশ্ন সাধারণত <b>দুই ভেরিয়েবলের সম্পর্ক</b>: বেশি পড়লে কি মার্কস বাড়ে? ফেসবুকে বেশি সময় দিলে কি CGPA কমে? — খেয়াল করো, তোমার CESHK প্রশ্নগুলোরও ঠিক এই চেহারা।</div>
+
+  <h3>One dot = one person, placed by TWO measurements</h3>
+  <p class="en">10 students, each recorded as (study hours, marks): slide right by hours, up by marks:</p>
+  <div class="chart">
+    <div class="scatter">
+      <span class="axy">marks ↑</span><span class="axx">study hours →</span>
+      <div class="dot" style="left:18%;bottom:12%"></div>
+      <div class="dot" style="left:27%;bottom:25%"></div>
+      <div class="dot" style="left:36%;bottom:33%"></div>
+      <div class="dot" style="left:36%;bottom:43%"></div>
+      <div class="dot" style="left:45%;bottom:42%"></div>
+      <div class="dot" style="left:55%;bottom:50%"></div>
+      <div class="dot" style="left:55%;bottom:55%"></div>
+      <div class="dot" style="left:64%;bottom:62%"></div>
+      <div class="dot" style="left:73%;bottom:67%"></div>
+      <div class="dot" style="left:91%;bottom:88%"></div>
+    </div>
+    <div class="cap">The CLOUD drifts upward to the right: more study ↔ higher marks</div>
+  </div>
+  <p class="en">Read the <b>cloud</b>, not individual dots. This cloud rises to the right — the variables move together. Later (video #19) this gets the formal name <b>correlation</b>, but your eyes just saw the idea.</p>
+  <table>
+    <tr><th>Cloud pattern</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>rises to the right ↗</td><td>positive relationship</td><td>study ↑ marks ↑</td></tr>
+    <tr><td>falls to the right ↘</td><td>negative relationship</td><td>Facebook hrs ↑ CGPA ↓</td></tr>
+    <tr><td>shapeless round scatter ○</td><td>no relationship</td><td>shoe size vs CGPA</td></tr>
+  </table>
+  <div class="bn"><b>এক ডট = এক মানুষ</b>, দুই মাপে বসানো (ঘণ্টা অনুযায়ী ডানে, মার্কস অনুযায়ী উপরে)। আলাদা ডট না — <b>মেঘটা</b> পড়ো: ডানে উঠছে = ধনাত্মক সম্পর্ক; ডানে নামছে = ঋণাত্মক; গোল এলোমেলো = সম্পর্ক নেই। আনুষ্ঠানিক নাম <b>correlation</b> — #19 ভিডিওতে আসবে, কিন্তু আইডিয়াটা চোখ এইমাত্র দেখে ফেলল।</div>
+
+  <div class="warn"><b>The warning that saves careers: correlation ≠ causation.</b> A scatter shows two things <i>move together</i> — it does NOT prove one <i>causes</i> the other. Famous example: ice-cream sales and drowning deaths rise and fall together. Does ice cream cause drowning? No — a hidden third variable (<b>summer</b>) pushes both up. Engrave the slogan: <b>"moves together" is evidence, not proof.</b><br>🇧🇩 <b>সম্পর্ক ≠ কারণ।</b> আইসক্রিম বিক্রি আর পানিতে ডোবা একসাথে ওঠে-নামে — কারণ লুকানো তৃতীয় ভেরিয়েবল: <b>গ্রীষ্মকাল</b>। খোদাই করে নাও: <b>"একসাথে চলে" হলো আলামত, প্রমাণ না।</b></div>
+
+  <h3>Line charts, in one paragraph</h3>
+  <p class="en">A line chart is a scatter's special case where X = <b>time</b>, dots joined to show the <b>trend</b> (Dhaka temperature across months, BD internet users across years). Rule of thumb: X-axis is time → line chart; both axes are measurements → scatter.</p>
+  <div class="bn">লাইন চার্ট = স্ক্যাটারের বিশেষ রূপ যেখানে X-axis <b>সময়</b>, ডট রেখায় জোড়া → <b>প্রবণতা</b>। নিয়ম: X সময় হলে লাইন; দুই axis-ই মাপ হলে স্ক্যাটার।</div>
+</section>
+
+<!-- ============ CHAPTER 10 ============ -->
+<section class="ch" id="c10">
+  <div class="chnum"><span class="n">Chapter 10</span><span class="t">five numbers in one box</span></div>
+  <h2>The boxplot <em>বক্সপ্লট: এক বাক্সে পাঁচ সংখ্যা</em></h2>
+
+  <p class="en">A histogram shows the full shape but eats space — comparing 5 groups needs 5 histograms. The <b>boxplot</b> compresses a histogram into five numbers drawn as one compact box, so many groups fit side by side. The five numbers, from the sorted marks data: <b>Min</b>, <b>Q1</b> (first quartile — ¼ of students below), <b>Median</b>, <b>Q3</b> (third quartile — ¾ below), <b>Max</b>.</p>
+  <div class="chart">
+    <div class="boxplot">
+      <div class="track"></div>
+      <div class="hline" style="left:12%;width:29.5%"></div>
+      <div class="hline" style="left:55.4%;width:24%"></div>
+      <div class="whisk" style="left:12%"></div>
+      <div class="whisk" style="left:79%"></div>
+      <div class="box" style="left:41.5%;width:13.9%"></div>
+      <div class="med" style="left:50%"></div>
+      <div class="out" style="left:93.8%"></div>
+      <div class="tick" style="left:12%">min 38</div>
+      <div class="tick" style="left:41.5%">Q1 57</div>
+      <div class="tick" style="left:50%">med 62.5</div>
+      <div class="tick" style="left:57%">Q3 66</div>
+      <div class="tick" style="left:79%">71</div>
+      <div class="tick" style="left:93.8%">outlier 91</div>
+    </div>
+    <div class="cap">The box = the middle 50% of students (the "typical crowd"); amber line = median; dots beyond whiskers = outliers</div>
+  </div>
+  <p class="en">Reading it: the <b>box</b> holds the middle 50% (Q1→Q3); the line inside is the median; <b>whiskers</b> stretch toward the ends; a long whisker on one side = a long tail = skewed data; separate points beyond the whiskers are <b>outliers</b> — unusual individuals, like our 91-scorer. Don't master it today — you know its skeleton; video #33 ("Boxplots are Awesome") completes it easily, because a boxplot is just <b>a squashed summary of a histogram</b>.</p>
+  <div class="bn">পাঁচ সংখ্যা: <b>Min</b> · <b>Q1 (প্রথম চতুর্থক</b> — সিকিভাগ এর নিচে) · <b>Median</b> · <b>Q3 (তৃতীয় চতুর্থক</b> — তিন-চতুর্থাংশ এর নিচে) · <b>Max</b>। মাঝের <b>বাক্স</b> = মাঝামাঝি ৫০% ছাত্র ("সাধারণ ভিড়"), ভেতরের দাগ = median, দুই পাশে <b>গোঁফ (whisker)</b> — এক পাশ লম্বা মানে সেদিকে লেজ = বাঁকা ডেটা, গোঁফের বাইরের বিন্দু = <b>outlier (চরম মান)</b> — যেমন ৯১-পাওয়া তারকা। আজই মাস্টার হতে হবে না — কঙ্কাল জানা থাকলে #33 ভিডিওতে সহজে সম্পূর্ণ হবে, কারণ <b>বক্সপ্লট = হিস্টোগ্রামের চাপা-দেওয়া সারাংশ</b>।</div>
+</section>
+
+<!-- ============ CHAPTER 11 ============ -->
+<section class="ch" id="c11">
+  <div class="chnum"><span class="n">Chapter 11</span><span class="t">the honest jump</span></div>
+  <h2>Population vs sample <em>জনসমষ্টি বনাম নমুনা</em></h2>
+
+  <h3>The problem statistics was born to solve</h3>
+  <p class="en">Real question: <i>"how many hours do Bangladeshi university students study?"</i> — ALL of them, ~4 million. Ask all 4 million? Impossible — no time, no money, and answers go stale before you finish. This is not a corner case; it's EVERY researcher's normal situation: <b>the group you care about is almost always too big to measure fully.</b></p>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Here</th></tr>
+    <tr><td><b>Population</b> জনসমষ্টি</td><td>everyone your question is about</td><td>all ~4 million students</td></tr>
+    <tr><td><b>Sample</b> নমুনা</td><td>the small group you actually measure</td><td>your 20 canteen students</td></tr>
+  </table>
+  <div class="bn">আসল প্রশ্নটা প্রায় সবসময় <b>সবাইকে</b> নিয়ে (~৪০ লাখ ছাত্র), অথচ সবাইকে মাপা অসম্ভব। এটা বিরল ঘটনা না — <b>প্রতিটা গবেষকের স্বাভাবিক অবস্থা</b>। তাই দুই নাম: <b>Population (জনসমষ্টি)</b> = প্রশ্ন যাদের নিয়ে; <b>Sample (নমুনা)</b> = যাদের সত্যি মাপলে।</div>
+
+  <h3>The soup-tasting insight · স্যুপ-চাখার অন্তর্দৃষ্টি</h3>
+  <p class="en">How can 20 tell you about 4 million? The way a cook judges a whole pot of soup from <b>one spoonful</b> — without drinking the pot. The trick: the cook <b>stirs the pot first</b>. After stirring, the spoonful resembles the pot. "Stirring" in research = <b>random sampling</b>: everyone had an equal chance of being picked. Ask ONLY canteen friends (unstirred pot!) and your spoonful comes from one corner — maybe canteen-goers differ from library-dwellers, and your sample quietly misrepresents the population. That silent mismatch is <b>bias</b> — the most dangerous disease of research, because a biased sample looks perfectly healthy on the surface.</p>
+  <div class="bn">২০ জন কীভাবে ৪০ লাখের কথা বলে? যেভাবে রাঁধুনি <b>এক চামচে</b> গোটা হাঁড়ির স্বাদ বিচার করেন — চাখার আগে <b>হাঁড়ি নেড়ে নেন</b> বলে। গবেষণায় "নাড়া" = <b>random sampling (দৈব নমুনায়ন)</b> — সবার বাছাই হওয়ার সুযোগ সমান। শুধু ক্যান্টিনের বন্ধুদের জিজ্ঞেস করা মানে না-নাড়া হাঁড়ির এক কোণা থেকে চামচ — নমুনা নীরবে ভুল প্রতিনিধিত্ব করে। এই নীরব গরমিলের নাম <b>bias (পক্ষপাত)</b> — গবেষণার সবচেয়ে বিপজ্জনক রোগ, কারণ বাইরে থেকে একে একদম সুস্থ দেখায়।</div>
+
+  <h3>Vocabulary that unlocks half of StatQuest's sentences</h3>
+  <p class="en">Numbers computed from the <b>population</b> (true values, usually unknowable) = <b>parameters</b>. Numbers from your <b>sample</b> = <b>statistics / estimates</b> — your best guess at the parameters. Video #6 is literally titled "Population and Estimated Parameters" — now that title reads as a plain sentence.</p>
+  <p class="en">Final connection: your sample mean (2.55) will never EXACTLY equal the population's true mean — another random 20 gives 2.4, another 2.7… <b>How far can a sample's answer wander from the truth? How big a sample do I need?</b> Those two questions ARE inferential statistics — standard error (#28–29), confidence intervals (#35), hypothesis tests (#9–17). The entire second half of the playlist is careful answers to them. You now know where you're going.</p>
+  <div class="bn">জনসমষ্টির আসল সংখ্যা = <b>parameter</b> (সাধারণত জানা অসম্ভব); নমুনার সংখ্যা = <b>statistic/estimate</b> — সেরা অনুমান। আর শেষ সংযোগ: নমুনার গড় কখনোই আসল গড়ের হুবহু সমান হবে না — অন্য ২০ জনে আসত ২.৪, আরেকবার ২.৭… <b>উত্তরটা সত্য থেকে কতদূর ভটকাতে পারে? কত বড় নমুনা লাগবে?</b> — এই দুই প্রশ্নই inferential statistics: standard error, confidence interval, hypothesis test। প্লেলিস্টের দ্বিতীয় অর্ধেক এদেরই সাবধানী উত্তর। এখন তুমি জানো কোথায় যাচ্ছ।</div>
+</section>
+
+<!-- ============ CHAPTER 12 ============ -->
+<section class="ch" id="c12">
+  <div class="chnum"><span class="n">Chapter 12</span><span class="t">everything, one story</span></div>
+  <h2>The full journey on one page <em>এক পাতায় পুরো যাত্রা</em></h2>
+  <p class="en">Replay everything as ONE story — your canteen survey, end to end. Every StatQuest video slots somewhere on this map; when one confuses you, come back and ask: <i>"which step is this video about?"</i> The fog usually lifts immediately.</p>
+
+  <div class="journey">
+    <div class="jstep"><div class="rail"><div class="icon">❓</div><div class="line"></div></div><div class="body"><b>QUESTION</b> — "Do students really study &lt; 1 hr/day?"<br><small>every analysis starts with a question · সব শুরু একটা প্রশ্নে</small></div></div>
+    <div class="jstep"><div class="rail"><div class="icon">📋</div><div class="line"></div></div><div class="body"><b>COLLECT</b> — ask 20 students → data (Ch 1) · random-ish → sample represents population (Ch 11)<br><small>ডেটা সংগ্রহ — নমুনা যেন জনসমষ্টির প্রতিনিধি হয়</small></div></div>
+    <div class="jstep"><div class="rail"><div class="icon">🏷️</div><div class="line"></div></div><div class="body"><b>CLASSIFY</b> — "study hours" = numerical, continuous → decides the chart (Ch 2)<br><small>ভেরিয়েবলের জাত চেনা — চার্ট ঠিক করে দেয়</small></div></div>
+    <div class="jstep"><div class="rail"><div class="icon">📊</div><div class="line"></div></div><div class="body"><b>PLOT</b> — histogram → shape: peak at 2, right tail ≈ slightly skewed distribution (Ch 3, 5, 6)<br><small>আগে ছবি — হিস্টোগ্রাম → আকৃতি/distribution</small></div></div>
+    <div class="jstep"><div class="rail"><div class="icon">🔢</div><div class="line"></div></div><div class="body"><b>SUMMARIZE</b> — center: mean 2.55, median 2.5 (agree ✓) · spread: SD ≈ 1.3 (Ch 7, 8)<br><small>দুই-সংখ্যার সারাংশ: কেন্দ্র + ছড়ানো</small></div></div>
+    <div class="jstep"><div class="rail"><div class="icon">🔗</div><div class="line"></div></div><div class="body"><b>RELATE</b> (optional) — scatter: study vs marks rises right — correlation, NOT yet causation! (Ch 9)<br><small>সম্পর্ক দেখা — কিন্তু সম্পর্ক ≠ কারণ</small></div></div>
+    <div class="jstep"><div class="rail"><div class="icon">🚀</div></div><div class="body"><b>INFER</b> — "typical student ~2.5 hrs; claim looks false — how confident can we be?" → p-values, CIs, tests → <b>Modules 02–08</b><br><small>সাবধানী লাফ — বাকি পুরো StatQuest এটাই</small></div></div>
+  </div>
+  <div class="bn">পুরো ব্যাপারটা <b>একটা গল্প</b>: প্রশ্ন → সংগ্রহ (নমুনা) → জাত চেনা → <b>আগে ছবি</b> (হিস্টোগ্রাম → আকৃতি) → সারাংশ (কেন্দ্র + ছড়ানো) → সম্পর্ক (স্ক্যাটার) → সাবধানী লাফ (অনুমান)। কোনো ভিডিও গুলিয়ে গেলে এখানে ফিরে জিজ্ঞেস করো: <i>"এটা যাত্রার কোন ধাপ?"</i> — কুয়াশা সাথে সাথেই কাটে।</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="ch" id="quiz">
+  <div class="chnum"><span class="n">✅ Final</span><span class="t">self-check · আত্ম-পরীক্ষা</span></div>
+  <h2>10 questions — on paper, no scrolling up <em>৮+ সঠিক = Module 01-এর জন্য প্রস্তুত</em></h2>
+  <ol class="quiz">
+    <li>Blood groups of 50 donors: which chart, and why not a histogram?</li>
+    <li>Your own words, one sentence each (EN or BN): what is a <b>bin</b>? what is a <b>frequency</b>?</li>
+    <li>Why do histogram bars touch while bar-chart bars have gaps? (The real reason, not "that's the rule.")</li>
+    <li>Complete: "A distribution is ____." (one sentence, your own words)</li>
+    <li>Dhaka house prices have a long right tail. Which is bigger — mean or median? Which should a news report use for the "typical" price?</li>
+    <li>Data: <code>3, 5, 5, 7, 10</code> — compute mean and median by hand.</li>
+    <li>Two medicines both average 7 days to cure. X: SD = 0.5; Y: SD = 4. As a patient, which do you prefer and why?</li>
+    <li>Scatter of (Facebook hours, CGPA) for 100 students falls to the right. Someone concludes "Facebook destroys CGPA." Give two reasons to be careful.</li>
+    <li>You survey 200 Dhaka University students about national youth unemployment worry. Sample? Population? One source of bias?</li>
+    <li>A histogram of "minutes to solve a puzzle" shows two separate peaks. Your first suspicion?</li>
+  </ol>
+  <details><summary>Answers · উত্তর</summary>
+    <ol class="quiz">
+      <li>Bar chart — blood group is categorical; histograms need a continuous number line to chop into bins.</li>
+      <li>Bin = one interval the number line is chopped into (খোপ)। Frequency = how many observations landed in it (কতজন পড়ল)।</li>
+      <li>Histogram's X-axis is one continuous line — bins share edges → bars touch. Bar chart's X-axis holds separate labels with nothing between → gaps show the separation.</li>
+      <li>…the shape the data makes — where values are common and where they are rare.</li>
+      <li>Mean &gt; median (tail drags the mean). Report the <b>median</b>.</li>
+      <li>Mean = 30/5 = 6 · Median = 5.</li>
+      <li>X — same average, far more consistent (small spread = predictable recovery); Y might cure in 3 days or 11.</li>
+      <li>(a) correlation ≠ causation — a third variable (motivation, workload) may drive both; (b) possible sample bias; "moves together" is evidence, not proof.</li>
+      <li>Sample = the 200 DU students; population = Bangladeshi youth/students in general; bias = one elite campus in one city is not a stirred spoonful of the whole country.</li>
+      <li>Bimodal → two different groups mixed (e.g., people who'd seen the puzzle before vs first-timers).</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ NEXT ============ -->
+<section class="ch" id="next" style="border-color:var(--amber)">
+  <div class="chnum"><span class="n">🎯 Next</span><span class="t">এরপর কী</span></div>
+  <h2>You now own the concept floor <em>এখন মেঝেটা তোমার</em></h2>
+  <p class="en">data → variable types → charts as questions → histogram → <b>distribution = shape</b> → center &amp; spread → sample vs population. This is exactly the floor StatQuest stands on.</p>
+  <div class="key"><b>Next step (one only):</b> open <code>01 - Distributions &amp; Describing Data.md</code>, read the entry for video #1, then watch the Histograms video at <b>0.75× speed with subtitles ON</b>. Josh will be <i>confirming</i> things you already understand — not introducing alien ideas.<br>🇧🇩 <b>পরের ধাপ একটাই:</b> Module 01 খোলো, ভিডিও #1-এর অংশ পড়ো, তারপর Histograms ভিডিওটা 0.75× স্পিডে সাবটাইটেল-অন করে দেখো — Josh তখন তোমার <b>জানা জিনিস নিশ্চিত করবে</b>। 🚀</div>
+</section>
+
+</div>
+
+<footer>Module 00b · Statistics Concepts from Zero · Stage 1 — StatQuest (Statistics Fundamentals) · EN + বাংলা</footer>
+
+<script>
+  const pbar = document.getElementById('pbar'), topBtn = document.getElementById('top');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    pbar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    topBtn.style.display = h.scrollTop > 600 ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>

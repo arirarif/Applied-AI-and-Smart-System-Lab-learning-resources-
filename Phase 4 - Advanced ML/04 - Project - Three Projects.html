@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 — Project: Student Performance · Credit Card Fraud · Phishing Classifier</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:880px;padding:34px 20px 70px;
+    background-color:#0a1210;
+    background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);
+    background-repeat:no-repeat;background-attachment:fixed;
+    color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+  h1{font-size:1.65rem;line-height:1.35;margin:0 0 8px}
+  .chip{display:inline-block;background:#b388ff;color:#08110d;font-size:.72rem;font-weight:700;
+    letter-spacing:.6px;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+  .crumb{color:#8fb4a6;font-size:.9rem;margin:0 0 18px}
+  a{color:#b388ff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .muted{color:#8fb4a6}
+  .bn{color:#7ee787}
+  section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;
+    border-left:5px solid #b388ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+  section.card.gold{border-left-color:#ffd166}
+  h2{margin:0 0 10px;font-size:1.18rem;color:#b388ff}
+  section.card.gold h2{color:#ffd166}
+  blockquote{margin:12px 0;padding:10px 14px;background:#0c1a15;border-left:3px solid #7ee787;
+    border-radius:0 8px 8px 0;color:#7ee787}
+  blockquote code{color:#eafbf3}
+  code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;border-radius:6px;padding:2px 6px;font-size:.92em}
+  pre{background:#0c1a15;border:1px solid #1e3a30;border-radius:6px;padding:12px;overflow-x:auto;line-height:1.55}
+  pre code{background:none;padding:0}
+  .donewhen{border-left:3px solid #ffd166;background:rgba(255,209,102,.06);padding:10px 14px;
+    border-radius:0 8px 8px 0;margin:14px 0}
+  ul.checks{list-style:none;padding-left:4px;margin:10px 0}
+  ul.checks li{margin:7px 0}
+  ul.checks li::before{content:"☐  ";color:#b388ff;font-weight:700}
+  ul,ol{padding-left:24px}
+  li{margin:6px 0}
+  hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+  strong{color:#ffffff}
+  footer{margin-top:36px;text-align:center;color:#8fb4a6;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>04 — Project: Student Performance · Credit Card Fraud · Phishing Classifier <span class="chip">🏗️ PROJECT</span></h1>
+  <nav class="crumb"><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></nav>
+  <p>Three separate projects, each pairing a different algorithm from Lessons 1-3 with a dataset suited to it.</p>
+  <p class="bn">🇧🇩 <strong>এক কথায়:</strong> তিনটা আলাদা প্রজেক্ট — প্রতিটায় Lesson ১-৩-এর ভিন্ন অ্যালগরিদম, ভিন্ন ডেটাসেটের সাথে।</p>
+</header>
+
+<hr>
+
+<section class="card">
+  <h2>Project 1 — Student Performance Indicator 👀</h2>
+  <p><strong>Why this one matters more than the others:</strong> education data is YOUR research niche (CESHK: AI-driven adaptive learning; general interest in educational outcomes). This isn't just practice — it's directly adjacent to your actual field.</p>
+  <ul>
+    <li><strong>Dataset:</strong> search Kaggle for "Student Performance" (several exist — pick one with enough features: study time, parental education, attendance, prior grades, etc.)</li>
+    <li><strong>Approach:</strong> start with Decision Tree/Random Forest (Lesson 1) to predict a performance category (pass/fail, or grade band) — trees are a natural fit here since you can INSPECT which features mattered most (<code>model.feature_importances_</code>), which is exactly the kind of insight a research discussion section wants</li>
+    <li><strong>Stretch:</strong> compare against SVM (Lesson 2) — does a non-linear kernel improve results, or is the relationship simple enough that a tree/linear model already captures it?</li>
+  </ul>
+  <p class="donewhen">✅ <strong>Done-when:</strong> a working classifier, a feature-importance chart, and one paragraph connecting what the model found to your CESHK context (do the "important" features match what UTAUT/education literature would predict? Interesting either way — confirmation or a genuine surprise worth noting).</p>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> এই প্রজেক্টটা সবচেয়ে গুরুত্বপূর্ণ, কারণ education data-ই তোমার রিসার্চের জগৎ। Kaggle থেকে student performance ডেটাসেট নামাও, random forest দিয়ে pass/fail predict করো, তারপর <code>feature_importances_</code> দেখে বের করো কোন জিনিসগুলো (পড়ার সময়? উপস্থিতি? আগের রেজাল্ট?) সবচেয়ে বেশি প্রভাব ফেলে। ভাবো — SSC রেজাল্ট আগে থেকে আন্দাজ করার মতো ব্যাপার, কিন্তু এবার মডেল দিয়ে, আর মডেল নিজেই বলে দেবে কোন কারণটা আসল।</blockquote>
+</section>
+
+<section class="card">
+  <h2>Project 2 — Credit Card Fraud Detection</h2>
+  <ul>
+    <li><strong>Dataset:</strong> Kaggle's "Credit Card Fraud Detection" (the classic anonymized transaction dataset)</li>
+    <li><strong>Key challenge — class imbalance:</strong> fraud is RARE (often &lt;1% of transactions). Accuracy alone is meaningless here (predicting "not fraud" every time gives ~99% accuracy while catching zero fraud) — this is the precision/recall lesson from Phase 3, Lesson 4, now with real stakes.</li>
+    <li><strong>Approach:</strong> Random Forest or SVM (Lessons 1-2) as the classifier; <strong>stretch goal</strong> — try DBSCAN (Lesson 3) to see if fraudulent transactions show up naturally as "noise" points density-based clustering flags.</li>
+  </ul>
+  <p class="donewhen">✅ <strong>Done-when:</strong> a classifier trained, evaluated with precision/recall (NOT just accuracy), and a one-sentence explanation of why accuracy alone would be misleading on this dataset.</p>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> এখানে বড় শিক্ষাটা হলো class imbalance — ১০,০০০ লেনদেনের মধ্যে হয়তো ৫০টা fraud। মডেল চোখ বন্ধ করে সবসময় "fraud না" বললেও ৯৯% accuracy পেয়ে যাবে, অথচ একটা চোরও ধরবে না! তাই accuracy নয়, precision আর recall দিয়ে মাপবে — আসল fraud-গুলোর কতগুলো ধরতে পারলে, আর যাদের fraud বললে তারা সত্যিই fraud কি না। Stretch হিসেবে DBSCAN চালিয়ে দেখো fraud-গুলো নিজে থেকেই "noise" হয়ে ধরা পড়ে কি না।</blockquote>
+</section>
+
+<section class="card">
+  <h2>Project 3 — Phishing Classifier</h2>
+  <ul>
+    <li><strong>Dataset:</strong> search Kaggle for "Phishing Website" or "Phishing URL" datasets (several available, typically with URL-structure features: length, use of "@", HTTPS presence, etc.)</li>
+    <li><strong>Approach:</strong> this is a good candidate for comparing ALL THREE algorithm families side by side — Decision Tree/Random Forest, SVM, and (if you engineer 2 strong features) even a quick K-Means visualization to see if phishing/legitimate sites naturally separate in feature space</li>
+    <li><strong>Stretch:</strong> identify which 2-3 URL features are most predictive (feature importance again) — a nice concrete, explainable security insight</li>
+  </ul>
+  <p class="donewhen">✅ <strong>Done-when:</strong> at least one trained classifier with evaluation metrics, and a short note on which features seemed most predictive of phishing.</p>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> Phishing মানে নকল ওয়েবসাইট বানিয়ে মানুষের password বা টাকা হাতিয়ে নেওয়া — মোবাইল ব্যাংকিং-এর নামে আসা ভুয়া SMS-এর লিংকের মতো। ডেটাসেটে URL-এর গঠন দেখে (লিংকটা অস্বাভাবিক লম্বা কি না, "@" আছে কি না, HTTPS আছে কি না) আসল-নকল চেনা শেখাবে। তিনটা algorithm পাশাপাশি চালিয়ে দেখো কোনটা ভালো করে — এই তুলনাটাই প্রজেক্টের আসল মজা, আর শেষে বলতে পারবে কোন ২-৩টা feature দেখে নকল সাইট সবচেয়ে সহজে চেনা যায়।</blockquote>
+</section>
+
+<hr>
+
+<section class="card gold">
+  <h2>📌 All three, done-when checklist</h2>
+  <ul class="checks">
+    <li>Student Performance: classifier + feature importances + CESHK-context paragraph</li>
+    <li>Credit Card Fraud: classifier evaluated with precision/recall, imbalance explained</li>
+    <li>Phishing Classifier: classifier + most-predictive features noted</li>
+    <li>All three on GitHub, <strong>each with its own README</strong> (dataset source, approach, key result, one honest limitation)</li>
+  </ul>
+  <p class="bn">🇧🇩 <strong>সহজে:</strong> তিনটা প্রজেক্টই GitHub-এ, প্রতিটার নিজস্ব README থাকবে — ডেটাসেট, পদ্ধতি, ফলাফল, আর একটা সৎ সীমাবদ্ধতা (limitation) লেখা থাকবে।</p>
+</section>
+
+<footer>
+  <a href="index.html">← Back to Phase Hub</a>
+</footer>
+
+</body>
+</html>

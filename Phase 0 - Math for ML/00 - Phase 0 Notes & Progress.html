@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Phase 0 — Math for ML · Notes &amp; Progress</title>
+<style>
+:root{--accent:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#0a1210;background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);background-repeat:no-repeat;color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7;padding:28px 18px 70px}
+main{max-width:900px;margin:0 auto}
+.crumb{font-size:.92em;color:#8fb4a6;margin-bottom:18px}
+.crumb a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+h1{font-size:1.65em;line-height:1.35;margin:.2em 0 .35em}
+.chip{display:inline-block;background:var(--accent);color:#0a1210;font-size:.5em;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+.meta{color:#8fb4a6;margin:4px 0}
+section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;margin:14px 0}
+h2{margin:.1em 0 .5em;font-size:1.28em;line-height:1.4}
+.sub{color:#8fb4a6;font-style:italic;margin:.2em 0 .6em}
+.bn,.bn *{color:#7ee787}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid #7ee787;background:rgba(126,231,135,.06);border-radius:8px}
+blockquote p{margin:0}
+a.ext{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;padding:2px 7px;border-radius:6px;font-size:.92em;border:1px solid #1e3a30}
+ul{padding-left:1.5em;margin:.5em 0}
+li{margin:4px 0}
+ul.checklist{list-style:none;padding-left:.4em}
+hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid #1e3a30;color:#8fb4a6;font-size:.92em}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb"><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></nav>
+
+<h1>🎁 Phase 0 — Math for ML<span class="chip">PHASE 0 NOTES</span></h1>
+<p class="meta"><strong>Parallel drip · never blocks</strong> · 1-2 hrs/week alongside everything else · linear algebra → calculus → gradient descent → probability</p>
+
+<p class="bn">🇧🇩 <strong>এক কথায়:</strong> এই ফেজ কখনো অন্য কিছু আটকায় না — সপ্তাহে ১-২ ঘণ্টা পাশাপাশি চলবে। গণিত ভীতিকর কিছু না, শুধু ML-এর পেছনের হিসাব।</p>
+
+<p>This folder holds the full written lessons (not just links) for the four math building blocks every ML/DL model rests on. Each lesson is self-contained with worked examples — read them here, don't wait to "finish math first" (that's the classic quitting point).</p>
+
+<hr>
+
+<section class="card">
+<h2>📖 The lessons — read in order</h2>
+<ul>
+<li><code>01 - Lesson - Linear Algebra.md</code> (+ matching <code>.html</code> slide deck) — scalars, vectors, linear equations, matrices, matrix multiplication</li>
+<li><code>02 - Lesson - Calculus and Derivatives.md</code> (+ <code>.html</code>) — what a derivative means, derivatives of linear/complex functions, the chain rule</li>
+<li><code>03 - Lesson - Gradient Descent.md</code> (+ <code>.html</code>) — the "ball rolling downhill" algorithm, worked step by step over multiple iterations</li>
+<li><code>04 - Lesson - Probability and Statistics.md</code> (+ <code>.html</code>) — probability fundamentals, random variables, discrete/continuous distributions, the normal distribution</li>
+</ul>
+<p>External resource links (videos etc.) are still pinned in <code>../01 - Self-Study Roadmap (free resources).md</code> Phase 0 — this folder is the actual teaching content to read alongside those.</p>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই চারটা lesson ক্রমানুসারে পড়ো — আগেরটা পরেরটার ভিত্তি। ধরো বাড়ি বানাচ্ছ: Linear Algebra হলো ইট, Calculus হলো মশলা, Gradient Descent হলো রাজমিস্ত্রির কাজ, আর Probability হলো ইঞ্জিনিয়ারের হিসাব — কোনোটা বাদ দিলে বাড়ি দাঁড়াবে না। প্রতিটা .md ফাইলের সাথে একটা .html slide deck আছে, দুটোতেই পুরো বাংলা ব্যাখ্যা পাবে।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>✅ Topics checklist</h2>
+<ul class="checklist">
+<li>☐ Linear algebra: scalars/vectors, linear equations, matrix multiplication, done-when check</li>
+<li>☐ Calculus: derivatives of basic + complex functions, chain rule, done-when check</li>
+<li>☐ Gradient descent: worked multi-step example, done-when check</li>
+<li>☐ Probability: random variables, distributions, normal distribution, done-when check</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই checklist-টা তোমার প্রগ্রেস ট্র্যাকার — একেকটা lesson শেষ করে তার "done-when" টেস্ট পাশ করলে বক্সে টিক দাও। মনে রাখো, শুধু পড়ে ফেললেই টিক না — নিজে খাতায় হিসাব করে দেখাতে পারলে তবেই টিক।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>📝 My notes</h2>
+<p class="sub">(log anything that clicks, confuses, or surprises you as you go — dated entries)</p>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই জায়গাটা তোমার নিজের ডায়েরি — পড়তে পড়তে যা মাথায় ক্লিক করে, যা গুলিয়ে যায়, বা যা অবাক করে, তারিখসহ লিখে রাখো। পরে revision-এর সময় এই ছোট নোটগুলোই সবচেয়ে বেশি কাজে লাগবে।</p></blockquote>
+<ul>
+<li></li>
+</ul>
+</section>
+
+<footer><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></footer>
+</main>
+</body>
+</html>

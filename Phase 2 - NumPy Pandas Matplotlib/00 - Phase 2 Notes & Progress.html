@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 Phase 2 — NumPy · Pandas · Matplotlib · Notes &amp; Progress</title>
+<style>
+:root{--accent:#59c2ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#0a1210;background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);background-repeat:no-repeat;color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7;padding:28px 18px 70px}
+main{max-width:900px;margin:0 auto}
+.crumb{font-size:.92em;color:#8fb4a6;margin-bottom:18px}
+.crumb a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+h1{font-size:1.65em;line-height:1.35;margin:.2em 0 .35em}
+.chip{display:inline-block;background:var(--accent);color:#0a1210;font-size:.5em;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+.meta{color:#8fb4a6;margin:4px 0}
+section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;margin:14px 0}
+h2{margin:.1em 0 .5em;font-size:1.28em;line-height:1.4}
+.sub{color:#8fb4a6;font-style:italic;margin:.2em 0 .6em}
+.bn,.bn *{color:#7ee787}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid #7ee787;background:rgba(126,231,135,.06);border-radius:8px}
+blockquote p{margin:0}
+a.ext{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;padding:2px 7px;border-radius:6px;font-size:.92em;border:1px solid #1e3a30}
+ul{padding-left:1.5em;margin:.5em 0}
+li{margin:4px 0}
+ul.checklist{list-style:none;padding-left:.4em}
+hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid #1e3a30;color:#8fb4a6;font-size:.92em}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb"><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></nav>
+
+<h1>📊 Phase 2 — NumPy · Pandas · Matplotlib<span class="chip">PHASE 2 NOTES</span></h1>
+<p class="meta"><strong>≈ Month 1b · the "ML Tool Box"</strong> · Target: Sep 2026 · doubles as research Skills T4 (CESHK data cleaning!)</p>
+
+<p class="bn">🇧🇩 <strong>এক কথায়:</strong> ডেটা নিয়ে কাজ করার তিনটা হাতিয়ার — NumPy (সংখ্যার array), Pandas (টেবিল/স্প্রেডশিট), Matplotlib (গ্রাফ)। এই ফেজ CESHK-এর ডেটা ক্লিনিং-এও লাগবে।</p>
+
+<p>This folder is your workspace for Phase 2 — notebooks, the Titanic project, and any notes go here as you work through it. Full pipeline context lives in <code>../01 - Self-Study Roadmap (free resources).md</code>; tick progress on <code>../index.html</code>.</p>
+
+<p>📖 <strong>Full written lessons now live here too</strong> — open <code>index.html</code> in this folder for the decorated hub, or jump straight in: <code>01 - Lesson - NumPy Fundamentals</code> · <code>02 - Lesson - Pandas Fundamentals</code> · <code>03 - Lesson - Matplotlib</code> · <code>04 - Project - Kaggle Titanic</code>.</p>
+
+<hr>
+
+<section class="card">
+<h2>🎓 Resources (pinned, no searching needed)</h2>
+<ul>
+<li><strong>Kaggle Learn</strong> (<a class="ext" href="https://www.kaggle.com/learn">kaggle.com/learn</a>) — free micro-courses with in-browser exercises: <strong>Python · Pandas · Data Visualization</strong></li>
+<li>🎬 <strong>freeCodeCamp — "Data Analysis with Python"</strong> (YouTube, one long video + free certification at <a class="ext" href="https://www.freecodecamp.org">freecodecamp.org</a>) — NumPy + Pandas + Matplotlib in one sweep</li>
+<li>🎬 <strong>Corey Schafer — Pandas series</strong> (YouTube) — deep dives: loc/iloc, GroupBy, missing data, DateTime</li>
+<li>📖 <strong>Wes McKinney — "Python for Data Analysis"</strong> (free online: <a class="ext" href="https://wesmckinney.com/book">wesmckinney.com/book</a>) — reference book by pandas' creator</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> কোথায় শিখবে খুঁজে খুঁজে সময় নষ্ট কোরো না — এই চারটা রিসোর্সই যথেষ্ট, আর সবগুলোই ফ্রি। শুরুর জন্য Kaggle Learn সবচেয়ে সহজ (ব্রাউজারেই প্র্যাকটিস করা যায়, কিছু install লাগে না), আর একটানা গভীরে যেতে চাইলে freeCodeCamp-এর ভিডিওটা ধরো।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>✅ Topics checklist</h2>
+<ul class="checklist">
+<li>☐ <strong>NumPy:</strong> ndarray, creation (from data / scratch / range / random), indexing/slicing, reshaping, broadcasting, stats &amp; linalg basics</li>
+<li>☐ <strong>Pandas:</strong> Series/DataFrame, CSV/Excel I/O, loc/iloc, filtering, add/drop rows &amp; columns, duplicates, missing data, DateTime, GroupBy</li>
+<li>☐ <strong>Matplotlib:</strong> line, scatter, histogram, bar, pie plots</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই চেকলিস্টটাই পুরো ফেজের ম্যাপ — একেকটা টপিক শেষ হলে টিক দাও, নিজের অগ্রগতি নিজেই দেখতে পাবে। তিনটা হাতিয়ার মনে রাখো: NumPy = সংখ্যার array (দ্রুত হিসাব), Pandas = টেবিল (ডেটা পড়া আর সাফ করা), Matplotlib = গ্রাফ (ডেটাকে ছবিতে দেখা)।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>🏗️ Project — Kaggle Titanic</h2>
+<p><strong>Build a Machine Learning Model From Scratch:</strong> load the Titanic dataset (<a class="ext" href="https://www.kaggle.com/competitions/titanic">kaggle.com/competitions/titanic</a>) with pandas → clean it → visualize with Matplotlib → train a simple model → submit to the leaderboard. The classic first ML rite of passage.</p>
+<p>✅ <strong>Done-when:</strong> Titanic submission on the leaderboard <strong>+</strong> one dummy CESHK-style survey CSV cleaned by your own script (this completes research roadmap task T4).</p>
+<ul class="checklist">
+<li>☐ Titanic notebook (put it in this folder) — load, clean, visualize, predict</li>
+<li>☐ Submitted to Kaggle leaderboard</li>
+<li>☐ Dummy CESHK survey CSV cleaned by my own script</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> ফেজের শেষ পরীক্ষা এটাই — Titanic-এ পুরো pipeline একবার নিজ হাতে (load → clean → visualize → predict → submit), আর নিজের script দিয়ে একটা নকল সার্ভে CSV পরিষ্কার করা। দ্বিতীয়টা শুধু প্র্যাকটিস না — এটা শেষ করলে CESHK রিসার্চ রোডম্যাপের T4 কাজটাও শেষ হয়ে যায়। বিস্তারিত ধাপগুলো <code>04 - Project - Kaggle Titanic.md</code>-তে আছে।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>📝 My notes</h2>
+<p class="sub">(log anything that clicks, confuses, or surprises you as you go — dated entries)</p>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> শেখার সময় যা মাথায় আসে — যেটা হঠাৎ পরিষ্কার হয়ে গেল, যেটা গুলিয়ে গেল, যেটা অবাক করল — তারিখসহ এখানে লিখে রাখো। মনে রাখো, এই ছোট ছোট নোটই পরে ঘুরে দেখলে বুঝবে কতদূর এসেছ — নিজের শেখার ডায়েরি নিজেই।</p></blockquote>
+<ul>
+<li></li>
+</ul>
+</section>
+
+<footer><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 — Project: Movie Script Generator</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:880px;padding:34px 20px 70px;
+    background-color:#0a1210;
+    background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);
+    background-repeat:no-repeat;background-attachment:fixed;
+    color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+  h1{font-size:1.65rem;line-height:1.35;margin:0 0 8px}
+  .chip{display:inline-block;background:#4dd6a9;color:#08110d;font-size:.72rem;font-weight:700;
+    letter-spacing:.6px;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+  .crumb{color:#8fb4a6;font-size:.9rem;margin:0 0 18px}
+  a{color:#4dd6a9;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .muted{color:#8fb4a6}
+  .bn{color:#7ee787}
+  section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;
+    border-left:5px solid #4dd6a9;border-radius:14px;padding:18px 22px;margin:14px 0}
+  section.card.gold{border-left-color:#ffd166}
+  h2{margin:0 0 10px;font-size:1.18rem;color:#4dd6a9}
+  section.card.gold h2{color:#ffd166}
+  blockquote{margin:12px 0;padding:10px 14px;background:#0c1a15;border-left:3px solid #7ee787;
+    border-radius:0 8px 8px 0;color:#7ee787}
+  blockquote code{color:#eafbf3}
+  code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;border-radius:6px;padding:2px 6px;font-size:.92em}
+  pre{background:#0c1a15;border:1px solid #1e3a30;border-radius:6px;padding:12px;overflow-x:auto;line-height:1.55}
+  pre code{background:none;padding:0}
+  ul.checks{list-style:none;padding-left:4px;margin:10px 0}
+  ul.checks li{margin:7px 0}
+  ul.checks li::before{content:"☐  ";color:#4dd6a9;font-weight:700}
+  ul,ol{padding-left:24px}
+  li{margin:6px 0}
+  hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+  strong{color:#ffffff}
+  footer{margin-top:36px;text-align:center;color:#8fb4a6;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>05 — Project: Movie Script Generator <span class="chip">🏗️ PROJECT</span></h1>
+  <nav class="crumb"><a href="index.html">← Phase Hub</a> · <a href="../index.html">🐍 Master Index</a></nav>
+  <p><strong>One weekend build.</strong> This project forces you to actually USE everything from Lessons 1-4 together — file handling, OOP, and exceptions — instead of each staying an isolated demo.</p>
+  <p class="bn">🇧🇩 <strong>এক কথায়:</strong> এক সপ্তাহান্তে বানানো এই প্রজেক্টে Lesson ১-৪-এর সবকিছু একসাথে ব্যবহার হবে — শুধু আলাদা আলাদা ডেমো নয়।</p>
+</header>
+
+<hr>
+
+<section class="card">
+  <h2>What it does</h2>
+  <p>A Python program that reads character and dialogue templates from a text file, uses OOP classes to model <code>Scene</code> and <code>Character</code>, randomly (or rule-based) assembles a short movie script from the templates, and handles bad/missing input gracefully instead of crashing.</p>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> প্রোগ্রামটা একটা text ফাইল থেকে চরিত্রদের নাম আর সংলাপ পড়বে, <code>Character</code> আর <code>Scene</code> class দিয়ে সেগুলো সাজাবে, তারপর একটা ছোট মুভি স্ক্রিপ্ট বানিয়ে দেখাবে। আর ফাইল খুঁজে না পেলে ক্র্যাশ না করে ভদ্রভাবে জানাবে — এটাই পুরো খেলা। ধরো তুমি একজন পরিচালক: script-এর কাঁচামাল ফাইলে, আর তোমার কোড সেটাকে সাজিয়ে মঞ্চে তোলে।</blockquote>
+</section>
+
+<section class="card gold">
+  <h2>Requirements checklist (maps directly to Lessons 1-4)</h2>
+  <ul class="checks">
+    <li><strong>File handling (Lesson 3):</strong> read character names and dialogue lines from a <code>.txt</code> file using <code>with open(...)</code></li>
+    <li><strong>OOP (Lesson 4):</strong> at minimum a <code>Character</code> class (name, a list of lines) and a <code>Scene</code> class (holds a list of <code>Character</code> objects, has a method to print the full scene)</li>
+    <li><strong>Exceptions (Lesson 3):</strong> handle the case where the input file is missing (<code>FileNotFoundError</code>) with a friendly message, not a crash</li>
+    <li><strong>Basics (Lesson 1):</strong> use a list comprehension somewhere (e.g., building the list of dialogue lines from the raw file text)</li>
+    <li><strong>Functions/lambda (Lesson 2, optional stretch):</strong> a function that shuffles/picks lines — using <code>random.choice</code> is fine, a lambda-based sort/filter is a nice bonus</li>
+  </ul>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> এই checklist-টা আসলে Lesson 1-4-এর ম্যাপ — ফাইল পড়া আসবে Lesson 3 থেকে, class বানানো Lesson 4 থেকে, <code>FileNotFoundError</code> ধরাও Lesson 3 থেকে, আর কোথাও অন্তত একটা list comprehension রাখবে Lesson 1 থেকে। কাজ শুরুর আগে একবার পড়ে নাও কোন ঘরে কী লাগবে, আর শেষে এই লিস্ট ধরেই নিজেকে যাচাই করবে — সব ঘরে টিক পড়লেই project শেষ।</blockquote>
+</section>
+
+<section class="card">
+  <h2>Suggested structure</h2>
+<pre><code>movie_script_generator/
+├── characters.txt        ← your input data: name + a few lines each
+├── generator.py           ← the program</code></pre>
+  <p><strong><code>characters.txt</code></strong> example format (design your own — this is just a starting point):</p>
+<pre><code>HERO: I won't give up.
+HERO: There has to be another way.
+VILLAIN: You're too late.
+VILLAIN: Everything you love will burn.</code></pre>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> <code>characters.txt</code> হলো তোমার কাঁচামাল — প্রতি লাইনের format: <code>নাম: সংলাপ</code>। নিজের মতো চরিত্র আর সংলাপ বসাও — বাংলা সিনেমার ডায়ালগ দিলেও দিব্যি চলবে! ফাইলটা <code>generator.py</code>-এর পাশে একই folder-এ রাখতে ভুলো না।</blockquote>
+  <p><strong><code>generator.py</code></strong> skeleton to build from (fill in the logic yourself — don't copy-paste, type it out):</p>
+<pre><code>class Character:
+    def __init__(self, name):
+        self.name = name
+        self.lines = []
+
+    def add_line(self, line):
+        self.lines.append(line)
+
+class Scene:
+    def __init__(self):
+        self.characters = {}   # name -&gt; Character object
+
+    def add_line(self, name, line):
+        if name not in self.characters:
+            self.characters[name] = Character(name)
+        self.characters[name].add_line(line)
+
+    def play(self):
+        for char in self.characters.values():
+            for line in char.lines:
+                print(f"{char.name}: {line}")
+
+def load_script(filename):
+    scene = Scene()
+    try:
+        with open(filename) as f:
+            for raw_line in f:
+                raw_line = raw_line.strip()
+                if not raw_line or ":" not in raw_line:
+                    continue
+                name, line = raw_line.split(":", 1)
+                scene.add_line(name.strip(), line.strip())
+    except FileNotFoundError:
+        print(f"Couldn't find {filename} — check the file exists and try again.")
+        return None
+    return scene
+
+if __name__ == "__main__":
+    scene = load_script("characters.txt")
+    if scene:
+        scene.play()</code></pre>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> Skeleton-টা copy-paste কোরো না — নিজে টাইপ করো, টাইপ করলেই মাথায় ঢোকে। ধারাটা খেয়াল করো: <code>load_script</code> ফাইল পড়ে প্রতিটা লাইন <code>split(":", 1)</code> দিয়ে ভেঙে <code>Scene</code>-এ জমা করে, <code>Scene</code> চরিত্রগুলোকে একটা dict-এ রাখে (নাম → <code>Character</code> object), আর <code>play()</code> সব সংলাপ ছাপায়। <code>try/except</code>-টাও দেখো — ফাইল না থাকলে সুন্দর একটা message দিয়ে <code>None</code> ফেরত দেয়, প্রোগ্রাম ক্র্যাশ করে না।</blockquote>
+</section>
+
+<section class="card">
+  <h2>Stretch goals (optional, only if the base version feels too easy)</h2>
+  <ul>
+    <li>Randomize the ORDER lines are spoken instead of always in file order (<code>random.shuffle</code>)</li>
+    <li>Add a <code>Villain(Character)</code> subclass with an overridden method that adds dramatic ALL CAPS (polymorphism, Lesson 4)</li>
+    <li>Let the user pick which characters to include via input, with exception handling for invalid choices</li>
+  </ul>
+  <blockquote>🇧🇩 <strong>সহজ বাংলায়:</strong> Base version সহজ লাগলে তবেই এগুলো ধরো — <code>random.shuffle</code> দিয়ে সংলাপের order এলোমেলো করা, <code>Villain(Character)</code> subclass বানিয়ে Lesson 4-এর polymorphism হাতে-কলমে লাগানো, বা user-এর input নিয়ে exception handling-এর আরও চর্চা। মনে রাখো: আগে base version পুরো শেষ করো, তারপর সাজগোজ — উল্টোটা করলে কোনোটাই শেষ হয় না।</blockquote>
+</section>
+
+<hr>
+
+<section class="card gold">
+  <h2>✅ Done-when</h2>
+  <ul>
+    <li>The script runs end-to-end without crashing on a normal input file</li>
+    <li>Deleting/renaming the input file produces a friendly error message, NOT a Python traceback</li>
+    <li>You can point to at least one class, one exception handler, and one comprehension in your own code and explain what each does</li>
+    <li>Pushed to GitHub with a short README explaining what it does</li>
+  </ul>
+  <p class="bn">🇧🇩 <strong>সহজে:</strong> কোড চলবে, ফাইল না থাকলে সুন্দর মেসেজ দেবে (ক্র্যাশ না করে), আর নিজের কোডে class/exception/comprehension দেখিয়ে বোঝাতে পারবেন। GitHub-এ পুশ করুন।</p>
+</section>
+
+<footer>
+  <a href="index.html">← Back to Phase Hub</a>
+</footer>
+
+</body>
+</html>

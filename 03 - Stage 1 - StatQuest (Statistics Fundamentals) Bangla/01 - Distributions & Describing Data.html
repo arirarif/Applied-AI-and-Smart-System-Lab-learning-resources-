@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 — Distributions &amp; Describing Data (Videos 1–8)</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0d0f1a}
+body{margin:0 auto;max-width:880px;padding:34px 22px 70px;color:#eef1ff;background:radial-gradient(1300px 800px at 50% -15%,#2a2350 0%,#0d0f1a 60%) no-repeat #0d0f1a;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7}
+.chip{display:inline-block;background:#c9a3ff;color:#181028;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:4px 13px;border-radius:20px;margin-bottom:10px}
+h1{margin:6px 0 4px;font-size:1.75rem;line-height:1.35}
+.crumbs{color:#98a2c8;margin:4px 0 22px;font-size:.95rem}
+.crumbs a{color:#c9a3ff;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.card{background:linear-gradient(160deg,#161a2e,#1c2138);border:1px solid #273159;border-left:5px solid #c9a3ff;border-radius:14px;padding:18px 22px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:#c9a3ff}
+.card h3{margin:0 0 6px;font-size:1.15rem;color:#c9a3ff}
+.card p:last-child{margin-bottom:0}
+.bn{color:#7ee787}
+.star{color:#ffd166}
+.meta{color:#98a2c8;margin:0 0 10px}
+.terms{color:#98a2c8;font-size:.95rem}
+a{color:#c9a3ff}
+a.watch{display:inline-block;border:1px solid #c9a3ff;border-radius:14px;padding:3px 12px;text-decoration:none;color:#c9a3ff;font-weight:600}
+a.watch:hover{background:rgba(201,163,255,.15)}
+hr{border:none;border-top:1px solid #273159;margin:10px 0;opacity:.6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(201,163,255,.12);text-align:left}
+th,td{border:1px solid #273159;padding:8px 10px;vertical-align:top}
+code{background:rgba(201,163,255,.12);border-radius:6px;padding:1px 6px;color:#c9a3ff}
+footer{margin-top:30px;text-align:center;color:#98a2c8;border-top:1px solid #273159;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="chip">STAGE 1 · STATQUEST</span>
+<h1>Module 1 — Distributions &amp; Describing Data (Videos 1–8)</h1>
+<p class="crumbs"><a href="index.html">← Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a></p>
+</header>
+
+<div class="card">
+<p><strong>Theme:</strong> How do we <em>describe</em> a pile of numbers? Histograms show the shape, distributions are the "ideal" shapes, and mean/variance/SD are the summary numbers. This is the vocabulary everything else is built on.</p>
+<p class="bn">🇧🇩 <strong>থিম:</strong> একগাদা সংখ্যাকে আমরা কীভাবে বর্ণনা করি? Histogram আকৃতি দেখায়, distribution হলো সেই আকৃতির "আদর্শ" রূপ, আর mean/variance/SD হলো সারসংক্ষেপ সংখ্যা। বাকি সব এর উপরেই দাঁড়িয়ে।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>1. StatQuest: Histograms, Clearly Explained</h3>
+<p class="meta">⏱ 3:42 · <a class="watch" href="https://www.youtube.com/watch?v=qBigTkBLU6g&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=1">▶ watch</a></p>
+<p><strong>Theory:</strong> A histogram splits your measurements into equal-width "bins" and stacks how many values fall in each bin. The taller the bar, the more common that range of values. It turns a messy list of numbers into a <em>picture of the shape</em> — where the data clusters, whether it's symmetric, and where the extremes are. Choosing the bin width matters: too wide hides detail, too narrow looks like noise.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> Histogram হলো একটা bar-চিত্র। তোমার সব মাপকে সমান সমান ভাগে (bin) ভাগ করা হয়, তারপর প্রতিটা ভাগে কয়টা সংখ্যা পড়ল তা bar দিয়ে দেখানো হয়। bar যত লম্বা, ওই range-এর মান তত বেশি। এটা একগাদা সংখ্যাকে একটা "আকৃতির ছবিতে" বদলে দেয় — data কোথায় জমেছে তা বোঝা যায়। bin-এর প্রস্থ ঠিক রাখা জরুরি: বেশি চওড়া হলে detail হারায়, বেশি সরু হলে এলোমেলো দেখায়।</p>
+<p class="terms"><strong>Key terms:</strong> <em>bin</em> = ভাগ/ধাপ · <em>frequency</em> = কয়বার এলো · <em>skew</em> = একদিকে হেলে থাকা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>2. The Main Ideas behind Probability Distributions</h3>
+<p class="meta">⏱ 5:15 · <a class="watch" href="https://www.youtube.com/watch?v=oI3hZJqXJuc&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=2">▶ watch</a></p>
+<p><strong>Theory:</strong> If you collected <em>infinite</em> data and made the histogram bins <em>infinitely</em> thin, the jagged bars smooth into a curve — that curve is a <strong>probability distribution</strong>. It tells you how likely each value is. The area under the whole curve = 1 (100% of possibilities). Distributions let you answer "how probable is a value in this range?" without collecting endless data.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> যদি অসীম data নিতে আর bin-গুলোকে অসীম সরু করতে, তাহলে histogram-এর দাঁতালো bar-গুলো মিলে একটা মসৃণ curve হয়ে যেত — এটাই <strong>probability distribution</strong>। এটা বলে দেয় কোন মান কতটা সম্ভব। পুরো curve-এর নিচের ক্ষেত্রফল = ১ (মানে ১০০% সম্ভাবনা)। এর সাহায্যে অসীম data ছাড়াই বলা যায় "এই range-এ মান আসার সম্ভাবনা কত?"</p>
+<p class="terms"><strong>Key terms:</strong> <em>distribution</em> = বণ্টন/ছড়ানোর ধরন · <em>area under curve</em> = curve-এর নিচের ক্ষেত্রফল = সম্ভাবনা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>3. The Normal (Gaussian) Distribution, Clearly Explained</h3>
+<p class="meta">⏱ 5:13 · <a class="watch" href="https://www.youtube.com/watch?v=rzFX5NWojp0&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=3">▶ watch</a></p>
+<p><strong>Theory:</strong> The famous symmetric "bell curve." Most values sit near the middle (the mean), and they thin out equally on both sides. Two numbers fully describe it: the <strong>mean</strong> (where the peak sits) and the <strong>standard deviation</strong> (how wide/spread the bell is). Heights, exam scores, measurement errors — huge amounts of natural data are roughly normal, which is why it's everywhere in statistics.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> বিখ্যাত সমান-দুইপাশ "ঘণ্টা-আকৃতির" curve। বেশিরভাগ মান মাঝখানে (mean-এর কাছে) থাকে, দুই পাশে সমানভাবে কমে যায়। মাত্র দুইটা সংখ্যা দিয়েই একে পুরো বর্ণনা করা যায়: <strong>mean</strong> (চূড়া কোথায়) আর <strong>standard deviation</strong> (ঘণ্টাটা কত চওড়া)। উচ্চতা, পরীক্ষার নম্বর, মাপের ভুল — প্রকৃতির বহু data প্রায় normal, তাই এটা statistics-এ সবখানে।</p>
+<p class="terms"><strong>Key terms:</strong> <em>bell curve</em> = ঘণ্টা-আকৃতির curve · <em>mean</em> = গড় · <em>standard deviation</em> = গড় থেকে ছড়ানো।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>4. The mean, the median, and the mode</h3>
+<p class="meta">⏱ 0:13 · <a class="watch" href="https://www.youtube.com/watch?v=-14BImgVENA&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=4">▶ watch</a></p>
+<p><strong>Theory:</strong> Three ways to say "the typical value." <strong>Mean</strong> = add everything, divide by count (the average). <strong>Median</strong> = the middle value when sorted (robust to extreme outliers). <strong>Mode</strong> = the most frequent value. When data is skewed, mean and median disagree — and that gap itself is information.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> "সাধারণ মান" বলার তিন রকম উপায়। <strong>Mean</strong> = সব যোগ করে সংখ্যা দিয়ে ভাগ (গড়)। <strong>Median</strong> = সাজানোর পর ঠিক মাঝের মান (বড় outlier-এ নড়ে না, তাই নির্ভরযোগ্য)। <strong>Mode</strong> = যেটা সবচেয়ে বেশিবার আসে। data একদিকে হেলে থাকলে mean আর median আলাদা হয় — সেই পার্থক্যটাই একটা তথ্য।</p>
+<p class="terms"><strong>Key terms:</strong> <em>median</em> = মধ্যক · <em>mode</em> = সর্বাধিক · <em>outlier</em> = বিচ্ছিন্ন চরম মান।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>5. The Exponential Distribution</h3>
+<p class="meta">⏱ 0:16 · <a class="watch" href="https://www.youtube.com/watch?v=wtLQUjfomig&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=5">▶ watch</a></p>
+<p><strong>Theory:</strong> A distribution for "waiting time between events" — time until the next customer, next click, next failure. It starts high and decays: short waits are common, long waits are rare. It's <strong>memoryless</strong> (how long you've already waited doesn't change what's next). Controlled by one rate parameter.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> "দুই ঘটনার মাঝের অপেক্ষার সময়"-এর distribution — পরের ক্রেতা, পরের click, পরের নষ্ট হওয়া পর্যন্ত সময়। শুরুতে উঁচু, পরে কমতে থাকে: ছোট অপেক্ষা বেশি, বড় অপেক্ষা কম। এটা <strong>memoryless</strong> (আগে কতক্ষণ অপেক্ষা করেছ তা পরেরটাকে বদলায় না)। একটাই rate-parameter দিয়ে নিয়ন্ত্রিত।</p>
+<p class="terms"><strong>Key terms:</strong> <em>waiting time</em> = অপেক্ষার সময় · <em>rate</em> = হার · <em>memoryless</em> = অতীত মনে রাখে না।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>6. Population and Estimated Parameters, Clearly Explained</h3>
+<p class="meta">⏱ 14:31 · <a class="watch" href="https://www.youtube.com/watch?v=vikkiwjQqfU&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=6">▶ watch</a></p>
+<p><strong>Theory:</strong> The whole group you care about is the <strong>population</strong>; you almost never measure all of it, so you take a <strong>sample</strong> and <em>estimate</em> the population's true numbers from it. The true (unknown) numbers are <strong>parameters</strong>; your sample-based guesses are <strong>estimates</strong>. Statistics is basically the art of making good estimates and knowing how uncertain they are.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> তুমি যে পুরো দলটা নিয়ে ভাবছ সেটা <strong>population</strong>; পুরোটা মাপা প্রায় অসম্ভব, তাই কিছু নমুনা (<strong>sample</strong>) নিয়ে সেখান থেকে আসল সংখ্যা <em>অনুমান</em> করো। আসল (অজানা) সংখ্যাগুলো হলো <strong>parameter</strong>; sample থেকে তোমার অনুমান হলো <strong>estimate</strong>। Statistics মূলত ভালো অনুমান করা আর সেই অনুমানে কতটা অনিশ্চয়তা তা বোঝার শিল্প।</p>
+<p class="terms"><strong>Key terms:</strong> <em>population</em> = সমগ্র/জনসংখ্যা · <em>sample</em> = নমুনা · <em>parameter</em> = আসল মান · <em>estimate</em> = অনুমান। <span class="star">⭐</span> <span class="bn">CESHK-এর জন্য জরুরি ধারণা।</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>7. Calculating the Mean, Variance and Standard Deviation</h3>
+<p class="meta">⏱ 14:22 · <a class="watch" href="https://www.youtube.com/watch?v=SzZ6GpcfoQY&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=7">▶ watch</a></p>
+<p><strong>Theory:</strong> <strong>Mean</strong> locates the center. <strong>Variance</strong> = average of the squared distances from the mean — it measures spread, but in <em>squared</em> units. <strong>Standard deviation (SD)</strong> = square root of variance, bringing spread back to the original units so it's readable. Big SD = data is spread out; small SD = data is tightly packed near the mean.</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Mean</strong> কেন্দ্র দেখায়। <strong>Variance</strong> = mean থেকে প্রতিটা মানের দূরত্বের বর্গের গড় — ছড়ানো মাপে, কিন্তু <em>বর্গ</em> এককে। <strong>Standard deviation (SD)</strong> = variance-এর বর্গমূল, যা ছড়ানোকে আবার আসল এককে ফিরিয়ে আনে যাতে সহজে বোঝা যায়। বড় SD = data বেশি ছড়ানো; ছোট SD = data mean-এর কাছে জমাট।</p>
+<p class="terms"><strong>Key terms:</strong> <em>variance</em> = বিচ্যুতির বর্গের গড় · <em>standard deviation</em> = মান বিচ্যুতি · <em>spread</em> = ছড়ানো। <span class="star">⭐</span></p>
+</div>
+
+<hr>
+
+<div class="card">
+<h3>8. What is a (mathematical) model?</h3>
+<p class="meta">⏱ 3:45 · <a class="watch" href="https://www.youtube.com/watch?v=yQhTtdq_y9M&amp;list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&amp;index=8">▶ watch</a></p>
+<p><strong>Theory:</strong> A <strong>model</strong> is a simplified math description that stands in for messy reality — like using a straight line or a bell curve to <em>approximate</em> real data. Models are never perfectly true, but a good one is <em>useful</em>: it lets you predict and understand. This is the seed idea behind all of machine learning ("fit a model to data").</p>
+<p class="bn">🇧🇩 <strong>বাংলায়:</strong> <strong>Model</strong> হলো জটিল বাস্তবতার একটা সরলীকৃত গাণিতিক বর্ণনা — যেমন আসল data-কে বোঝাতে একটা সরলরেখা বা bell curve ব্যবহার করা। Model কখনো পুরোপুরি সত্য নয়, কিন্তু ভালো model <em>কাজের</em>: এর সাহায্যে ভবিষ্যদ্বাণী ও বোঝা যায়। পুরো machine learning-এর মূল ভাবনাই এটা ("data-তে একটা model বসাও")।</p>
+<p class="terms"><strong>Key terms:</strong> <em>model</em> = গাণিতিক রূপ/প্রতিরূপ · <em>approximate</em> = কাছাকাছি বসানো · <em>fit</em> = মানানসই করা।</p>
+</div>
+
+<hr>
+
+<div class="card">
+<p>✅ <strong>Module 1 done-when:</strong> you can explain, in Bangla, what a histogram, a distribution, mean/variance/SD, and a "model" are — without the video open. Next: <code>02 - Hypothesis Testing &amp; p-values.md</code>.</p>
+</div>
+
+<footer>
+<a href="index.html">← Back to Stage 1 Hub</a> · <a href="../index.html">🐍 Master Index</a>
+</footer>
+
+</body>
+</html>

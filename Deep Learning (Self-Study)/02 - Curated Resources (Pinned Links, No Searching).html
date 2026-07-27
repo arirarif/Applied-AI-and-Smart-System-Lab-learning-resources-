@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔗 Curated Resources — Deep Learning</title>
+<style>
+:root{--accent:#a3e635}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#0a1210;background-image:radial-gradient(1300px 800px at 50% -15%,#14352a 0%,#0a1210 60%);background-repeat:no-repeat;color:#eafbf3;font-family:'Segoe UI','Nirmala UI','Noto Sans Bengali',system-ui,sans-serif;line-height:1.7;padding:28px 18px 70px}
+main{max-width:900px;margin:0 auto}
+.crumb{font-size:.92em;color:#8fb4a6;margin-bottom:18px}
+.crumb a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+h1{font-size:1.65em;line-height:1.35;margin:.2em 0 .35em}
+.chip{display:inline-block;background:var(--accent);color:#0a1210;font-size:.5em;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;white-space:nowrap}
+section.card{background:linear-gradient(160deg,#12201c,#16291f);border:1px solid #1e3a30;border-left:5px solid var(--accent);border-radius:14px;padding:18px 22px;margin:14px 0}
+h2{margin:.1em 0 .5em;font-size:1.28em;line-height:1.4}
+.bn,.bn *{color:#7ee787}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid #7ee787;background:rgba(126,231,135,.06);border-radius:8px}
+blockquote p{margin:0}
+a.ext{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+code{font-family:Consolas,'Courier New',monospace;background:#0c1a15;padding:2px 7px;border-radius:6px;font-size:.92em;border:1px solid #1e3a30}
+ul{padding-left:1.5em;margin:.5em 0}
+li{margin:4px 0}
+hr{border:none;border-top:1px solid #1e3a30;margin:24px 0}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid #1e3a30;color:#8fb4a6;font-size:.92em}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb"><a href="index.html">← DL Board</a> · <a href="../index.html">🐍 Master Index</a></nav>
+
+<h1>🔗 Curated Resources — Deep Learning, Pinned Links Only<span class="chip">DL DEEP-DIVE</span></h1>
+
+<p><strong>The rule:</strong> these are the ONLY links you need for this folder. If you ever feel like searching YouTube "just to check," come back here instead — everything reliable and free is already pinned, organized by phase.</p>
+
+<p class="bn">🇧🇩 <strong>নিয়ম:</strong> এখানে যা আছে তাই যথেষ্ট। ইউটিউবে খুঁজতে ইচ্ছা করলে, এখানে ফিরে আসুন — সব লিংক আগে থেকেই বাছাই করা।</p>
+
+<hr>
+
+<section class="card">
+<h2>Phase 0 — Setup &amp; Math Refresh</h2>
+<ul>
+<li><strong>Google Colab</strong> — <a class="ext" href="https://colab.research.google.com">colab.research.google.com</a> (free GPU, zero install)</li>
+<li>🎬 <strong>3Blue1Brown — Essence of Linear Algebra</strong> (YouTube playlist)</li>
+<li>🎬 <strong>3Blue1Brown — Essence of Calculus</strong> (YouTube playlist)</li>
+<li>🎬 <strong>StatQuest — "Gradient Descent, Step-by-Step"</strong> (YouTube)</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> শুরুর জিনিসপত্র — Colab হলো তোমার ফ্রি computer (GPU সহ, install ছাড়া), আর 3Blue1Brown-এর video-গুলো math-কে ছবির মতো করে দেখায়। একবার দেখে ধারণা নিলেই হবে, মুখস্থ করার দরকার নেই।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>Phase 1 — Deep Learning Foundations</h2>
+<ul>
+<li>🎬 <strong>3Blue1Brown — "Neural Networks" series</strong>, episodes 1–2 (YouTube playlist) — the perceptron → MLP intuition, visually</li>
+<li>🎬 <strong>StatQuest — "Neural Networks" playlist</strong> — clearest step-by-step alternative if 3B1B moves too fast</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> neuron আর network-এর ছবিটা মাথায় গাঁথতে এই দুটো series-ই যথেষ্ট। 3Blue1Brown দ্রুত মনে হলে StatQuest দেখো — একই জিনিস আরও ধীরে, ধাপে ধাপে।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>Phase 2 — Backpropagation &amp; PyTorch</h2>
+<ul>
+<li>🎬 <strong>Andrej Karpathy — "The spelled-out intro to neural networks and backpropagation: building micrograd"</strong> (YouTube, part of his "Neural Networks: Zero to Hero" series) — build backprop from scratch in ~100 lines, THE resource for this phase</li>
+<li>🎬 <strong>3Blue1Brown — "Neural Networks" series</strong>, episodes 3–4 (backpropagation, calculus of backprop)</li>
+<li>🎓 <strong>PyTorch official — "Learn the Basics"</strong> (<a class="ext" href="https://pytorch.org/tutorials">pytorch.org/tutorials</a>) — tensors, autograd, the training loop</li>
+<li>🎓 <strong>learnpytorch.io</strong> (Zero to Mastery, free book + the freeCodeCamp "PyTorch for Deep Learning" video) — the main hands-on course, chapter 3 builds MNIST</li>
+<li>🎓 <strong>Andrew Ng — Deep Learning Specialization</strong> (Coursera — free to audit) — theory of optimizers, regularization, initialization</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> এই phase-এর হিরো Karpathy-র micrograd video — উনি চোখের সামনে backpropagation শূন্য থেকে বানিয়ে দেখান। তারপর learnpytorch.io হলো তোমার হাতে-কলমে মূল বই। একটার পর একটা ধরো — সব একসাথে খুলে বোসো না।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>Phase 3 — CNNs</h2>
+<ul>
+<li>🎓 <strong>learnpytorch.io</strong>, chapters 4 &amp; 6 (computer vision, transfer learning)</li>
+<li>📖 <strong>CS231n course notes</strong> (<a class="ext" href="https://cs231n.github.io">cs231n.github.io</a>, Stanford, free) — the classic reference for CNN math/architecture</li>
+<li>🎬 <strong>StatQuest — "Convolutional Neural Networks"</strong></li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> learnpytorch.io-র chapter 4 আর 6 দিয়েই মূল কাজ চালাও; CS231n হলো reference বই — কোনো হিসাব না মিললে ওখানে দেখে নাও, পুরোটা পড়ে ফেলার জায়গা এটা নয়।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>Phase 4 — RNN, LSTM, GRU</h2>
+<ul>
+<li>🎬 <strong>StatQuest — "Recurrent Neural Networks (RNNs)"</strong>, "Long Short-Term Memory (LSTM)"</li>
+<li>🎓 <strong>learnpytorch.io</strong> — sequence data chapter (if covered) or PyTorch official RNN tutorial</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> ছোট phase, ছোট লিস্ট — StatQuest-এর RNN আর LSTM video দুটো দেখলেই ধারণা পরিষ্কার হয়ে যাবে। এখানে বেশি ডুব দিও না।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>Phase 5 — Transformers &amp; Attention</h2>
+<ul>
+<li>📖 <strong>Jay Alammar — "The Illustrated Transformer"</strong> (<a class="ext" href="https://jalammar.github.io">jalammar.github.io</a>) — the most famous transformer explainer ever written; read it slowly with diagrams open</li>
+<li>🎬 <strong>3Blue1Brown — "Attention in transformers, visually explained"</strong> (part of the Neural Networks series)</li>
+<li>🎬 <strong>StatQuest — "Transformers, explained"</strong></li>
+<li>🎓 <strong>Hugging Face course</strong>, chapters 1–3 (<a class="ext" href="https://huggingface.co/learn">huggingface.co/learn</a>, free) — pipelines &amp; fine-tuning for the NLP projects</li>
+<li>🤗 <strong>Bangla BERT model:</strong> <code>sagorsarker/bangla-bert-base</code> on Hugging Face — for the Hate Speech Detection / Bangla capstone project</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> Jay Alammar-এর "Illustrated Transformer" ধীরে ধীরে, diagram খুলে রেখে পড়ো — এক অংশ বুঝে তারপর আগাও। Project-এর সময় Hugging Face course ধরবে, আর বাংলা কাজের জন্য Bangla BERT model তো পিন করাই আছে।</p></blockquote>
+</section>
+
+<section class="card">
+<h2>Phase 6 — Capstone</h2>
+<ul>
+<li>📖 <strong>Streamlit docs</strong> (<a class="ext" href="https://docs.streamlit.io">docs.streamlit.io</a>) — deploying your capstone as a demo</li>
+<li>🎓 <strong>LangChain docs</strong> (<a class="ext" href="https://python.langchain.com">python.langchain.com</a>) — only if your capstone is a RAG app</li>
+<li>🔑 <strong>Google AI Studio</strong> (<a class="ext" href="https://aistudio.google.com">aistudio.google.com</a>) — free Gemini API key, if needed</li>
+</ul>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> capstone মানুষকে দেখানোর জন্য Streamlit সবচেয়ে সহজ রাস্তা — কয়েক লাইনের Python-এই web demo দাঁড়িয়ে যায়। RAG app বানালে তখন LangChain, আর ফ্রি API key লাগলে Google AI Studio।</p></blockquote>
+</section>
+
+<hr>
+
+<section class="card">
+<h2>If something still feels unclear after these</h2>
+<p>Search ONE specific term (not "deep learning tutorial") and cap it at ONE video. Better yet, ask in this repo first — a clear question here gets a clear bilingual answer, no rabbit hole required.</p>
+<blockquote class="bn"><p>🇧🇩 <strong>সহজ বাংলায়:</strong> নিয়মটা মনে রাখো — কিছু না বুঝলে একটা নির্দিষ্ট term খুঁজবে, একটা মাত্র video দেখবে, ব্যস। "deep learning tutorial" লিখে search দিলে YouTube-এর rabbit hole-এ সময়ের নদীতে ভেসে যাবে — ওই ফাঁদ থেকে দূরে থাকো।</p></blockquote>
+</section>
+
+<footer><a href="index.html">← DL Board</a> · <a href="../index.html">🐍 Master Index</a></footer>
+</main>
+</body>
+</html>

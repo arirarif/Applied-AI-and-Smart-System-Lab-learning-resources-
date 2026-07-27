@@ -1,0 +1,282 @@
+{
+  "name": "Statistics Fundamentals (StatQuest)",
+  "children": [
+    {
+      "name": "Histograms",
+      "children": [
+        {
+          "name": "Definition",
+          "children": [
+            {
+              "name": "Dividing range into bins"
+            },
+            {
+              "name": "Stacking measurements in bins"
+            }
+          ]
+        },
+        {
+          "name": "Usage",
+          "children": [
+            {
+              "name": "Predict probability of future measurements"
+            },
+            {
+              "name": "Justify distribution choice"
+            }
+          ]
+        },
+        {
+          "name": "Bin Width",
+          "children": [
+            {
+              "name": "Too narrow: no insight"
+            },
+            {
+              "name": "Too wide: loses detail"
+            },
+            {
+              "name": "Trial and error required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Probability Distributions",
+      "children": [
+        {
+          "name": "Core Concept",
+          "children": [
+            {
+              "name": "Shows how probabilities are distributed"
+            },
+            {
+              "name": "High parts: more likely"
+            },
+            {
+              "name": "Low parts: less likely"
+            }
+          ]
+        },
+        {
+          "name": "Histogram vs. Curve",
+          "children": [
+            {
+              "name": "Curve is a continuous approximation"
+            },
+            {
+              "name": "Curves allow calculus/precise calculation"
+            },
+            {
+              "name": "Curves handle missing data bins"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Normal Distribution",
+      "children": [
+        {
+          "name": "Characteristics",
+          "children": [
+            {
+              "name": "Bell-shaped curve"
+            },
+            {
+              "name": "Symmetrical"
+            },
+            {
+              "name": "Gaussian distribution"
+            }
+          ]
+        },
+        {
+          "name": "Defining Parameters",
+          "children": [
+            {
+              "name": "Mean: centers the curve"
+            },
+            {
+              "name": "Standard Deviation: determines width and height"
+            }
+          ]
+        },
+        {
+          "name": "Rules",
+          "children": [
+            {
+              "name": "95% fall within +/- 2 Standard Deviations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mean, Median, and Mode",
+      "children": [
+        {
+          "name": "Normal Distribution Property",
+          "children": [
+            {
+              "name": "All three are identical when distribution is normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Exponential Distribution",
+      "children": [
+        {
+          "name": "Purpose",
+          "children": [
+            {
+              "name": "Estimating time between two events"
+            }
+          ]
+        },
+        {
+          "name": "Defining Parameter",
+          "children": [
+            {
+              "name": "Rate (e.g., 0.1)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Population and Estimated Parameters",
+      "children": [
+        {
+          "name": "Definitions",
+          "children": [
+            {
+              "name": "Population: every possible unit"
+            },
+            {
+              "name": "Sample: small subset of population"
+            }
+          ]
+        },
+        {
+          "name": "Symbols",
+          "children": [
+            {
+              "name": "Mu (μ): population mean"
+            },
+            {
+              "name": "X-bar: estimated/sample mean"
+            },
+            {
+              "name": "Sigma (σ): population standard deviation"
+            }
+          ]
+        },
+        {
+          "name": "Confidence",
+          "children": [
+            {
+              "name": "More data increases accuracy"
+            },
+            {
+              "name": "Quantified via p-values and confidence intervals"
+            }
+          ]
+        },
+        {
+          "name": "Reproducibility",
+          "children": [
+            {
+              "name": "Estimates help predict future experiment results"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Calculating Mean, Variance, and SD",
+      "children": [
+        {
+          "name": "Mean Calculation",
+          "children": [
+            {
+              "name": "Sum of measurements / number of measurements"
+            }
+          ]
+        },
+        {
+          "name": "Variance (Spread)",
+          "children": [
+            {
+              "name": "Calculation: Average of squared differences"
+            },
+            {
+              "name": "Population Variance: Divide by n"
+            },
+            {
+              "name": "Estimated Variance: Divide by n - 1 (compensates for sample mean)"
+            },
+            {
+              "name": "Squaring: ensures all terms are positive"
+            }
+          ]
+        },
+        {
+          "name": "Standard Deviation",
+          "children": [
+            {
+              "name": "Square root of variance"
+            },
+            {
+              "name": "Returns to original units (not squared)"
+            },
+            {
+              "name": "Plottable on data graphs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Statistical Models",
+      "children": [
+        {
+          "name": "Purpose",
+          "children": [
+            {
+              "name": "Explore relationships between variables"
+            },
+            {
+              "name": "Make predictions for unmeasured data"
+            }
+          ]
+        },
+        {
+          "name": "Form",
+          "children": [
+            {
+              "name": "Mathematical equations (e.g., lines)"
+            },
+            {
+              "name": "Approximations of real data"
+            }
+          ]
+        },
+        {
+          "name": "Complexity",
+          "children": [
+            {
+              "name": "Simple: single variable"
+            },
+            {
+              "name": "Complex: multiple genes/variables"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
